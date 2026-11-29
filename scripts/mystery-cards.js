@@ -70,7 +70,12 @@
         (section.querySelector('.glb-fold-body') || section).append(grid);
       }
       const preview = grid.querySelector('[data-slot-id="'+CSS.escape(slot.id)+'"]');
-      if (preview) preview.replaceWith(card(slot));
+      if (preview) {
+        const next = card(slot);
+        const closing = preview.querySelector('[data-entry-closing]');
+        if (closing && ['open','newcomers'].includes(slot.state)) next.querySelector('a').before(closing);
+        preview.replaceWith(next);
+      }
       else grid.append(card(slot));
     }
   }

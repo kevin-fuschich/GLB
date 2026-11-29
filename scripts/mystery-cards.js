@@ -64,6 +64,11 @@
         const jump=document.querySelector('.tol-actions a[href="#donk"]');
         if (jump) jump.textContent=['newcomers','open'].includes(slot.state) ? 'Create a DONK driver' : 'DONK driver';
       }
+      const playerTrack = slot.type === 'player' && section.querySelector('[data-player-entry-track]');
+      if (playerTrack) {
+        playerTrack.prepend(card(slot));
+        continue;
+      }
       let grid = section.querySelector('.mystery-grid');
       if (!grid) {
         grid = make('div','','mystery-grid');

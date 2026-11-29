@@ -6,7 +6,7 @@
   function enhance(list, park) {
     const slides = () => Array.from(list.children);
     if (slides().length < 2) return;
-    const title = park ? 'Around the park' : 'Player cards';
+    const title = park ? (list.dataset.parkTour || 'Around the park') : 'Player cards';
     const heading = list.closest('section')?.querySelector('h2');
     if (heading) heading.textContent = title;
     if (!list.id) list.id = park ? 'club-park-features' : 'club-player-cards';
@@ -47,7 +47,10 @@
       if (visible.length) {
         const start=items.indexOf(visible[0])+1, end=items.indexOf(visible.at(-1))+1;
         const range=(start===end ? start : start+'–'+end)+' of '+items.length;
-        if(status.textContent!==range) status.textContent=range;
+        const caption = list.dataset.parkTour
+          ? 'Park stop ' + range + ' · ' + visible[0].querySelector('h3').textContent
+          : range;
+        if(status.textContent!==caption) status.textContent=caption;
       }
       previous.disabled=list.scrollLeft<=2;
       next.disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-2;

@@ -3,6 +3,7 @@
   const header = document.getElementById('glb-site-header');
   if (!header) return;
   const root = new URL('../', document.currentScript.src);
+  const packsLabel = document.currentScript.dataset.packsLabel || 'Open Packs';
   for (const link of header.querySelectorAll('nav a[href$="schedule.html"]')) {
     link.href = new URL('contribute.html#open-artifacts', root);
     link.textContent = 'Artifacts';
@@ -68,7 +69,7 @@
     const openPacksBtn = document.createElement('a');
     openPacksBtn.className = 'glb-qb-packs';
     openPacksBtn.href = new URL('book.html#open-packs', root);
-    openPacksBtn.textContent = 'Open Packs';
+    openPacksBtn.textContent = packsLabel;
 
     const viewArtifactsBtn = document.createElement('a');
     viewArtifactsBtn.className = 'glb-qb-artifacts';

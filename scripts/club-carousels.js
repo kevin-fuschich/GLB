@@ -101,7 +101,7 @@
   }
   // Keep season tables available as one disclosure after the club features.
   const main = document.querySelector('main');
-  const records = [...main.querySelectorAll('section, details.santiago-record')].filter(section=>{
+  const records = main.hasAttribute('data-authored-layout') ? [] : [...main.querySelectorAll('section, details.santiago-record')].filter(section=>{
     if(section.closest('#around-park') || section.querySelector(cardSelector)) return false;
     const heading = section.querySelector('h2, summary')?.textContent.trim();
     if(section.matches('details.santiago-record, #season, #leaders, #results, #latest-result, #overview, #roster')) return true;

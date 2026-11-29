@@ -10,13 +10,6 @@
     link.removeAttribute('aria-current');
   }
   for (const nav of header.querySelectorAll('nav')) {
-    const teams = nav.querySelector('a[href$="teams.html"]');
-    const stats = nav.querySelector('a[href$="stats.html"]');
-    if (teams && stats) {
-      teams.textContent = 'Teams & stats';
-      if (stats.hasAttribute('aria-current')) teams.setAttribute('aria-current', 'page');
-      stats.remove();
-    }
     const scores = nav.querySelector('a[href$="scores.html"]');
     const standings = nav.querySelector('a[href$="standings.html"]');
     if (scores && standings) {

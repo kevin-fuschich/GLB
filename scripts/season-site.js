@@ -63,6 +63,15 @@
     const page = document.body.dataset.seasonPage;
     if (!page) return;
     try {
+      if (page === 'standings') {
+        const standings = await fetchJSON('current/standings.json');
+        for (const section of $('.standings-block .division')) {
+          const division = section.querySelector('.division-title').textContent.trim().split(/\s+/)[0];
+          teamRows(section.querySelector('tbody'), standings.divisions[division]);
+        }
+        $('.page-meta').textContent = 'Regular-season standings through ' + dateText(standings.as_of);
+        return;
+      }
       const [teams, standings, games, stats, leaders, postseason, seasonStatus] = await Promise.all([
         fetchJSON('data/teams/teams.json'), fetchJSON('current/standings.json'),
         fetchJSON('data/season/games.json'), fetchJSON('data/season/player-stats.json'), fetchJSON('current/leaders.json'), fetchJSON('data/season/postseason-2026.json'), fetchJSON('data/season/status.json')
@@ -74,23 +83,6 @@
       const clubRows = Object.values(standings.divisions).flat();
       const seasonComplete = clubRows.every(row => row.w + row.l >= 162);
       const stretchRun = clubRows.every(row => row.w + row.l >= 120);
-      if (page === 'standings') {
-        const sections = $$('.standings-block .division');
-        for (const [section, division] of sections.map(s => [s, s.querySelector('h2').id.startsWith('pacific') ? 'Pacific' : 'Americas'])) {
-          teamRows(section.querySelector('tbody'), standings.divisions[division]);
-        }
-        const meta = $('.page-meta');
-        if (meta) meta.replaceChildren(cell('span', 'Final regular-season standings'), cell('span', `Through ${dateText(standings.as_of)} · Postseason results recorded separately`));
-        const rail = $('.mini-table tbody');
-        if (rail) rail.replaceChildren(...Object.entries(standings.divisions).map(([division, rows]) => {
-          const tr = document.createElement('tr');
-          tr.append(cell('td', division), cell('td', rows[0].team), cell('td', rows[0].pct));
-          return tr;
-        }));
-        $$('.rail-section').slice(1).forEach(el => el.remove());
-        const strip = $('.scores-row');
-        if (strip) strip.replaceChildren(...games.slice(-4).reverse().map(scoreCard));
-      }
       if (page === 'home') {
         const strip = $('.scores-row');
         if (strip) {
@@ -174,7 +166,7 @@
               image: 'images/hero/hero-01.png', kicker: seasonComplete ? 'Final Standings' : 'Division Race',
               title: seasonComplete ? 'The division races are decided' : 'The division race is on',
               deck: race ? (race.gap === 0 ? `The ${race.division} is tied at the top. Explore the standings.` : `The closest race is in the ${race.division}, with ${race.gap} ${race.gap === 1 ? 'game' : 'games'} separating the top two clubs.`) : 'Explore the GLB standings.',
-              href: 'standings.html', link: 'View Standings'
+              href: 'scores.html#standings', link: 'View Standings'
             },
             {
               image: 'images/hero/hero-02.png', kicker: 'Final Results',
@@ -269,7 +261,7 @@
                 : `${race.leader.team} leads the ${race.division} by ${race.gap} games`;
           setStory(0, 'Final Standings', headline,
             `${race.division} · ${race.leader.w}–${race.leader.l} to ${race.chaser.w}–${race.chaser.l}`,
-            'standings.html');
+            'scores.html#standings');
         }
         const form = clubRows.map(row => {
           const recent = games.filter(g => g.home === row.slug || g.away === row.slug).slice(-10);

@@ -9,6 +9,14 @@
     link.textContent = 'Artifacts';
     link.removeAttribute('aria-current');
   }
+  for (const nav of header.querySelectorAll('nav')) {
+    const scores = nav.querySelector('a[href$="scores.html"]');
+    const standings = nav.querySelector('a[href$="standings.html"]');
+    if (scores && standings) {
+      scores.textContent = 'Scores & standings';
+      standings.remove();
+    }
+  }
   const SUPABASE_URL = 'https://uyjncyvlumakuqtfuicc.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_VjJqbpi9zo2143JF1qq91A_0mAfJuUy';
 

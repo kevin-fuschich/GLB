@@ -44,7 +44,7 @@
     }
     const strip=$('date-strip');strip.replaceChildren();
     for(let i=-3;i<=3;i++){const d=shift(date,i),b=node('button',dateText(d,{weekday:'short'}));b.type='button';b.append(node('strong',dateText(d,{day:'numeric'})));b.setAttribute('aria-label',dateText(d));if(d===date)b.setAttribute('aria-current','date');b.disabled=d<first||d>last;b.onclick=()=>{date=d;render();};strip.append(b);}
-    const params=new URLSearchParams({date});if(filter)params.set('team',filter);history.replaceState(null,'','scores.html?'+params);
+    const params=new URLSearchParams({date});if(filter)params.set('team',filter);history.replaceState(null,'','scores.html?'+params+location.hash);
   }
   async function load(){try{
     [games,clubs,photos]=await Promise.all([Promise.all([read('data/season/games.json'),read('data/season/postseason-2026.json')]).then(([regular,post])=>[...regular,...post.games]),read('data/teams/teams.json'),read('data/score-photos.json').then(data=>Array.isArray(data)?data:[]).catch(()=>[])]);

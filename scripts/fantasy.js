@@ -9,8 +9,30 @@
  const date=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York',timeZoneName:'short'});
  const teamLink=p=>'player.html?'+new URLSearchParams({team:p.team_slug,player:p.id.split('/')[1]});
  function add(p){if(locked()){status('This week’s team is locked.');return;}if(ids.includes(p.id))ids=ids.filter(id=>id!==p.id);else{const count=ids.filter(id=>(pool.find(x=>x.id===id)?.role==='pitcher')===(p.role==='pitcher')).length,limit=p.role==='pitcher'?1:3;if(count>=limit){status(p.role==='pitcher'?'Your pitcher spot is filled. Remove your pitcher to change your pick.':'Your three position-player spots are filled. Remove one to change your pick.');return;}ids.push(p.id);}draft();draw();}
+ function scoutingLine(player) {
+  if (!week) return '';
+  const clubNames = new Map(pool.map(p => [p.team_slug, p.team_name]));
+  const opponents = [];
+  for (const game of week.games) {
+   const match = /\/([^/@]+)@([^/]+)\.json$/.exec(game.source);
+   if (!match) continue;
+   const [, away, home] = match;
+   if (away === player.team_slug) opponents.push('at ' + (clubNames.get(home) || home));
+   if (home === player.team_slug) opponents.push('vs. ' + (clubNames.get(away) || away));
+  }
+  const lines = [];
+  if (opponents.length) {
+   lines.push(opponents.length + (opponents.length === 1 ? ' club game' : ' club games') + ' · ' + [...new Set(opponents)].join(', '));
+  }
+  const entries = week.leaderboard || [];
+  if (locked() && entries.length && entries.every(entry => Array.isArray(entry.lineup))) {
+   const picked = entries.filter(entry => entry.lineup.includes(player.id)).length;
+   lines.push('Picked by ' + Math.round(100 * picked / entries.length) + '% of entries');
+  }
+  return lines.join(' · ');
+ }
  function drawPool(){if(document.getElementById('weeklyCompetition')?.hidden)return;const q=$('playerSearch').value.trim().toLocaleLowerCase(),club=$('fantasyClub').value,filtered=pool.filter(p=>(!role||p.role===role)&&(!club||p.team_slug===club)&&(!q||`${p.name} ${p.team_name}`.toLocaleLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name)),max=Math.max(1,Math.ceil(filtered.length/18));page=Math.min(page,max-1);$('poolPrevious').disabled=!page;$('poolNext').disabled=page+1>=max;$('poolPage').textContent=`${page+1} / ${max}`;$('poolCount').textContent=filtered.length+' players';
-  $('playerPool').replaceChildren(...filtered.slice(page*18,page*18+18).map(p=>{const tile=el('article',undefined,'fantasy-player'+(ids.includes(p.id)?' selected':'')),photo=el('div',undefined,'fantasy-player-photo'),copy=el('div',undefined,'fantasy-player-copy');if(window.GLBPlayerCards&&p.photo)photo.append(GLBPlayerCards.photograph({name:p.name,teamSlug:p.team_slug,slug:p.id.split('/')[1],photo_source:p.photo,photo_crop:p.photo_crop,frozen_artwork:true}));else photo.append(el('span',p.name));const b=el('button',ids.includes(p.id)?'In your team':'Pick '+(p.role==='infield'?'infielder':p.role==='outfield'?'outfielder':'pitcher'));b.type='button';b.setAttribute('aria-label',(ids.includes(p.id)?'Remove ':'Pick ')+p.name);b.disabled=locked();b.onclick=()=>add(p);const link=el('a','Meet the player →');link.href=teamLink(p);copy.append(el('p',p.position,'fantasy-player-role'),el('h3',p.name),el('p',p.team_name,'fantasy-player-team'),link,b);tile.append(photo,copy);return tile;}));if(!filtered.length)$('playerPool').append(el('p','No players match that search.'));
+  $('playerPool').replaceChildren(...filtered.slice(page*18,page*18+18).map(p=>{const tile=el('article',undefined,'fantasy-player'+(ids.includes(p.id)?' selected':'')),photo=el('div',undefined,'fantasy-player-photo'),copy=el('div',undefined,'fantasy-player-copy');if(window.GLBPlayerCards&&p.photo)photo.append(GLBPlayerCards.photograph({name:p.name,teamSlug:p.team_slug,slug:p.id.split('/')[1],photo_source:p.photo,photo_crop:p.photo_crop,frozen_artwork:true}));else photo.append(el('span',p.name));const b=el('button',ids.includes(p.id)?'In your team':'Pick '+(p.role==='infield'?'infielder':p.role==='outfield'?'outfielder':'pitcher'));b.type='button';b.setAttribute('aria-label',(ids.includes(p.id)?'Remove ':'Pick ')+p.name);b.disabled=locked();b.onclick=()=>add(p);const link=el('a','Meet the player →');link.href=teamLink(p);copy.append(el('p',p.position,'fantasy-player-role'),el('h3',p.name),el('p',p.team_name,'fantasy-player-team'),link,b);const scouting=scoutingLine(p);if(scouting)copy.insertBefore(el('p',scouting,'fantasy-fine'),link);tile.append(photo,copy);return tile;}));if(!filtered.length)$('playerPool').append(el('p','No players match that search.'));
  }
  function drawTeam(){const result=GLBFantasy.validateWeekly(pool,ids),ps=result.players,slots=[ps.find(p=>p.role==='pitcher'),...ps.filter(p=>p.role==='infield'||p.role==='outfield')];while(slots.length<4)slots.push(null);$('lineupSlots').replaceChildren(...slots.map((p,i)=>{const slot=el('div',undefined,'fantasy-slot'+(!p?' empty':''));if(!p){slot.textContent=['Your pitcher','Position player 1','Position player 2','Position player 3'][i];return slot;}const who=el('div');who.append(el('strong',p.name),el('small',p.team_name+' · '+p.position));slot.append(who);if(!locked()){const b=el('button','×');b.type='button';b.setAttribute('aria-label','Remove '+p.name+' from team');b.onclick=()=>add(p);slot.append(b);}return slot;}));
   const same=ids.length===saved.length&&ids.every(id=>saved.includes(id));$('lineupValidation').textContent=result.valid?(locked()?'Your team is locked for this week.':saved.length&&same?'Your team is entered. You can change it until entries lock.':'Your four are ready.') :result.errors.join(' ');$('enterWeek').disabled=!week||locked()||!user||!result.valid||saving;$('enterWeek').textContent=!week?'No tournament open yet':locked()?'Entries locked':saving?'Saving…':saved.length?'Save team changes':'Enter this week';$('clearLineup').disabled=locked();$('fantasySignIn').hidden=!!user;$('entryConsent').hidden=!week||locked();$('entryHelp').textContent=!week?'Your practice picks stay on this device. They are not entered into a tournament.':locked()?'Check the standings below as game results are recorded.':'Your team counts only after you enter. You may update it before '+date(week.lock_at)+'.';

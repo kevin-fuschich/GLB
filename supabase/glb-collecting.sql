@@ -145,7 +145,15 @@ begin
  if n>=7 then perform glb_private.award(uid,'visits-7','Visited on seven different days'); end if;
  if n>=30 then perform glb_private.award(uid,'visits-30','Visited on thirty different days'); end if;
  -- Read approved work; do not install triggers in the existing review workflow.
- for contribution in select id,kind from public.glb_submissions where owner_id=uid and status='approved' and kind in ('claim','note') loop
+ for contribution in
+  select s.id,s.kind from public.glb_submissions s
+  where s.owner_id=uid and s.status='approved' and s.kind in ('claim','note')
+   and not exists(select 1 from glb_private.reward_credits r where r.owner_id=uid
+    and r.reward_key=(case s.kind when 'claim' then 'approved-claim:' else 'collaboration:' end)||s.id::text)
+  order by s.reviewed_at nulls last,s.created_at,s.id
+  limit (select greatest(0,2-count(*)) from glb_private.reward_credits r
+   where r.owner_id=uid and (r.reward_key like 'approved-claim:%' or r.reward_key like 'collaboration:%'))
+ loop
   if contribution.kind='claim' then
 
    perform glb_private.award(uid,'approved-claim:'||contribution.id,'Approved claim');

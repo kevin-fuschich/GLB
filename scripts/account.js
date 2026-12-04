@@ -15,6 +15,7 @@
   };
   async function render(user){
     const ticket=++revision; currentUser=user;
+    $('birthdayForm').reset();$('birthdayFields').disabled=true;$('birthdayStatus').textContent='';$('birthdayRemove').hidden=true;
     $('signedOut').hidden=!!user || !ready; $('signedIn').hidden=!user;
     if(!user){$('accountHome').hidden=true;$('chooseUserId').hidden=true;$('privateEmail').textContent='';$('myClaims').replaceChildren();$('mySubmissions').replaceChildren();notice(ready?'':'GLB accounts are opening soon. Please check back.');return;}
     $('privateEmail').textContent=user.email+' · Private';
@@ -25,6 +26,13 @@
       if(error)throw error;
       notice('');
       if(!profile){$('chooseUserId').hidden=false;return;}
+      client.rpc('glb_my_birthday').then(({data,error})=>{
+        if(ticket!==revision)return;
+        if(error){$('birthdayStatus').textContent='Birthday settings could not load. Refresh to try again.';return;}
+        $('birthdayMonth').value=data?.month||'';$('birthdayDay').value=data?.day||'';
+        $('birthdayRemove').hidden=!data;$('birthdayFields').disabled=false;
+        if(location.hash==='#birthday')$('birthday').scrollIntoView({block:'center'});
+      });
       $('publicId').textContent=profile.user_id;$('accountHome').hidden=false;
       client.rpc('glb_collect_visit').then(({error})=>{if(ticket===revision && !error && $('collectionSummary'))$('collectionSummary').textContent='Your participation rewards are recorded. Open your album to see your packs.';}).catch(()=>{});
       try{const path=sessionStorage.getItem('glb-contribution-return');if(path){const target=new URL(path,location.origin);if(target.origin===location.origin && target.pathname==='/contribute.html'){$('resumeContribution').href=target.pathname+target.search+target.hash;$('resumeContribution').hidden=false;}}}catch{}
@@ -78,6 +86,23 @@
     }catch{if(ticket===revision)notice('Your account could not be loaded. Refresh to try again.',true);}
   }
   if(!client){notice('Sign-in could not load. Refresh this page to try again.',true);return;}
+  async function saveBirthday(remove){
+    const ticket=revision;
+    const month=Number($('birthdayMonth').value),day=Number($('birthdayDay').value);
+    if(!remove && new Date(2000,month-1,day).getDate()!==day){$('birthdayStatus').textContent='Choose a valid day for that month.';return;}
+    $('birthdayFields').disabled=true;
+    try{
+      const {error}=await client.rpc('glb_save_birthday',{p_month:remove?null:month,p_day:remove?null:day});
+      if(error)throw error;
+      if(ticket!==revision)return;
+      if(remove)$('birthdayForm').reset();
+      $('birthdayRemove').hidden=remove;
+      $('birthdayStatus').textContent=remove?'Birthday removed.':'Birthday saved. Look for your pack in your collector’s book on your birthday.';
+    }catch{if(ticket===revision)$('birthdayStatus').textContent='Unable to save. Please try again.';}
+    finally{if(ticket===revision)$('birthdayFields').disabled=false;}
+  }
+  $('birthdayForm').onsubmit=e=>{e.preventDefault();saveBirthday(false);};
+  $('birthdayRemove').onclick=()=>saveBirthday(true);
   $('signInForm').addEventListener('submit',async event=>{
     event.preventDefault();if(!$('signInForm').reportValidity())return;
     const button=$('sendLink');button.disabled=true;notice('Sending your sign-in link…');

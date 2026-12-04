@@ -20,7 +20,8 @@
  function title(copy){const e=edition(copy);if(e.subset)return [e.name,e.subset,e.id].join(' · ');return `${e.name} · ${e.variant} · ${copy.serial}/${e.quantity}`;}
  function cardView(copy,inspect=false){
   const e=edition(copy);let root;
-  if(e.print){root=FieldstockSubsets.card(e);}
+  if(e.facts?.birthday_issue){root=GLBBirthdayCard(e);}
+  else if(e.print){root=FieldstockSubsets.card(e);}
   else if(archivePrints.has(e.facts?.card_number)){
    root=FieldstockSubsets.card(archivePrints.get(e.facts.card_number));
    root.classList.add('pack-owned-card');root.dataset.variant=e.variant.toLowerCase();
@@ -35,7 +36,7 @@
    img.alt=title(copy);button.setAttribute('aria-label','Turn over '+title(copy));
    button.onclick=()=>{back=!back;const printed=e.facts?.physical_copies?.[String(copy.serial)]||(e.quantity>100?e.facts?.photographic_master:null),path=back?(printed?.back||e.back_image):(printed?.front||e.front_image);if(path)img.src=safeImage(path);else{back=false;status('A printed back is being prepared for this card.');}};button.append(img);root.append(button);
   }
-  if(!root.querySelector('fieldstock-circulation')){
+  if(!e.facts?.birthday_issue && !root.querySelector('fieldstock-circulation')){
    const counts=el('fieldstock-circulation');counts.dataset.key=e.subject_id||e.id||copy.edition_id;root.append(counts);
   }
   if(inspect){const button=root.querySelector('button');if(button){button.setAttribute('aria-label','Inspect '+title(copy));button.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();detail(copy);},true);}}
@@ -43,7 +44,7 @@
  }
  function draw(){
   const q=$('bookSearch').value.trim().toLocaleLowerCase(),variant=$('bookVariant').value;
-  const filtered=cards.filter(c=>{const e=edition(c);return(!$('bookSubset').value||(e.subset||archivePrints.get(e.facts?.card_number)?.subset||'Baseball')===$('bookSubset').value)&&(!q||`${e.name} ${e.variant} ${e.facts?.player?.teamName||''}`.toLocaleLowerCase().includes(q))&&(!variant||e.variant===variant)&&(!$('tradeOnly').checked||c.available);});
+  const filtered=cards.filter(c=>{const e=edition(c);return(!$('bookSubset').value||((e.facts?.birthday_issue?'Birthday':e.subset)||archivePrints.get(e.facts?.card_number)?.subset||'Baseball')===$('bookSubset').value)&&(!q||`${e.name} ${e.variant} ${e.facts?.player?.teamName||''}`.toLocaleLowerCase().includes(q))&&(!variant||e.variant===variant)&&(!$('tradeOnly').checked||c.available);});
   const max=Math.max(1,Math.ceil(filtered.length/9));page=Math.min(page,max-1);$('bookPrevious').disabled=page===0;$('bookNext').disabled=page+1>=max;$('bookPageLabel').textContent=`Page ${page+1} of ${max}`;
   $('bookSummary').textContent=`${filtered.length} ${sample?'sample ':''}card${filtered.length===1?'':'s'} · Select a card to inspect its front and back.`;
   $('bookCount').textContent=`${cards.length} ${sample?'sample ':''}cards`;$('bookEditionCount').textContent=`${new Set(cards.map(c=>edition(c).id||edition(c).edition_id)).size} editions`;$('bookTradeCount').textContent=`${cards.filter(c=>c.available).length} for trade`;
@@ -118,6 +119,7 @@
     status('Pack opened. Check your collector’s book for the saved copies.');
     return;
    }
+   opened.sort((a,b)=>Number(!!edition(a).facts?.birthday_issue)-Number(!!edition(b).facts?.birthday_issue));
    const root=$('ownedReveal');
    root.hidden=false;
    GLBPackTable.mount(root,opened,{renderCard:copy=>cardView(copy),savedMessage:'Saved to your collector’s book.',onComplete:()=>{

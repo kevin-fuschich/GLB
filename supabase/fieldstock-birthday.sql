@@ -124,3 +124,39 @@ create trigger deliver_birthday_insert before update of opened_at on public.glb_
 revoke all on function glb_private.deliver_birthdays(),glb_private.open_birthday_insert(),glb_private.birthday_date(int,int,int),public.glb_save_birthday(int,int),public.glb_my_birthday() from public,anon,authenticated;
 grant execute on function public.glb_save_birthday(int,int),public.glb_my_birthday() to authenticated;
 select cron.schedule('glb-birthday-packs','*/10 * * * *','select glb_private.deliver_birthdays()');
+
+CREATE OR REPLACE FUNCTION glb_private.collection_hub()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+ perform glb_private.require_session();
+ return jsonb_build_object(
+ 'balance',(select coalesce(sum(amount),0) from glb_private.credit_ledger where owner_id=auth.uid()),
+ 'ledger',(select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at desc),'[]') from (select amount,reason,created_at from glb_private.credit_ledger where owner_id=auth.uid() order by created_at desc,id desc limit 50)t),
+ 'catalog',(select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'title',s.title,'season',s.season,'cards_per_pack',s.cards_per_pack,'cost',100,'released',coalesce(s.release_at<=now(),false),
+ 'available_packs',case when s.release_at<=now() then greatest(0,((select count(*) from glb_private.copies c join public.glb_editions e on e.id=c.edition_id where e.set_id=s.id and c.owner_id is null)/s.cards_per_pack)-(select count(*) from public.glb_packs p where p.set_id=s.id and p.opened_at is null)) else 0 end,
+ 'odds',(select coalesce(jsonb_agg(to_jsonb(v)),'[]') from (select e.variant,count(*) as remaining from glb_private.copies c join public.glb_editions e on e.id=c.edition_id where e.set_id=s.id and c.owner_id is null group by e.variant order by e.variant)v)
+ ) order by s.id),'[]') from public.glb_sets s where s.id<>'fieldstock-birthday'),
+ 'trade_copies',(select coalesce(jsonb_agg(l.copy_id),'[]') from glb_private.trade_listings l join glb_private.copies c on c.id=l.copy_id where l.owner_id=auth.uid() and c.owner_id=auth.uid()));
+end;$function$;
+CREATE OR REPLACE FUNCTION glb_private.weekly_claim(p_week text)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare reward glb_private.weekly_rewards;s public.glb_sets;pid uuid;slots bigint;key text:='weekly-winner:'||p_week;
+begin
+ perform glb_private.require_session();select * into reward from glb_private.weekly_rewards where tournament_id=p_week and owner_id=auth.uid()for update;
+ if not found then raise exception 'No winning pack for this week';end if;if reward.pack_id is not null then return reward.pack_id;end if;
+ select * into s from public.glb_sets where id<>'fieldstock-birthday' and release_at<=now() order by release_at desc,id limit 1 for update;
+ if not found then return null;end if;
+ select count(*) into slots from glb_private.copies c join public.glb_editions e on e.id=c.edition_id where e.set_id=s.id and c.owner_id is null;
+ slots:=slots-(select count(*)*s.cards_per_pack from public.glb_packs where set_id=s.id and opened_at is null);
+ if slots<s.cards_per_pack then return null;end if;
+ insert into public.glb_packs(owner_id,set_id,reward_key,earned_for)values(auth.uid(),s.id,key,'GLB Fantasy weekly winner')on conflict(owner_id,reward_key)do update set earned_for=excluded.earned_for returning id into pid;
+ update glb_private.weekly_rewards set pack_id=pid where tournament_id=p_week and owner_id=auth.uid();return pid;
+end;$function$;

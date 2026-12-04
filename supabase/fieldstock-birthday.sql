@@ -97,7 +97,7 @@ begin
    insert into public.glb_packs(owner_id,set_id,earned_for,reward_key) values(b.owner_id,s.id,'Birthday pack · includes a unique 1/1','birthday:'||y) returning id into pid;
    insert into glb_private.birthday_gifts(pack_id) values(pid) returning * into gift;
    insert into public.glb_editions(id,set_id,subject_id,name,variant,quantity,front_image,facts)
-   values(gift.edition_id,'fieldstock-birthday',gift.edition_id,'Rafael Montoya · Birthday '||gift.issue,'Birthday',1,'assets/fieldstock/birthday/rafael-montoya-cake.webp',jsonb_build_object('insert_title','Rafael Montoya','club','Tijuana Técnicos','caption','A teammate lights the candle while Rafael Montoya holds the cake in the Tijuana dugout.','birthday_issue',gift.issue,'issue_year',y,'design',replace(substr(gift.edition_id,4),'-','')));
+   values(gift.edition_id,'fieldstock-birthday',gift.edition_id,'Rafael Montoya · Birthday '||gift.issue,'Birthday',1,'assets/fieldstock/birthday/rafael-montoya-table.webp',jsonb_build_object('insert_title','Rafael Montoya','club','Tijuana Técnicos','caption','A teammate lights the candle while Rafael Montoya holds the cake in the Tijuana dugout.','birthday_issue',gift.issue,'issue_year',y,'design',replace(substr(gift.edition_id,4),'-','')));
    insert into glb_private.copies(edition_id,serial) values(gift.edition_id,1);
    update public.glb_sets set release_at=now() where id='fieldstock-birthday' and release_at is null;
   end if;

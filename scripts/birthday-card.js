@@ -17,7 +17,13 @@ window.GLBBirthdayCard=function(edition){
  stripes.style.backgroundImage='repeating-linear-gradient(68deg,'+stops.join(',')+')';
  front.append(make('span','birthday-brand','FIELDSTOCK'),photo,stripes,make('strong','birthday-head',title),make('span','birthday-sub',(edition.facts.club||'Spokane Alloys')+' · '+year),make('span','birthday-stub',serial+'   •   1/1'));
  back.append(make('span','birthday-brand','FIELDSTOCK'),make('strong','birthday-head',title),make('span','birthday-text',edition.facts.caption||'A seat at OGWA Stadium for your birthday. This ticket’s foil pattern and issue number belong to a single FIELDSTOCK insert.'),make('span','birthday-stub',serial+'   •   1/1'));
- const flip=shown=>{front.hidden=shown;back.hidden=!shown;button.setAttribute('aria-pressed',String(shown));button.setAttribute('aria-label',serial+' · '+title+' · '+(shown?'back':'front')+'. Flip card');};
+ if(edition.front_image.endsWith('-table.webp')){
+  front.replaceChildren(photo);
+  front.style.cssText='aspect-ratio:auto;border:0;display:block';
+  photo.style.cssText='width:100%;height:auto;display:block';
+  back.append(stripes);
+ }
+ const flip=shown=>{front.hidden=shown;if(edition.front_image.endsWith("-table.webp"))front.style.display=shown?"none":"block";back.hidden=!shown;button.setAttribute('aria-pressed',String(shown));button.setAttribute('aria-label',serial+' · '+title+' · '+(shown?'back':'front')+'. Flip card');};
  button.append(front,back);flip(false);button.onclick=()=>flip(!front.hidden);
  wrapper.append(button);return wrapper;
 };

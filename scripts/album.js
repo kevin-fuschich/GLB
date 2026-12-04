@@ -4,6 +4,15 @@
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
  let editions=new Map(),sets=new Map(),copies=[],page=0,revision=0;
  const message=t=>{$('collectionStatus').textContent=t;};
+ async function readEditions(){
+  const data=[];
+  for(let offset=0;;offset+=500){
+   const page=await client.from('glb_editions').select('*').order('id').range(offset,offset+499);
+   if(page.error)return page;
+   data.push(...page.data);
+   if(page.data.length<500)return {data,error:null};
+  }
+ }
  async function rpc(name,args){const r=await client.rpc(name,args);if(r.error)throw r.error;return r.data;}
  function imageFor(e){const image=el('img');const url=new URL(e.front_image,location.href);if(url.origin!==location.origin)throw Error('Unrecognized artwork source');image.src=url.href;image.alt=e.name+' · '+e.variant+' physical FIELDSTOCK card';image.loading='lazy';return image;}
  function miniature(copy){const e=editions.get(copy.edition_id);if(!e)return el('p','Card record unavailable');const wrap=el('div');wrap.append(imageFor(e),el('p',e.name+' · '+e.variant+' · '+copy.serial+'/'+e.quantity));return wrap;}
@@ -29,7 +38,7 @@
    $('collection').hidden=true;if(!user){copies=[];$('pockets').replaceChildren();message('Sign in to earn packs, open them and access your album.');return;}
    await rpc('glb_collecting_ready');const profile=await client.from('glb_profiles').select('user_id').eq('id',user.id).maybeSingle();if(profile.error)throw profile.error;if(!profile.data){message('Choose your public User ID on your account page to start collecting.');return;}await rpc('glb_collect_visit');
    const preferences=await client.from('glb_showcases').select('theme').eq('owner_id',user.id).maybeSingle();if(ticket!==revision)return;if(!preferences.error&&preferences.data)document.body.dataset.albumTheme=preferences.data.theme;
-   const [setResult,editionResult,packResult,album,ledger,transfers]=await Promise.all([client.from('glb_sets').select('*'),client.from('glb_editions').select('*'),client.from('glb_packs').select('*').order('earned_at'),rpc('glb_my_album'),rpc('glb_discovery'),rpc('glb_my_transfers')]);
+   const [setResult,editionResult,packResult,album,ledger,transfers]=await Promise.all([client.from('glb_sets').select('*'),readEditions(),client.from('glb_packs').select('*').order('earned_at'),rpc('glb_my_album'),rpc('glb_discovery'),rpc('glb_my_transfers')]);
    if(ticket!==revision)return;for(const result of [setResult,editionResult,packResult])if(result.error)throw result.error;
    sets=new Map(setResult.data.map(s=>[s.id,s]));editions=new Map(editionResult.data.map(e=>[e.id,e]));copies=album.sort((a,b)=>a.edition_id.localeCompare(b.edition_id)||a.serial-b.serial);
    const selected=$('setFilter').value;$('setFilter').replaceChildren(new Option('All sets',''),...setResult.data.map(s=>new Option(`${s.title} · ${s.season}`,s.id)));$('setFilter').value=selected;

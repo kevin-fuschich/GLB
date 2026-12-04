@@ -3,7 +3,7 @@
   const archive = 'events/donk_championship.html';
   let pending;
   async function readArchive() {
-    const response = await fetch(archive);
+    const response = await fetch('events/fieldstock-2026-prints.html');
     if (!response.ok) throw Error('The DONK archive is unavailable.');
     const template = document.createElement('template');
     template.innerHTML = await response.text();

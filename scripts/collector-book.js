@@ -4,6 +4,16 @@
  const client=window.GLBAuth?.client,params=new URLSearchParams(location.search),sample=params.get('sample')==='1',publicUser=params.get('user');
  let cards=[],page=0,owner=false,handle='',profile=null,epoch=0,showcaseExists=false;
  const status=t=>{$('bookStatus').textContent=t;};
+ async function readEditions(){
+  const data=[];
+  for(let offset=0;;offset+=500){
+   const page=await client.from('glb_editions').select('*').order('id').range(offset,offset+499);
+   if(page.error)return page;
+   data.push(...page.data);
+   if(page.data.length<500)return {data,error:null};
+  }
+ }
+ let archivePrints=new Map();
  const rpc=async(name,args)=>{if(!client)throw Error('Sign in to use your collection.');const r=await client.rpc(name,args);if(r.error)throw Error(r.error.message);return r.data;};
  function safeImage(path){const u=new URL(path,location.href);if(u.origin!==location.origin||!['http:','https:'].includes(u.protocol))throw Error('Artwork unavailable');return u.href;}
  function edition(copy){return copy.edition||copy;}
@@ -11,6 +21,14 @@
  function cardView(copy,inspect=false){
   const e=edition(copy);let root;
   if(e.print){root=FieldstockSubsets.card(e);}
+  else if(archivePrints.has(e.facts?.card_number)){
+   root=FieldstockSubsets.card(archivePrints.get(e.facts.card_number));
+   root.classList.add('pack-owned-card');root.dataset.variant=e.variant.toLowerCase();
+   if(e.quantity<=100){
+    for(const face of root.querySelectorAll('.fs-front,.fs-back'))face.append(el('span',copy.serial+'/'+e.quantity,'fs-serial-stamp'));
+   }
+   root.append(el('p',e.variant+' · '+copy.serial+'/'+e.quantity,'pack-edition-label'));
+  }
   else if(e.facts?.player&&window.GLBPackReveal){root=GLBPackReveal.card(e,copy);}
   else{root=el('div',undefined,'book-sample-card');const button=el('button'),img=el('img');button.type='button';let back=false;
    try{img.src=safeImage(e.facts?.physical_copies?.[String(copy.serial)]?.front||(e.quantity>100?e.facts?.photographic_master?.front:null)||e.front_image);}catch{img.alt='Card artwork unavailable';}
@@ -25,7 +43,7 @@
  }
  function draw(){
   const q=$('bookSearch').value.trim().toLocaleLowerCase(),variant=$('bookVariant').value;
-  const filtered=cards.filter(c=>{const e=edition(c);return(!$('bookSubset').value||(e.subset||'Baseball')===$('bookSubset').value)&&(!q||`${e.name} ${e.variant} ${e.facts?.player?.teamName||''}`.toLocaleLowerCase().includes(q))&&(!variant||e.variant===variant)&&(!$('tradeOnly').checked||c.available);});
+  const filtered=cards.filter(c=>{const e=edition(c);return(!$('bookSubset').value||(e.subset||archivePrints.get(e.facts?.card_number)?.subset||'Baseball')===$('bookSubset').value)&&(!q||`${e.name} ${e.variant} ${e.facts?.player?.teamName||''}`.toLocaleLowerCase().includes(q))&&(!variant||e.variant===variant)&&(!$('tradeOnly').checked||c.available);});
   const max=Math.max(1,Math.ceil(filtered.length/9));page=Math.min(page,max-1);$('bookPrevious').disabled=page===0;$('bookNext').disabled=page+1>=max;$('bookPageLabel').textContent=`Page ${page+1} of ${max}`;
   $('bookSummary').textContent=`${filtered.length} ${sample?'sample ':''}card${filtered.length===1?'':'s'} · Select a card to inspect its front and back.`;
   $('bookCount').textContent=`${cards.length} ${sample?'sample ':''}cards`;$('bookEditionCount').textContent=`${new Set(cards.map(c=>edition(c).id||edition(c).edition_id)).size} editions`;$('bookTradeCount').textContent=`${cards.filter(c=>c.available).length} for trade`;
@@ -62,7 +80,7 @@
  async function offerCard(target){
   const actions=$('bookCardActions'),feedback=$('bookCardFeedback');feedback.textContent='Loading your copies…';
   try{const {data:{user}}=await client.auth.getUser();if(!user)throw Error('Sign in on your account page to make an offer.');
-   const [mine,result]=await Promise.all([rpc('glb_my_album'),client.from('glb_editions').select('*')]);if(result.error)throw result.error;
+   const [mine,result]=await Promise.all([rpc('glb_my_album'),readEditions()]);if(result.error)throw result.error;
    const editions=new Map(result.data.map(e=>[e.id,e]));const choices=mine.filter(c=>c.copy_id!==target.copy_id&&editions.has(c.edition_id));if(!choices.length)throw Error('You need a collected card to offer in exchange.');
    const select=el('select');select.setAttribute('aria-label','Your offered card');for(const c of choices){const e=editions.get(c.edition_id);select.append(new Option(`${e.name} · ${e.variant} · ${c.serial}/${e.quantity}`,c.copy_id));}
    const button=el('button','Send this trade offer');button.type='button';button.onclick=async()=>{button.disabled=true;try{await rpc('glb_propose_trade',{p_offered:select.value,p_wanted:target.copy_id});feedback.textContent='Offer sent. The collector can accept or decline it in Trade offers. It expires in 48 hours.';}catch(error){feedback.textContent=error.message;button.disabled=false;}};
@@ -117,11 +135,12 @@
  async function load(){$('ownedReveal').hidden=true;const ticket=++epoch;owner=false;cards=[];page=0;close();$('bookSettings').hidden=true;$('bookOffers').hidden=true;$('bookPacks').hidden=true;$('bookShop').hidden=true;$('bookWelcome').hidden=true;$('bookPages').hidden=true;$('open-packs').hidden=sample||!!publicUser;$('packGuest').hidden=true;status('Finding your book…');
   try{
    if(sample){const r=await fetch('data/pack-preview.json?v=20261115-photo2');if(!r.ok)throw Error('The sample book could not load.');const data=await FieldstockSubsets.mixedSample(await r.json());if(ticket!==epoch)return;cards=data.map((e,i)=>({copy_id:'sample-'+i,serial:e.serial,edition:e,available:i===2||i===4,wanted:''}));$('sampleNotice').hidden=false;cover({theme:'forest'});draw();status('Sample book · no real cards, ownership or trades.');const selected=cards.find(c=>c.copy_id===params.get('copy'));if(selected)detail(selected);return;}
+   archivePrints=new Map((await FieldstockSubsets.catalog()).map(entry=>[entry.id,entry]));
    if(publicUser){if(!/^[a-z0-9_]{3,24}$/.test(publicUser))throw Error('This collector’s book is unavailable.');const book=await rpc('glb_collector_book',{p_user:publicUser});if(ticket!==epoch)return;if(!book)throw Error('This book is private or has not been published.');cards=book.cards.map(c=>({...c,edition:{...c,id:c.edition_id}}));cover(book);$('pagesHeading').textContent='The collection';draw();status('Public collector’s book · availability is checked again before any trade.');const selected=cards.find(c=>c.copy_id===params.get('copy'));if(selected)detail(selected);return;}
    if(!client)throw Error('The account service is unavailable. Try again shortly.');const {data:{session},error}=await client.auth.getSession();if(error)throw error;const user=session?.user;if(ticket!==epoch)return;
    if(!user){$('packGuest').hidden=false;status('Sign in to collect, display and trade your cards.');const link=el('a',' Sign in →');link.href='account.html';$('bookStatus').append(link);$('bookWelcome').hidden=false;return;}
    const result=await client.from('glb_profiles').select('id,user_id').eq('id',user.id).maybeSingle();if(result.error)throw result.error;if(!result.data)throw Error('Choose your User ID on the account page first.');profile=result.data;handle=profile.user_id;await rpc('glb_collect_visit');if(ticket!==epoch)return;
-   const [mine,editionResult,listingResult,settings]=await Promise.all([rpc('glb_my_album'),client.from('glb_editions').select('*'),rpc('glb_my_trade_listings'),client.from('glb_showcases').select('display_name,bio,theme,book_published').eq('owner_id',user.id).maybeSingle()]);if(ticket!==epoch)return;if(editionResult.error)throw editionResult.error;if(settings.error)throw settings.error;
+   const [mine,editionResult,listingResult,settings]=await Promise.all([rpc('glb_my_album'),readEditions(),rpc('glb_my_trade_listings'),client.from('glb_showcases').select('display_name,bio,theme,book_published').eq('owner_id',user.id).maybeSingle()]);if(ticket!==epoch)return;if(editionResult.error)throw editionResult.error;if(settings.error)throw settings.error;
    const editions=new Map(editionResult.data.map(e=>[e.id,e])),listed=new Map(listingResult.map(l=>[l.copy_id,l]));cards=mine.filter(c=>editions.has(c.edition_id)).map(c=>({...c,edition:editions.get(c.edition_id),available:listed.has(c.copy_id),wanted:listed.get(c.copy_id)?.wanted||''}));owner=true;showcaseExists=!!settings.data;cover({...settings.data,user_id:handle});$('publishBook').checked=!!settings.data?.book_published;$('bookSettings').hidden=false;const share=$('bookShare');share.href='book.html?'+new URLSearchParams({user:handle});share.hidden=!settings.data?.book_published;draw();$('bookWelcome').hidden=cards.length>0;status(cards.length?'Your collector’s book is up to date.':'Your book is ready. Open a pack to add your first cards.');await Promise.all([offers(),packs(),shop()]);
   }catch(error){if(ticket===epoch)status(error.message||'Your book could not load. Please refresh.');}
  }

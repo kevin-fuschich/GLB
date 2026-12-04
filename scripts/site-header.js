@@ -299,3 +299,53 @@
     desktop.addEventListener('change', () => setOpen(false));
   }
 })();
+
+// Group edition counts by their shared card design. Each page reads one snapshot.
+(() => {
+  const scriptURL=document.currentScript.src;
+  const visible=new Set();
+  let groups, pending, refreshed=0, timer;
+  async function refresh() {
+    if (pending || !visible.size || document.hidden) return;
+    pending=true;
+    try {
+      if (!window.GLBRecords) await import(new URL('glb-records.js',scriptURL).href);
+      const run=await GLBRecords.read('rpc/glb_fieldstock_run',{});
+      const byKey=new Map();
+      for (const e of run.editions) {
+        if (!byKey.has(e.subject)) byKey.set(e.subject,[]);
+        const group=byKey.get(e.subject);
+        group.push(e);
+        byKey.set(e.id,group);
+      }
+      groups=byKey;
+      refreshed=Date.now();
+    } catch { groups=null; }
+    finally { pending=false; }
+    for (const label of visible) label.render();
+  }
+  class Circulation extends HTMLElement {
+    static get observedAttributes(){return ['data-key'];}
+    connectedCallback(){
+      visible.add(this);
+      this.style.display='block';
+      this.render();
+      if (Date.now()-refreshed>15000) refresh();
+      timer ||= setInterval(refresh,30000);
+    }
+    disconnectedCallback(){
+      visible.delete(this);
+      if (!visible.size){clearInterval(timer);timer=null;}
+    }
+    attributeChangedCallback(){if(this.isConnected)this.render();}
+    render(){
+      const rows=groups?.get(this.dataset.key);
+      const text=rows ? rows.map(e=>(e.printed-e.unpulled)+' / '+e.size+' '+e.variant).join(' · ') : '';
+      const value=text ? 'In circulation: '+text : groups===null ? 'Circulation temporarily unavailable.' : groups ? '' : 'Checking circulation…';
+      if(this.textContent!==value)this.textContent=value;
+    }
+  }
+  customElements.define('fieldstock-circulation',Circulation);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
+})();

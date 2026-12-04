@@ -17,6 +17,9 @@
    img.alt=title(copy);button.setAttribute('aria-label','Turn over '+title(copy));
    button.onclick=()=>{back=!back;const printed=e.facts?.physical_copies?.[String(copy.serial)]||(e.quantity>100?e.facts?.photographic_master:null),path=back?(printed?.back||e.back_image):(printed?.front||e.front_image);if(path)img.src=safeImage(path);else{back=false;status('A printed back is being prepared for this card.');}};button.append(img);root.append(button);
   }
+  if(!root.querySelector('fieldstock-circulation')){
+   const counts=el('fieldstock-circulation');counts.dataset.key=e.subject_id||e.id||copy.edition_id;root.append(counts);
+  }
   if(inspect){const button=root.querySelector('button');if(button){button.setAttribute('aria-label','Inspect '+title(copy));button.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();detail(copy);},true);}}
   return root;
  }

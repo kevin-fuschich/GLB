@@ -290,6 +290,9 @@
     if(link){const file=text('a','Player file →','fs-file');file.href=`player.html?team=${encodeURIComponent(player.teamSlug)}&player=${encodeURIComponent(player.slug)}`;card.append(file);}
     paint(player,record);
     if(frozen)return card;
+    const circulation=document.createElement('fieldstock-circulation');
+    circulation.dataset.key='player/'+player.teamSlug+'/'+player.slug;
+    card.append(circulation);
     if(link)addRosterClaim(card,player);
     // Read canonical roster details and one shared season request for all cards on the page.
     const roster=readRoster(player.teamSlug).catch(()=>null);

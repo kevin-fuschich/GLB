@@ -69,7 +69,10 @@
    }
   }
   const label=node('p',`${edition.variant} · ${copy.serial}/${edition.quantity}`,'pack-edition-label');
-  wrap.append(label);return wrap;
+  wrap.append(label);
+  const key=edition.subject_id || edition.id || edition.facts.player?.card_id;
+  if(key){const counts=document.createElement('fieldstock-circulation');counts.dataset.key=key;wrap.append(counts);}
+  return wrap;
  }
  window.GLBPackReveal={mount,card};
 })();

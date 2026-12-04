@@ -22,7 +22,7 @@ create or replace function glb_private.fieldstock_run() returns jsonb language s
  with pulled as (
   select edition_id,count(*) n from glb_private.copies where owner_id is not null group by edition_id
  ), editions as (
-  select e.id,e.name,e.variant,e.quantity,e.quantity-coalesce(p.n,0) unpulled,
+  select e.id,e.subject_id,e.name,e.variant,e.quantity,e.quantity-coalesce(p.n,0) unpulled,
   coalesce(e.facts->>'subset','Players') series
   from public.glb_editions e left join pulled p on p.edition_id=e.id where e.set_id='fieldstock-2026'
  ), totals as (
@@ -31,7 +31,7 @@ create or replace function glb_private.fieldstock_run() returns jsonb language s
  select jsonb_build_object('released',coalesce(s.release_at<=now(),false),'printed',t.printed,'unpulled',t.unpulled,
  'pack_size',s.cards_per_pack,'packs',case when s.release_at<=now() then greatest(0,floor(t.unpulled/s.cards_per_pack)-
  (select count(*) from public.glb_packs p where p.set_id=s.id and p.opened_at is null)) else 0 end,
- 'editions',(select jsonb_agg(jsonb_build_object('name',name,'series',series,'variant',variant,'size',quantity,'printed',quantity,'unpulled',unpulled)
+ 'editions',(select jsonb_agg(jsonb_build_object('id',id,'subject',subject_id,'name',name,'series',series,'variant',variant,'size',quantity,'printed',quantity,'unpulled',unpulled)
  order by series,name,quantity desc,id) from editions))
  from public.glb_sets s cross join totals t where s.id='fieldstock-2026'
 $$;

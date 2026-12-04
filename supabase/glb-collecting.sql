@@ -147,13 +147,13 @@ begin
  -- Read approved work; do not install triggers in the existing review workflow.
  for contribution in select id,kind from public.glb_submissions where owner_id=uid and status='approved' and kind in ('claim','note') loop
   if contribution.kind='claim' then
-   perform glb_private.award(uid,'valid-claim:'||contribution.id,'Verified claim submission');
+
    perform glb_private.award(uid,'approved-claim:'||contribution.id,'Approved claim');
   else
    perform glb_private.award(uid,'collaboration:'||contribution.id,'Approved collaboration');
   end if;
  end loop;
- for credit in select * from glb_private.reward_credits r where r.owner_id=uid and not exists(select 1 from public.glb_packs p where p.owner_id=uid and p.reward_key=r.reward_key) loop
+ for credit in select * from glb_private.reward_credits r where r.owner_id=uid and r.reward_key not like 'valid-claim:%' and not exists(select 1 from public.glb_packs p where p.owner_id=uid and p.reward_key=r.reward_key) loop
  perform glb_private.award(uid,credit.reward_key,credit.reason); end loop;
 end; $$;
 create or replace function public.glb_open_pack(p_pack uuid) returns jsonb language plpgsql security definer set search_path='' as $$

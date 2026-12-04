@@ -14,8 +14,7 @@ Public discovery counts are opened copies per edition. Individual serials identi
 
 - Welcome: one pack for an account with a public User ID.
 - Return visits: one pack at 3, 7 and 30 distinct UTC dates. Page refreshes and token refreshes cannot inflate the count.
-- Legitimate claim + approved claim: two separately labeled rewards after Board approval verifies legitimacy. Pending or declined submissions do not earn packs. Approved rewards are reconciled on album visits without adding triggers to the existing review workflow.
-- Collaboration: one reward per approved note.
+- The first two approved entries per collector (claims and collaboration notes combined) each earn 100 credits. Approval order determines eligibility. Existing earned credits count toward the two rewards.
 - Unique reward keys prevent reissuance; additional rules can use the same ledger.
 
 A distinct Board validation state can later award the legitimate-submission pack before final approval. Do not pay for raw submissions. Before broader launch, review account farming, same-subject resubmissions and collusive Board-approved notes; existing moderation is the first control, not a guarantee against abuse.

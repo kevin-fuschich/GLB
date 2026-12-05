@@ -44,3 +44,12 @@
 .page .donk-base-entry>.driver-claim{max-width:350px;width:100%;margin:4px auto 0;padding:12px 0 0;background:transparent;border:0;border-top:1px solid #cdd4d3}
 .page .donk-base-entry .driver-action{font-size:11px}
 @media(prefers-reduced-motion:reduce){.donk-base-card .fs-inner{transition:none}}
+
+/* Use the finished photographic print wherever the DB-002 base card appears. */
+.donk-base-card .fs-face.fs-front:has(img[src$="/toi-boi-roi-candid-v1.webp"]) {
+  --press-face: url('assets/fieldstock/proofs/db-002-base-front.webp');
+  background: var(--press-face) center / 100% 100% no-repeat !important;
+}
+.donk-base-card .fs-front:has(img[src$="/toi-boi-roi-candid-v1.webp"]) > :is(.fs-front-brand,.fs-nameplate,.fs-photo) {
+  opacity: 0;
+}

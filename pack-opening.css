@@ -97,10 +97,6 @@
 .pack-footer a {color:inherit}
 
 /* Leave a tabletop margin around the print, including the photographed proofs. */
-.pack-owned-card .fs-card,.subset-print .fs-card {
-  padding:clamp(10px,4%,20px);
-  background:#bdb4a9 url('assets/fieldstock/physical-card-stock.webp') left center / 2300% 115% no-repeat;
-}
 .pack-owned-card[data-photo-print=true] .fs-card .fs-inner {inset:9% 8%}
 .pack-owned-card[data-photo-print=true] .fs-card .fs-face[data-photo-print=true] {
   inset:0;
@@ -114,7 +110,7 @@
   object-fit:fill;
 }
 .pack-owned-card[data-photo-print=true] .fs-inner {box-shadow:none}
-.pack-owned-card .fs-flip-note,.subset-print .fs-flip-note {color:#273238}
+.pack-table .fs-flip-note {color:#e4d8bc}
 
 .pack-table-stage { position:relative }
 .pack-table-controls button {cursor:pointer;font:700 14px system-ui;padding:12px 18px}

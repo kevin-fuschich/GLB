@@ -101,9 +101,17 @@
   padding:clamp(10px,4%,20px);
   background:#bdb4a9 url('assets/fieldstock/physical-card-stock.webp') left center / 2300% 115% no-repeat;
 }
-.pack-owned-card .fs-flipper,.subset-print .fs-flipper {
-  rotate:-2deg;
-  filter:drop-shadow(1px 2px 0 #695e51) drop-shadow(2px 4px 3px #42372852);
+.pack-owned-card[data-photo-print=true] .fs-card .fs-inner {inset:9% 8%}
+.pack-owned-card[data-photo-print=true] .fs-card .fs-face[data-photo-print=true] {
+  inset:0;
+  box-shadow:var(--fs-contact-shadow);
+}
+.pack-owned-card[data-photo-print=true] .fs-card .fs-flipper {
+  background:#40291c var(--fs-table-photo) left top / 1400% auto no-repeat;
+}
+.pack-owned-card .fs-face[data-photo-print=true] .fs-photographed-print {
+  height:100%;
+  object-fit:fill;
 }
 .pack-owned-card[data-photo-print=true] .fs-inner {box-shadow:none}
 .pack-owned-card .fs-flip-note,.subset-print .fs-flip-note {color:#273238}

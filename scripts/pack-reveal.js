@@ -57,7 +57,7 @@
     const target=wrap.querySelector(face);if(!target)continue;
     const image=node('img',null,'fs-photographed-print');image.src=url.href;image.alt=`${edition.name} · ${edition.variant} · ${copy.serial}/${edition.quantity} · ${face==='.fs-front'?'front':'back'}`;
     target.replaceChildren(image);
-    if(face==='.fs-back') target.append(node('small','© 2026 Global League Baseball. All rights reserved.','fs-print-imprint'));
+    if(face==='.fs-back') target.append(node('small','(c) 2026 Global League Baseball. All rights reserved. FIELDSTOCK card designs and original GLB artwork are the property of Global League Baseball.','fs-print-imprint'));
     target.dataset.photoPrint='true';wrap.dataset.photoPrint='true';if(face==='.fs-front')physicalFront=true;
    }
   }

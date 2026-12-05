@@ -165,3 +165,79 @@
   background: #f4ead4;
   color: #302a20;
 }
+
+/* Overprint the club photograph, wordmark and name on the FIELDSTOCK press proof. */
+.fs-card .fs-face.fs-front:has(> .fs-photo) {
+  --press-face: url('assets/fieldstock/2026-press-face.webp');
+  background: var(--press-face) center / 100% 100% no-repeat !important;
+  border: 0;
+}
+.fs-card .fs-front:has(> .fs-photo) > .fs-photo {
+  position: absolute;
+  inset: 12.9% 4.3% 24.3%;
+  border: 0;
+  background: transparent;
+  mix-blend-mode: hard-light;
+}
+.fs-card .fs-front:has(> .fs-photo) > .fs-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(116deg, #fff4da22, transparent 42%, #19273a10);
+}
+.fs-card .fs-front:has(> .fs-photo) .fs-front-brand {
+  position: absolute;
+  inset: 2.8% 6.8% auto;
+  height: 8.4%;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  filter: none;
+}
+.fs-card .fs-front:has(> .fs-photo) .fs-nameplate {
+  position: absolute;
+  inset: 77.6% 8% 4.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 2% 3%;
+  border: 0;
+  background: transparent;
+  color: #222330 !important;
+}
+.fs-card .fs-front:has(> .fs-photo) .fs-name {
+  font: 800 italic 5.3cqw/1 Georgia, serif;
+  text-shadow: 0 1px #fff6;
+}
+.fs-card .fs-front:has(> .fs-photo) .fs-club {
+  margin-top: 1cqw;
+  color: #4b4036 !important;
+  font: 700 2.25cqw/1.1 Arial, sans-serif;
+  letter-spacing: .12em;
+}
+.fs-card .fs-front:has(> .fs-photo) :is(.fs-year,.donk-base-number) {
+  position: absolute;
+  inset: auto 0 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  background: none;
+  color: #5b4939 !important;
+  font: 700 1.85cqw/1 Arial, sans-serif;
+  letter-spacing: .13em;
+  text-align: center;
+}
+.fs-card .fs-face.fs-back:not([data-photo-print=true]) {
+  border: .8cqw solid #ae935d;
+  border-image: url('assets/fieldstock/2026-press-face.webp') 22 / 1 stretch;
+  background: var(--fs-paper);
+}
+.fs-card .fs-back:not([data-photo-print=true]) :is(.fs-back-club,.fs-stats caption,h4) {
+  background: transparent;
+  color: #3d3329;
+  border-bottom: 1px solid #a18d6a;
+}

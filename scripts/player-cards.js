@@ -333,12 +333,19 @@
       plate.append(text('strong',data.name,'fs-name'),text('span',`${name} • ${data.position}`,'fs-club'),text('span','2026','fs-year'));
       front.append(photo,mark,plate);
       const back = reverse(data,stats,code);
-      const file = basePrint && photographedCards.get(data.teamSlug+'/'+data.slug);
+      const subject = data.teamSlug+'/'+data.slug;
+      const master = {
+        'spokane-alloys/kellan-brynden':'kellan-brynden-base-52',
+        'albuquerque-aeros/idris-kourouma':'idris-kourouma-base-317'
+      }[subject];
+      const file = basePrint && (master || photographedCards.get(subject));
       if (file) {
-        for (const [face,side] of [[front,'front'],[back,'back']]) {
+        // Older backs contain prior-season statistics and obsolete issue numbers.
+        const faces = master ? [[front,'front'],[back,'back']] : [[front,'front']];
+        for (const [face,side] of faces) {
           const image = document.createElement('img');
           image.alt = side === 'front' ? data.name+' · '+name+' · FIELDSTOCK' : '';
-          image.src = new URL('../images/cards/fieldstock/'+file.replace('-front','-'+side),brandRoot).href;
+          image.src = new URL(master ? 'proofs/'+master+'-'+side+'.webp' : '../images/cards/fieldstock/'+file,brandRoot).href;
           image.className = 'fs-complete-print';
           image.onload = () => face.classList.add('fs-print-loaded');
           image.onerror = () => image.remove();

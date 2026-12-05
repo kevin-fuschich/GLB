@@ -245,6 +245,7 @@
 /* A finished photograph already contains the printed face, edge and surface. */
 .fs-card .fs-complete-print { display:none; }
 .fs-card:has(.fs-print-loaded) .fs-inner { inset:0; rotate:none; }
+.fs-card:has(.fs-front.fs-print-loaded) .fs-back:not(.fs-print-loaded) {inset:9% 8%}
 .fs-card .fs-face.fs-print-loaded {
   inset:0;
   padding:0;

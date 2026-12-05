@@ -4,7 +4,9 @@ Every GLB collectible card must look like a photograph of a tangible printed car
 
 Use cream cardstock, sharp corners, visible paper thickness, natural contact shadows, subtle printed grain, navy ink and restrained gold FIELDSTOCK branding. Show the whole physical card and a narrow margin of tabletop. Preserve established identities and artwork. Avoid flat digital panels, floating interface tiles, plastic frames or exaggerated distressing.
 
-The DONK tabletop photographs in `assets/events/driver-cards/` are the approved visual reference. Shared player cards use `assets/fieldstock/physical-card-stock.webp` as the photographed stock and surface beneath their live print layers, preserving current statistics, readable names and accessible two-sided interaction. Claim controls sit outside the photographed object.
+Rafael Montoya’s birthday card in `assets/fieldstock/birthday/rafael-montoya-table.webp` is the visual reference for every front and back, including cards in packs, books, team pages and previews. Surfaces and camera setups may vary by card. Inspect the face itself at collector size. The player photo, ink, type and foil should share one light source and look printed into the same stock. The tabletop is secondary.
+
+Use complete finished-card photography wherever it exists, retaining the original borders, lettering and surface. Preserve readable names and stats, the correct copy’s markings, and accessible two-sided interaction. Claim controls sit outside the photographed object.
 
 Donny Miles is the Albuquerque driver's public name. Existing `DONK-PERK-O-LATA` identifiers remain stable to preserve claim history and links; they are internal identifiers, not display names.
 

@@ -91,3 +91,34 @@
   font:700 14px/1.25 Arial,sans-serif; letter-spacing:normal; text-transform:none; pointer-events:none;
 }
 .fs-card button.fs-flipper:is(:hover,:focus-visible) > .fs-flip-cue {background-color:#254863}
+
+/* The publisher imprint sits on the reverse of each FIELDSTOCK card. */
+.fs-back-footer {
+  flex-wrap: wrap;
+}
+.fs-back-footer::after,
+.birthday-back::after,
+.fs-back[data-photo-print=true] > .fs-print-imprint,
+.book-sample-card button[aria-pressed=true]::after {
+  content: "© 2026 Global League Baseball. All rights reserved.";
+  display: block;
+  font: normal 7px/1.2 Arial, sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+}
+.fs-back-footer::after {
+  flex: 0 0 100%;
+  font-size: clamp(5px, 1.9cqw, 8px);
+  margin-top: .2em;
+}
+.book-sample-card button { position: relative; }
+.fs-back[data-photo-print=true] > .fs-print-imprint,
+.book-sample-card button[aria-pressed=true]::after {
+  position: absolute;
+  bottom: 9%;
+  left: 12%;
+  right: 12%;
+  padding: 1px 2px;
+  background: #f4ead4;
+  color: #302a20;
+}

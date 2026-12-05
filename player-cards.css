@@ -99,7 +99,7 @@
 .fs-back-footer::after,
 .birthday-back::after,
 .book-sample-card button[aria-pressed=true]::after {
-  content: "(c) 2026 Global League Baseball. All rights reserved. FIELDSTOCK card designs and original GLB artwork are the property of Global League Baseball.";
+  content: "© 2026 Global League Baseball. All rights reserved.";
 }
 .fs-back-footer::after,
 .birthday-back::after,

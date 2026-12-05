@@ -99,6 +99,55 @@
   const tijuanaCards = {"rafael-montoya":1,"diego-verdugo":2,"esteban-arce":3,"tomas-zepeda":4,"mauricio-cota":5,"ivan-lizarraga":6,"julian-ochoa":7,"sergio-hinojosa":8,"bruno-valdes":9,"matias-camarena":10,"nicolas-paredes":11,"adrian-fierro":12,"emilio-barron":13,"gael-marrufo":14,"cristobal-saucedo":15,"hector-belmonte":16};
   const monterreyCards = {'emilio-zendejas':1,'masato-yanagisawa':2,'kofi-mensah':12,'andres-cazares':15};
   const tijuanaCardArt = {"rafael-montoya": "assets/images/cards/fieldstock/tij-01-rafael-montoya-front-photo.webp", "diego-verdugo": "assets/images/cards/fieldstock/tij-02-diego-verdugo-front-photo.webp", "esteban-arce": "assets/images/cards/fieldstock/tij-03-esteban-arce-front-photo.webp", "tomas-zepeda": "assets/images/cards/fieldstock/tij-04-tomas-zepeda-front-photo.webp", "mauricio-cota": "assets/images/cards/fieldstock/tij-05-mauricio-cota-front-photo.webp", "ivan-lizarraga": "assets/images/cards/fieldstock/tij-06-ivan-lizarraga-front-photo.webp", "julian-ochoa": "assets/images/cards/fieldstock/tij-07-julian-ochoa-front-photo.webp", "sergio-hinojosa": "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-front-photo.webp", "bruno-valdes": "assets/images/cards/fieldstock/tij-09-bruno-valdes-front-photo.webp", "matias-camarena": "assets/images/cards/fieldstock/tij-10-matias-camarena-front-photo.webp", "nicolas-paredes": "assets/images/cards/fieldstock/tij-11-nicolas-paredes-front-photo.webp", "adrian-fierro": "assets/images/cards/fieldstock/tij-12-adrian-fierro-front-photo.webp", "emilio-barron": "assets/images/cards/fieldstock/tij-13-emilio-barron-front-photo.webp", "gael-marrufo": "assets/images/cards/fieldstock/tij-14-gael-marrufo-front-photo.webp", "cristobal-saucedo": "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-front-photo.webp", "hector-belmonte": "assets/images/cards/fieldstock/tij-16-hector-belmonte-front-photo.webp"};
+  // Full photographic prints include their own paper edges and surroundings.
+  const photographedCards = new Map([
+    ['spokane-alloys/kellan-brynden', 'spk-01-kellan-brynden-front.webp'],
+    ['spokane-alloys/oskar-svanholm', 'spk-02-oskar-svanholm-front.webp'],
+    ['spokane-alloys/mateusz-kasprowicz', 'spk-03-mateusz-kasprowicz-front.webp'],
+    ['spokane-alloys/diego-alvarez-mora', 'spk-04-diego-alvarez-mora-front.webp'],
+    ['spokane-alloys/lukas-havel', 'spk-05-lukas-havel-front.webp'],
+    ['spokane-alloys/caleb-reidman', 'spk-06-caleb-reidman-front.webp'],
+    ['spokane-alloys/sergio-ibarra-lugo', 'spk-07-sergio-ibarra-lugo-front.webp'],
+    ['spokane-alloys/yaw-mensah', 'spk-08-yaw-mensah-front.webp'],
+    ['spokane-alloys/nikolai-dobrynin', 'spk-09-nikolai-dobrynin-front.webp'],
+    ['spokane-alloys/evan-carroll-iv', 'spk-10-evan-carroll-iv-front.webp'],
+    ['spokane-alloys/marco-delvecchio', 'spk-11-marco-delvecchio-front.webp'],
+    ['spokane-alloys/tomasz-kubas', 'spk-12-tomasz-kubas-front.webp'],
+    ['spokane-alloys/andres-mireles', 'spk-13-andres-mireles-front.webp'],
+    ['spokane-alloys/wyatt-hollander', 'spk-14-wyatt-hollander-front.webp'],
+    ['spokane-alloys/luis-quinones', 'spk-15-luis-quinones-front.webp'],
+    ['spokane-alloys/pieter-van-wyk', 'spk-16-pieter-van-wyk-front.webp'],
+    ['spokane-alloys/jonah-sato', 'spk-17-jonah-sato-front.webp'],
+    ['spokane-alloys/rene-bouchard', 'spk-18-rene-bouchard-front.webp'],
+    ['spokane-alloys/malachi-boone', 'spk-19-malachi-boone-front.webp'],
+    ['spokane-alloys/dae-hyun-park', 'spk-20-dae-hyun-park-front.webp'],
+    ['spokane-alloys/tesfaye-mebrahtu', 'spk-21-tesfaye-mebrahtu-front.webp'],
+    ['spokane-alloys/benoit-leduc', 'spk-22-benoit-leduc-front.webp'],
+    ['spokane-alloys/hamza-qureshi', 'spk-23-hamza-qureshi-front.webp'],
+    ['spokane-alloys/ellis-wren', 'spk-24-ellis-wren-front.webp'],
+    ['spokane-alloys/miguel-angel-serrano', 'spk-25-miguel-angel-serrano-front.webp'],
+    ['spokane-alloys/branislav-vukovic', 'spk-26-branislav-vukovic-front.webp'],
+    ['tijuana-tecnicos/rafael-montoya', 'tij-01-rafael-montoya-front-photo.webp'],
+    ['tijuana-tecnicos/diego-verdugo', 'tij-02-diego-verdugo-front-photo.webp'],
+    ['tijuana-tecnicos/esteban-arce', 'tij-03-esteban-arce-front-photo.webp'],
+    ['tijuana-tecnicos/tomas-zepeda', 'tij-04-tomas-zepeda-front-photo.webp'],
+    ['tijuana-tecnicos/mauricio-cota', 'tij-05-mauricio-cota-front-photo.webp'],
+    ['tijuana-tecnicos/ivan-lizarraga', 'tij-06-ivan-lizarraga-front-photo.webp'],
+    ['tijuana-tecnicos/julian-ochoa', 'tij-07-julian-ochoa-front-photo.webp'],
+    ['tijuana-tecnicos/sergio-hinojosa', 'tij-08-sergio-hinojosa-front-photo.webp'],
+    ['tijuana-tecnicos/bruno-valdes', 'tij-09-bruno-valdes-front-photo.webp'],
+    ['tijuana-tecnicos/matias-camarena', 'tij-10-matias-camarena-front-photo.webp'],
+    ['tijuana-tecnicos/nicolas-paredes', 'tij-11-nicolas-paredes-front-photo.webp'],
+    ['tijuana-tecnicos/adrian-fierro', 'tij-12-adrian-fierro-front-photo.webp'],
+    ['tijuana-tecnicos/emilio-barron', 'tij-13-emilio-barron-front-photo.webp'],
+    ['tijuana-tecnicos/gael-marrufo', 'tij-14-gael-marrufo-front-photo.webp'],
+    ['tijuana-tecnicos/cristobal-saucedo', 'tij-15-cristobal-saucedo-front-photo.webp'],
+    ['tijuana-tecnicos/hector-belmonte', 'tij-16-hector-belmonte-front-photo.webp'],
+    ['monterrey-cementeros/emilio-zendejas', 'mty-01-emilio-zendejas-front-photo.webp'],
+    ['monterrey-cementeros/masato-yanagisawa', 'mty-02-masato-yanagisawa-front-photo.webp'],
+    ['monterrey-cementeros/kofi-mensah', 'mty-12-kofi-mensah-front-photo.webp'],
+    ['monterrey-cementeros/andres-cazares', 'mty-15-andres-cazares-front-photo.webp']
+  ]);
   function cardFront(player) {
     if (player.teamSlug === 'spokane-alloys' && player.card_id) return `assets/images/cards/fieldstock/${player.card_id.toLowerCase()}-${player.slug}-front.webp`;
     if (player.teamSlug === 'osaka-spirits') return player.card_front || null;
@@ -260,7 +309,7 @@
     });
     return profile;
   }
-  function createCard(player, record, {link=true,physical=true,frozen=false}={}) {
+  function createCard(player, record, {link=true,physical=true,frozen=false,basePrint=!frozen}={}) {
     if(!physical && !location.pathname.endsWith('/album.html')) return createPlayerProfile(player,record,{link});
     const card=text('article','','fs-card');
     const button=document.createElement('button');button.type='button';button.className='fs-flipper';
@@ -282,7 +331,22 @@
       const mark=brand();mark.classList.add('fs-front-brand');
       const plate=text('span','','fs-nameplate');
       plate.append(text('strong',data.name,'fs-name'),text('span',`${name} • ${data.position}`,'fs-club'),text('span','2026','fs-year'));
-      front.append(photo,mark,plate);inner.replaceChildren(front,reverse(data,stats,code));update();
+      front.append(photo,mark,plate);
+      const back = reverse(data,stats,code);
+      const file = basePrint && photographedCards.get(data.teamSlug+'/'+data.slug);
+      if (file) {
+        for (const [face,side] of [[front,'front'],[back,'back']]) {
+          const image = document.createElement('img');
+          image.alt = side === 'front' ? data.name+' · '+name+' · FIELDSTOCK' : '';
+          image.src = new URL('../images/cards/fieldstock/'+file.replace('-front','-'+side),brandRoot).href;
+          image.className = 'fs-complete-print';
+          image.onload = () => face.classList.add('fs-print-loaded');
+          image.onerror = () => image.remove();
+          face.append(image);
+        }
+      }
+      inner.replaceChildren(front,back);
+      update();
     };
     button.addEventListener('click',()=>{flipped=!flipped;update();});
     const cue=text('span','Flip','fs-flip-cue');cue.setAttribute('aria-hidden','true');

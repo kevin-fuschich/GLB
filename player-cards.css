@@ -241,3 +241,51 @@
   color: #3d3329;
   border-bottom: 1px solid #a18d6a;
 }
+
+/* A finished photograph already contains the printed face, edge and surface. */
+.fs-card .fs-complete-print { display:none; }
+.fs-card:has(.fs-print-loaded) .fs-inner { inset:0; rotate:none; }
+.fs-card .fs-face.fs-print-loaded {
+  inset:0;
+  padding:0;
+  border:0;
+  box-shadow:none;
+  background:none !important;
+}
+.fs-card .fs-face.fs-print-loaded > :not(.fs-complete-print,.fs-serial-stamp) {opacity:0}
+.fs-card .fs-face.fs-print-loaded::after {display:none}
+.fs-card .fs-face.fs-print-loaded > img.fs-complete-print {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:contain;
+  border:0;
+}
+.fs-card .fs-back.fs-print-loaded::after {
+  content:'© 2026 Global League Baseball. All rights reserved.';
+  display:block;
+  position:absolute;
+  inset:auto 14% 10%;
+  height:auto;
+  padding:1px 0;
+  color:#332b22;
+  background:#f3e5cd;
+  font:normal 1.65cqw/1.2 Arial,sans-serif;
+  text-align:center;
+  mix-blend-mode:normal;
+}
+
+/* One coat of varnish catches light over the photograph, lettering and presswork. */
+.fs-card .fs-face:not(.fs-print-loaded):not([data-photo-print=true]):not(:has(.driver-card-photograph))::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  background:url('assets/fieldstock/satin-coating.webp') center / 100% 100%;
+  mix-blend-mode:soft-light;
+  opacity:.72;
+}

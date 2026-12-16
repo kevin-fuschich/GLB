@@ -1,7 +1,7 @@
 (() => {
   // Keep the newest update first. Use the public User ID for credited member entries.
   const updates = [
-    {date: '2026-11-27', title: 'Seven drivers named to the 2027 DONK field', copy: 'Toi Boi Roi returns for Taipei in a VELLO-backed Nissan Cefiro. Five spots in the field are still to be determined.', image: 'assets/events/road-to-tijuana/toi-boi-roi-2026-victory.webp', alt: 'Toi Boi Roi celebrates the 2026 title', link: 'events/donk_championship.html#next-season', action: 'See the field'},
+    {date: '2026-11-27', hideDate: true, title: 'Seven drivers named to the 2027 DONK field', copy: 'Toi Boi Roi returns for Taipei in a VELLO-backed Nissan Cefiro. Five spots in the field are still to be determined.', image: 'assets/events/road-to-tijuana/toi-boi-roi-2026-victory.webp', alt: 'Toi Boi Roi celebrates the 2026 title', link: 'events/donk_championship.html#next-season', action: 'See the field'},
     {date: '2026-11-26', title: 'Meet Larry the Lightning Bug', copy: 'Toledo’s mascot is a middle-aged tradesman. Look for his Assembly jersey and the glow of his tail at Hertz Donuts Park.', image: 'assets/mascots/larry-toledo.svg', alt: 'Larry in his Toledo Assembly jersey', link: 'team-toledo-assembly.html#mascot', action: 'Meet Larry', portrait: true},
     {date: '2026-11-23', title: 'A ride above the Sultans’ ballpark', copy: 'Watch the Magixo Spin Cycle’s washer-drum gondolas rise above the concourse in Mayagüez.', image: 'assets/teams/mayaguez-sultans/video/spin-cycle-poster.webp', alt: 'The Magixo Ferris wheel at the Salt Court', link: 'team-mayaguez-sultans.html#wheel-toggle', action: 'Watch the clip'}
   ];
@@ -25,7 +25,8 @@
       const link = document.createElement('a');
       link.href = item.link;
       link.textContent = item.action + ' →';
-      body.append(date, title, copy);
+      if (!item.hideDate) body.append(date);
+      body.append(title, copy);
       if (item.credit) {
         const credit = document.createElement('p');
         credit.textContent = 'Entry by ' + item.credit;

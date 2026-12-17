@@ -338,14 +338,16 @@
         'spokane-alloys/kellan-brynden':'kellan-brynden-base-52',
         'albuquerque-aeros/idris-kourouma':'idris-kourouma-base-317'
       }[subject];
-      const file = basePrint && (master || photographedCards.get(subject));
+      // Canonical roster artwork takes precedence over legacy filename mappings.
+      const rosterFront = typeof data.card_front === 'string' && /^assets\/images\/cards\/fieldstock\/[a-z0-9-]+\.webp$/i.test(data.card_front) ? data.card_front : null;
+      const file = basePrint && (master || rosterFront || photographedCards.get(subject));
       if (file) {
         // Older backs contain prior-season statistics and obsolete issue numbers.
         const faces = master ? [[front,'front'],[back,'back']] : [[front,'front']];
         for (const [face,side] of faces) {
           const image = document.createElement('img');
           image.alt = side === 'front' ? data.name+' · '+name+' · FIELDSTOCK' : '';
-          image.src = new URL(master ? 'proofs/'+master+'-'+side+'.webp' : '../images/cards/fieldstock/'+file,brandRoot).href;
+          image.src = new URL(master ? 'proofs/'+master+'-'+side+'.webp' : rosterFront ? '../../'+rosterFront : '../images/cards/fieldstock/'+file,brandRoot).href;
           image.className = 'fs-complete-print';
           image.onload = () => face.classList.add('fs-print-loaded');
           image.onerror = () => image.remove();

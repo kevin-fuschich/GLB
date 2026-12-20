@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-20",
+  "scope": "Five representative existing backs visually inspected and compared to canonical 2026 statistics; all 264 roster identities match season records",
+  "source": "data/season/player-stats.json",
+  "findings": [
+    {
+      "player": "kellan-brynden",
+      "team": "spokane-alloys",
+      "status": "replace_back",
+      "issues": [
+        "2025 statistics",
+        "obsolete serial 001/016",
+        "edge wear"
+      ],
+      "printed": {
+        "G": 29,
+        "W": 12,
+        "L": 8,
+        "IP": "174.1",
+        "K": 201,
+        "ERA": "3.41",
+        "WHIP": "1.20"
+      },
+      "official": {
+        "G": 32,
+        "W": 13,
+        "L": 19,
+        "IP": "189.2",
+        "K": 149,
+        "ERA": "2.70",
+        "WHIP": "0.91"
+      }
+    },
+    {
+      "player": "hiroto-kurobane",
+      "team": "osaka-spirits",
+      "status": "presentation_and_bio",
+      "issues": [
+        "flat presentation",
+        "missing full biographical details"
+      ],
+      "printed_stats_match": true
+    },
+    {
+      "player": "kaito-ueda",
+      "team": "taipei-neon",
+      "status": "presentation",
+      "issues": [
+        "no visible tabletop margin"
+      ],
+      "printed_stats_match": true
+    },
+    {
+      "player": "rafael-montoya",
+      "team": "tijuana-tecnicos",
+      "status": "replace_back",
+      "issues": [
+        "outdated season snapshot",
+        "wear",
+        "public preview"
+      ],
+      "printed": {
+        "G": 40,
+        "W": 20,
+        "L": 20,
+        "IP": "242.1",
+        "K": 206,
+        "ERA": "2.12"
+      },
+      "official": {
+        "G": 41,
+        "W": 20,
+        "L": 21,
+        "IP": "247.2",
+        "K": 216,
+        "ERA": "2.11"
+      }
+    },
+    {
+      "player": "emilio-zendejas",
+      "team": "monterrey-cementeros",
+      "status": "replace_back",
+      "issues": [
+        "outdated season snapshot",
+        "wear",
+        "public preview"
+      ],
+      "printed": {
+        "G": 32,
+        "W": 13,
+        "L": 19,
+        "IP": "191.1",
+        "K": 167,
+        "ERA": "2.63"
+      },
+      "official": {
+        "G": 33,
+        "W": 14,
+        "L": 19,
+        "IP": "197.1",
+        "K": 174,
+        "ERA": "2.65"
+      }
+    }
+  ],
+  "limitations": "Only five backs inspected; no artwork altered; remaining individual checks pending."
+}

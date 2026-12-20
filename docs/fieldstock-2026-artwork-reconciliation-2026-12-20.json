@@ -1,0 +1,4515 @@
+{
+  "date": "2026-12-20",
+  "scope": "Public repository artwork reconciliation; not approval or private inventory",
+  "method": "Match dedicated artwork filenames to canonical player slugs; renderer fallback and proof assets separately recorded",
+  "teams": [
+    {
+      "team": "Albuquerque Aeros",
+      "roster": "data/rosters/albuquerque-aeros.json",
+      "players": [
+        {
+          "name": "Idris Kourouma",
+          "slug": "idris-kourouma",
+          "card_id": "ABQ-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "idris-kourouma.jpg",
+          "photo_source": "assets/images/cards/fieldstock/abq-2026-action.png",
+          "photo_crop": [
+            0.001594896331738437,
+            0.001594896331738437,
+            0.33014354066985646,
+            0.33014354066985646
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Pieter VanVleuten",
+          "slug": "pieter-vanvleuten",
+          "card_id": "ABQ-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "pieter-vanvleuten.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nikhil Jadhav",
+          "slug": "nikhil-jadhav",
+          "card_id": "ABQ-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "nikhil-jadhav.jpg",
+          "photo_source": "assets/images/cards/fieldstock/abq-2026-action.png",
+          "photo_crop": [
+            0.3349282296650718,
+            0.001594896331738437,
+            0.33014354066985646,
+            0.33014354066985646
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ronan Kaczmarek",
+          "slug": "ronan-kaczmarek",
+          "card_id": "ABQ-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ronan-kaczmarek.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Satoshi Kurobane",
+          "slug": "satoshi-kurobane",
+          "card_id": "ABQ-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "satoshi-kurobane.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Eamon Quirke",
+          "slug": "eamon-quirke",
+          "card_id": "ABQ-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "eamon-quirke.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jae-min Gwak",
+          "slug": "jae-min-gwak",
+          "card_id": "ABQ-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jae-min-gwak.jpg",
+          "photo_source": "assets/images/cards/fieldstock/abq-2026-action.png",
+          "photo_crop": [
+            0.001594896331738437,
+            0.3349282296650718,
+            0.33014354066985646,
+            0.33014354066985646
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Lázaro Bracamonte",
+          "slug": "lazaro-bracamonte",
+          "card_id": "ABQ-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "lazaro-bracamonte.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Rui Damas",
+          "slug": "rui-damas",
+          "card_id": "ABQ-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "rui-damas.jpg",
+          "photo_source": "assets/images/cards/fieldstock/abq-2026-action.png",
+          "photo_crop": [
+            0.3349282296650718,
+            0.3349282296650718,
+            0.33014354066985646,
+            0.33014354066985646
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tobias Vandenberg",
+          "slug": "tobias-vandenberg",
+          "card_id": "ABQ-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "tobias-vandenberg.jpg",
+          "photo_source": "assets/images/cards/fieldstock/abq-2026-action.png",
+          "photo_crop": [
+            0.6682615629984051,
+            0.3349282296650718,
+            0.33014354066985646,
+            0.33014354066985646
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kofi Agyeman",
+          "slug": "kofi-agyeman",
+          "card_id": "ABQ-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kofi-agyeman.jpg",
+          "photo_source": "assets/images/cards/fieldstock/abq-2026-action.png",
+          "photo_crop": [
+            0.001594896331738437,
+            0.6682615629984051,
+            0.33014354066985646,
+            0.33014354066985646
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Iker Zubizarreta",
+          "slug": "iker-zubizarreta",
+          "card_id": "ABQ-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "iker-zubizarreta.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Carmine Sforza",
+          "slug": "carmine-sforza",
+          "card_id": "ABQ-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "carmine-sforza.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Adama Kouyaté",
+          "slug": "adama-kouyate",
+          "card_id": "ABQ-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "adama-kouyate.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Elior Ben-Ami",
+          "slug": "elior-ben-ami",
+          "card_id": "ABQ-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "elior-ben-ami.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Paolo Ventresca",
+          "slug": "paolo-ventresca",
+          "card_id": "ABQ-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "paolo-ventresca.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Birmingham Vulcans",
+      "roster": "data/rosters/birmingham-vulcans.json",
+      "players": [
+        {
+          "name": "Hassan Al-Saleh",
+          "slug": "hassan-al-saleh",
+          "card_id": "BIR-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "hassan-al-saleh.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Thierry Boucher",
+          "slug": "thierry-boucher",
+          "card_id": "BIR-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "thierry-boucher.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jared Whitlock",
+          "slug": "jared-whitlock",
+          "card_id": "BIR-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jared-whitlock.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Emilio Duarte",
+          "slug": "emilio-duarte",
+          "card_id": "BIR-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "emilio-duarte.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.75,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Luka Petrovic",
+          "slug": "luka-petrovic",
+          "card_id": "BIR-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "luka-petrovic.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Micah Torrence",
+          "slug": "micah-torrence",
+          "card_id": "BIR-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "micah-torrence.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Antonio Bela",
+          "slug": "antonio-bela",
+          "card_id": "BIR-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "antonio-bela.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.5,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Reese Walker",
+          "slug": "reese-walker",
+          "card_id": "BIR-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "reese-walker.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.75,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Owen Keller",
+          "slug": "owen-keller",
+          "card_id": "BIR-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "owen-keller.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Malik Johnson",
+          "slug": "malik-johnson",
+          "card_id": "BIR-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "malik-johnson.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.25,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nico Valente",
+          "slug": "nico-valente",
+          "card_id": "BIR-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "nico-valente.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Julian Santoro",
+          "slug": "julian-santoro",
+          "card_id": "BIR-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "julian-santoro.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.75,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Caleb Hawkins",
+          "slug": "caleb-hawkins",
+          "card_id": "BIR-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "caleb-hawkins.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Isaac Morrow",
+          "slug": "isaac-morrow",
+          "card_id": "BIR-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "isaac-morrow.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.25,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dante Rios",
+          "slug": "dante-rios",
+          "card_id": "BIR-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "dante-rios.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.5,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Cole Ramsey",
+          "slug": "cole-ramsey",
+          "card_id": "BIR-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "cole-ramsey.jpg",
+          "photo_source": "assets/teams/birmingham-vulcans/images/player-atlas.webp",
+          "photo_crop": [
+            0.75,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Triangle Gold",
+      "roster": "data/rosters/durham-gold.json",
+      "players": [
+        {
+          "name": "Caleb Rowan",
+          "slug": "caleb-rowan",
+          "card_id": "TRI-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "caleb-rowan.jpg",
+          "photo_source": "assets/teams/triangle-gold/triangle-player-moments.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Antonio Beltrán",
+          "slug": "antonio-beltran",
+          "card_id": "TRI-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "antonio-beltran.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-antonio-beltran.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Isaac Friedel",
+          "slug": "isaac-friedel",
+          "card_id": "TRI-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "isaac-friedel.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-isaac-friedel.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kenji Nomura",
+          "slug": "kenji-nomura",
+          "card_id": "TRI-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kenji-nomura.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-kenji-nomura.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Devin Marsh",
+          "slug": "devin-marsh",
+          "card_id": "TRI-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "devin-marsh.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-devin-marsh.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Luis Carreño",
+          "slug": "luis-carreno",
+          "card_id": "TRI-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "luis-carreno.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-luis-carreno.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Noah Pryce",
+          "slug": "noah-pryce",
+          "card_id": "TRI-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "noah-pryce.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-noah-pryce.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ethan Bowen",
+          "slug": "ethan-bowen",
+          "card_id": "TRI-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ethan-bowen.jpg",
+          "photo_source": "assets/teams/triangle-gold/triangle-player-moments.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Marcelo Ibarra",
+          "slug": "marcelo-ibarra",
+          "card_id": "TRI-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "marcelo-ibarra.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-marcelo-ibarra.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Joshua Kent",
+          "slug": "joshua-kent",
+          "card_id": "TRI-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "joshua-kent.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-joshua-kent.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Omar Salcedo",
+          "slug": "omar-salcedo",
+          "card_id": "TRI-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "omar-salcedo.jpg",
+          "photo_source": "assets/teams/triangle-gold/triangle-player-moments.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tyrell Winston",
+          "slug": "tyrell-winston",
+          "card_id": "TRI-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "tyrell-winston.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-tyrell-winston.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Aaron Fletcher",
+          "slug": "aaron-fletcher",
+          "card_id": "TRI-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "aaron-fletcher.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-aaron-fletcher.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateo Ríos",
+          "slug": "mateo-rios",
+          "card_id": "TRI-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "mateo-rios.jpg",
+          "photo_source": "assets/teams/triangle-gold/triangle-player-moments.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Calvin Ross",
+          "slug": "calvin-ross",
+          "card_id": "TRI-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "calvin-ross.jpg",
+          "photo_source": "assets/images/players/durham-gold/durham-calvin-ross.jpg",
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Fresno Yield",
+      "roster": "data/rosters/fresno-yield.json",
+      "players": [
+        {
+          "name": "Román Villaseñor",
+          "slug": "roman-villasenor",
+          "card_id": "FRE-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "roman-villasenor.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Cedric Wainwright",
+          "slug": "cedric-wainwright",
+          "card_id": "FRE-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "cedric-wainwright.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kenji Takamori",
+          "slug": "kenji-takamori",
+          "card_id": "FRE-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kenji-takamori.jpg",
+          "photo_source": "assets/images/cards/fieldstock/fresno-yield-game-photos.svg",
+          "photo_crop": [
+            0,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Arinze Nwokoye",
+          "slug": "arinze-nwokoye",
+          "card_id": "FRE-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "arinze-nwokoye.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Silas Torgersen",
+          "slug": "silas-torgersen",
+          "card_id": "FRE-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "silas-torgersen.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ibrahim Koroma",
+          "slug": "ibrahim-koroma",
+          "card_id": "FRE-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ibrahim-koroma.jpg",
+          "photo_source": "assets/images/cards/fieldstock/fresno-yield-game-photos.svg",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateo Azarcón",
+          "slug": "mateo-azarcon",
+          "card_id": "FRE-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "mateo-azarcon.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dušan Marević",
+          "slug": "dusan-marevic",
+          "card_id": "FRE-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "dusan-marevic.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Luis Eccheri",
+          "slug": "luis-eccheri",
+          "card_id": "FRE-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "luis-eccheri.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jonah Kershaw",
+          "slug": "jonah-kershaw",
+          "card_id": "FRE-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jonah-kershaw.jpg",
+          "photo_source": "assets/images/cards/fieldstock/fresno-yield-game-photos.svg",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Søren Ahlgren",
+          "slug": "soren-ahlgren",
+          "card_id": "FRE-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "soren-ahlgren.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Raúl Sestayo",
+          "slug": "raul-sestayo",
+          "card_id": "FRE-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "raul-sestayo.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Eamon Kilbride",
+          "slug": "eamon-kilbride",
+          "card_id": "FRE-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "eamon-kilbride.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Malachi Quartey",
+          "slug": "malachi-quartey",
+          "card_id": "FRE-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "malachi-quartey.jpg",
+          "photo_source": "assets/images/cards/fieldstock/fresno-yield-game-photos.svg",
+          "photo_crop": [
+            0.75,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Hiroshi Kawabata",
+          "slug": "hiroshi-kawabata",
+          "card_id": "FRE-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "hiroshi-kawabata.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Anwar Elamin",
+          "slug": "anwar-elamin",
+          "card_id": "FRE-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "anwar-elamin.jpg",
+          "photo_source": "assets/teams/fresno-yield/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Louisville Naturals",
+      "roster": "data/rosters/louisville-naturals.json",
+      "players": [
+        {
+          "name": "Gabriel Ionescu",
+          "slug": "gabriel-ionescu",
+          "card_id": "LOU-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "gabriel-ionescu.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-1.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateo Álvarez",
+          "slug": "mateo-alvarez",
+          "card_id": "LOU-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "mateo-alvarez.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-1.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Calvin Rhodes",
+          "slug": "calvin-rhodes",
+          "card_id": "LOU-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "calvin-rhodes.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-1.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Santiago Correa",
+          "slug": "santiago-correa",
+          "card_id": "LOU-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "santiago-correa.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-1.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Darius Okonkwo",
+          "slug": "darius-okonkwo",
+          "card_id": "LOU-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "darius-okonkwo.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-2.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Evan Sutter",
+          "slug": "evan-sutter",
+          "card_id": "LOU-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "evan-sutter.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Luis Delgado",
+          "slug": "luis-delgado",
+          "card_id": "LOU-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "luis-delgado.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-2.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kieran Walsh",
+          "slug": "kieran-walsh",
+          "card_id": "LOU-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kieran-walsh.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Noah Bianchi",
+          "slug": "noah-bianchi",
+          "card_id": "LOU-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "noah-bianchi.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-3.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateo Fernández",
+          "slug": "mateo-fernandez",
+          "card_id": "LOU-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "mateo-fernandez.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-3.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jalen Brooks",
+          "slug": "jalen-brooks",
+          "card_id": "LOU-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jalen-brooks.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-3.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Rafael Costa",
+          "slug": "rafael-costa",
+          "card_id": "LOU-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "rafael-costa.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-3.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dominic Russo",
+          "slug": "dominic-russo",
+          "card_id": "LOU-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "dominic-russo.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-4.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Andre Wallace",
+          "slug": "andre-wallace",
+          "card_id": "LOU-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "andre-wallace.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-4.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tomás Rivas",
+          "slug": "tomas-rivas",
+          "card_id": "LOU-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "tomas-rivas.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-4.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Blake Harrison",
+          "slug": "blake-harrison",
+          "card_id": "LOU-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "blake-harrison.jpg",
+          "photo_source": "assets/teams/louisville-naturals/images/players/louisville-players-4.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Mayagüez Sultans",
+      "roster": "data/rosters/mayaguez-sultans.json",
+      "players": [
+        {
+          "name": "Dario Vukovic",
+          "slug": "dario-vukovic",
+          "card_id": "MAY-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "dario-vukovic.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-01.webp",
+          "photo_crop": [
+            0.00390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.5078125
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kaito Natsume",
+          "slug": "kaito-natsume",
+          "card_id": "MAY-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kaito-natsume.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-01.webp",
+          "photo_crop": [
+            0.50390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.5078125
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Adewale Bamidele",
+          "slug": "adewale-bamidele",
+          "card_id": "MAY-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "adewale-bamidele.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-01.webp",
+          "photo_crop": [
+            0.00390625,
+            0.515625,
+            0.4921875,
+            0.4817708333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Lucian Ionescu",
+          "slug": "lucian-ionescu",
+          "card_id": "MAY-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "lucian-ionescu.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-01.webp",
+          "photo_crop": [
+            0.50390625,
+            0.515625,
+            0.4921875,
+            0.4817708333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ismail Benjeloun",
+          "slug": "ismail-benjeloun",
+          "card_id": "MAY-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ismail-benjeloun.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-02.webp",
+          "photo_crop": [
+            0.00390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Seamus Keary",
+          "slug": "seamus-keary",
+          "card_id": "MAY-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "seamus-keary.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-02.webp",
+          "photo_crop": [
+            0.50390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Rafiq Qureshi",
+          "slug": "rafiq-qureshi",
+          "card_id": "MAY-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "rafiq-qureshi.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-02.webp",
+          "photo_crop": [
+            0.00390625,
+            0.5026041666666666,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tomasz Wierzbicki",
+          "slug": "tomasz-wierzbicki",
+          "card_id": "MAY-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "tomasz-wierzbicki.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-02.webp",
+          "photo_crop": [
+            0.50390625,
+            0.5026041666666666,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tomer Barzilai",
+          "slug": "tomer-barzilai",
+          "card_id": "MAY-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "tomer-barzilai.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-03.webp",
+          "photo_crop": [
+            0.00390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Enzo Carvajal",
+          "slug": "enzo-carvajal",
+          "card_id": "MAY-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "enzo-carvajal.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-03.webp",
+          "photo_crop": [
+            0.50390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nils Adebayo",
+          "slug": "nils-adebayo",
+          "card_id": "MAY-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "nils-adebayo.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-03.webp",
+          "photo_crop": [
+            0.00390625,
+            0.5026041666666666,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jae-min Seok",
+          "slug": "jae-min-seok",
+          "card_id": "MAY-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jae-min-seok.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-03.webp",
+          "photo_crop": [
+            0.50390625,
+            0.5026041666666666,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Pavel Hrynko",
+          "slug": "pavel-hrynko",
+          "card_id": "MAY-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "pavel-hrynko.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-04.webp",
+          "photo_crop": [
+            0.00390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Malik Doumbia",
+          "slug": "malik-doumbia",
+          "card_id": "MAY-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "malik-doumbia.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-04.webp",
+          "photo_crop": [
+            0.50390625,
+            0.0026041666666666665,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "César Iglesiarias",
+          "slug": "cesar-iglesiarias",
+          "card_id": "MAY-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "cesar-iglesiarias.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-04.webp",
+          "photo_crop": [
+            0.00390625,
+            0.5026041666666666,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ari Kasprzyk",
+          "slug": "ari-kasprzyk",
+          "card_id": "MAY-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ari-kasprzyk.jpg",
+          "photo_source": "assets/teams/mayaguez-sultans/images/players-04.webp",
+          "photo_crop": [
+            0.50390625,
+            0.5026041666666666,
+            0.4921875,
+            0.4947916666666667
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Monterrey Cementeros",
+      "roster": "data/rosters/monterrey-cementeros.json",
+      "players": [
+        {
+          "name": "Emilio Zendejas",
+          "slug": "emilio-zendejas",
+          "card_id": "MTY-01",
+          "fronts": [
+            "assets/images/cards/fieldstock/mty-01-emilio-zendejas-front-photo.webp",
+            "assets/images/cards/fieldstock/mty-01-emilio-zendejas-front.png"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/mty-01-emilio-zendejas-back-photo.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/mty-01-emilio-zendejas-front-photo.webp",
+          "photo": "emilio-zendejas.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Masato Yanagisawa",
+          "slug": "masato-yanagisawa",
+          "card_id": "MTY-02",
+          "fronts": [
+            "assets/images/cards/fieldstock/mty-02-masato-yanagisawa-front-photo.webp",
+            "assets/images/cards/fieldstock/mty-02-masato-yanagisawa-front.png"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/mty-02-masato-yanagisawa-back-photo.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/mty-02-masato-yanagisawa-front-photo.webp",
+          "photo": "masato-yanagisawa.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dariusz Chmiel",
+          "slug": "dariusz-chmiel",
+          "card_id": "MTY-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "dariusz-chmiel.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Arjun Bhatnagar",
+          "slug": "arjun-bhatnagar",
+          "card_id": "MTY-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "arjun-bhatnagar.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Cole Wexler",
+          "slug": "cole-wexler",
+          "card_id": "MTY-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "cole-wexler.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Niko Kouris",
+          "slug": "niko-kouris",
+          "card_id": "MTY-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "niko-kouris.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Bashir El-Khatib",
+          "slug": "bashir-el-khatib",
+          "card_id": "MTY-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "bashir-el-khatib.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.3333333333333333,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Rowan Treadwell",
+          "slug": "rowan-treadwell",
+          "card_id": "MTY-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "rowan-treadwell.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.3333333333333333,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Julián Sauri",
+          "slug": "julian-sauri",
+          "card_id": "MTY-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "julian-sauri.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Eamon Kilrea",
+          "slug": "eamon-kilrea",
+          "card_id": "MTY-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "eamon-kilrea.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.3333333333333333,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Thiago Pereyra",
+          "slug": "thiago-pereyra",
+          "card_id": "MTY-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "thiago-pereyra.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kofi Mensah",
+          "slug": "kofi-mensah",
+          "card_id": "MTY-12",
+          "fronts": [
+            "assets/images/cards/fieldstock/mty-12-kofi-mensah-front-photo.webp",
+            "assets/images/cards/fieldstock/mty-12-kofi-mensah-front.png"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/mty-12-kofi-mensah-back-photo.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/mty-12-kofi-mensah-front-photo.webp",
+          "photo": "kofi-mensah.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Luka Vuković",
+          "slug": "luka-vukovic",
+          "card_id": "MTY-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "luka-vukovic.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Seiji Fukumori",
+          "slug": "seiji-fukumori",
+          "card_id": "MTY-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "seiji-fukumori.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Andrés Cázares",
+          "slug": "andres-cazares",
+          "card_id": "MTY-15",
+          "fronts": [
+            "assets/images/cards/fieldstock/mty-15-andres-cazares-front-photo.webp",
+            "assets/images/cards/fieldstock/mty-15-andres-cazares-front.png"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/mty-15-andres-cazares-back-photo.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/mty-15-andres-cazares-front-photo.webp",
+          "photo": "andres-cazares.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Micah Lunsford",
+          "slug": "micah-lunsford",
+          "card_id": "MTY-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "micah-lunsford.jpg",
+          "photo_source": "assets/teams/monterrey-cementeros/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Osaka Spirits",
+      "roster": "data/rosters/osaka-spirits.json",
+      "players": [
+        {
+          "name": "Hiroto Kurobane",
+          "slug": "hiroto-kurobane",
+          "card_id": "OSA-01",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-01-hiroto-kurobane-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-01-hiroto-kurobane-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-01-hiroto-kurobane-front.webp",
+          "photo": "hiroto-kurobane.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Enzo Dalmau",
+          "slug": "enzo-dalmau",
+          "card_id": "OSA-02",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-02-enzo-dalmau-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-02-enzo-dalmau-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-02-enzo-dalmau-front.webp",
+          "photo": "enzo-dalmau.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kofi Boateng",
+          "slug": "kofi-boateng",
+          "card_id": "OSA-03",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-03-kofi-boateng-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-03-kofi-boateng-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-03-kofi-boateng-front.webp",
+          "photo": "kofi-boateng.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Luka Kovačević",
+          "slug": "luka-kovacevic",
+          "card_id": "OSA-04",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-04-luka-kovacevic-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-04-luka-kovacevic-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-04-luka-kovacevic-front.webp",
+          "photo": "luka-kovacevic.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Rowan Cahir",
+          "slug": "rowan-cahir",
+          "card_id": "OSA-05",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-05-rowan-cahir-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-05-rowan-cahir-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-05-rowan-cahir-front.webp",
+          "photo": "rowan-cahir.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Sandeep Nayar",
+          "slug": "sandeep-nayar",
+          "card_id": "OSA-06",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-06-sandeep-nayar-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-06-sandeep-nayar-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-06-sandeep-nayar-front.webp",
+          "photo": "sandeep-nayar.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateo Zubillaga",
+          "slug": "mateo-zubillaga",
+          "card_id": "OSA-07",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-07-mateo-zubillaga-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-07-mateo-zubillaga-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-07-mateo-zubillaga-front.webp",
+          "photo": "mateo-zubillaga.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jae-min Goh",
+          "slug": "jae-min-goh",
+          "card_id": "OSA-08",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-08-jae-min-goh-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-08-jae-min-goh-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-08-jae-min-goh-front.webp",
+          "photo": "jae-min-goh.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Marcelino Quispe",
+          "slug": "marcelino-quispe",
+          "card_id": "OSA-09",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-09-marcelino-quispe-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-09-marcelino-quispe-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-09-marcelino-quispe-front.webp",
+          "photo": "marcelino-quispe.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Thabo Mkhize",
+          "slug": "thabo-mkhize",
+          "card_id": "OSA-10",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-10-thabo-mkhize-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-10-thabo-mkhize-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-10-thabo-mkhize-front.webp",
+          "photo": "thabo-mkhize.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Arman Daryan",
+          "slug": "arman-daryan",
+          "card_id": "OSA-11",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-11-arman-daryan-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-11-arman-daryan-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-11-arman-daryan-front.webp",
+          "photo": "arman-daryan.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kenjiro Suganuma",
+          "slug": "kenjiro-suganuma",
+          "card_id": "OSA-12",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-12-kenjiro-suganuma-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-12-kenjiro-suganuma-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-12-kenjiro-suganuma-front.webp",
+          "photo": "kenjiro-suganuma.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dariusz Kwiatkowski",
+          "slug": "dariusz-kwiatkowski",
+          "card_id": "OSA-13",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-13-dariusz-kwiatkowski-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-13-dariusz-kwiatkowski-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-13-dariusz-kwiatkowski-front.webp",
+          "photo": "dariusz-kwiatkowski.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nikhil Bhandari",
+          "slug": "nikhil-bhandari",
+          "card_id": "OSA-14",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-14-nikhil-bhandari-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-14-nikhil-bhandari-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-14-nikhil-bhandari-front.webp",
+          "photo": "nikhil-bhandari.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Thiago Ramires",
+          "slug": "thiago-ramires",
+          "card_id": "OSA-15",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-15-thiago-ramires-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-15-thiago-ramires-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-15-thiago-ramires-front.webp",
+          "photo": "thiago-ramires.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Yusef El-Badri",
+          "slug": "yusef-el-badri",
+          "card_id": "OSA-16",
+          "fronts": [
+            "assets/images/cards/fieldstock/osa-16-yusef-el-badri-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/osa-16-yusef-el-badri-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/osa-16-yusef-el-badri-front.webp",
+          "photo": "yusef-el-badri.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "San Pedro Cocolos",
+      "roster": "data/rosters/san-pedro-cocolos.json",
+      "players": [
+        {
+          "name": "Ivo Korolenko",
+          "slug": "ivo-korolenko",
+          "card_id": "SPD-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ivo-korolenko.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-01-v2.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nolan Garrity",
+          "slug": "nolan-garrity",
+          "card_id": "SPD-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "nolan-garrity.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-01-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kenji Morishita",
+          "slug": "kenji-morishita",
+          "card_id": "SPD-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kenji-morishita.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-01-v2.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Souleymane Diallo",
+          "slug": "souleymane-diallo",
+          "card_id": "SPD-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "souleymane-diallo.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-01-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Enzo Valera",
+          "slug": "enzo-valera",
+          "card_id": "SPD-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "enzo-valera.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-02-v2.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Marek Zielinski",
+          "slug": "marek-zielinski",
+          "card_id": "SPD-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "marek-zielinski.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-02-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Teo Arellano",
+          "slug": "teo-arellano",
+          "card_id": "SPD-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "teo-arellano.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-02-v2.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Isaac Rendell",
+          "slug": "isaac-rendell",
+          "card_id": "SPD-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "isaac-rendell.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-02-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Matías Serey",
+          "slug": "matias-serey",
+          "card_id": "SPD-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "matias-serey.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-03-v2.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Caleb VanHoorn",
+          "slug": "caleb-vanhoorn",
+          "card_id": "SPD-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "caleb-vanhoorn.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-03-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Omar Benyahia",
+          "slug": "omar-benyahia",
+          "card_id": "SPD-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "omar-benyahia.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-03-v2.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ryo Kawabata",
+          "slug": "ryo-kawabata",
+          "card_id": "SPD-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ryo-kawabata.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-03-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Darius Kofi",
+          "slug": "darius-kofi",
+          "card_id": "SPD-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "darius-kofi.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-04-v2.webp",
+          "photo_crop": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Miguel Encarnación",
+          "slug": "miguel-encarnacion",
+          "card_id": "SPD-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "miguel-encarnacion.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-04-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Victor Sundqvist",
+          "slug": "victor-sundqvist",
+          "card_id": "SPD-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "victor-sundqvist.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-04-v2.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Naveen Iyer",
+          "slug": "naveen-iyer",
+          "card_id": "SPD-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "naveen-iyer.jpg",
+          "photo_source": "assets/teams/san-pedro-cocolos/images/players-04-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Santiago Caballeros",
+      "roster": "data/rosters/santiago-caballeros.json",
+      "players": [
+        {
+          "name": "Arón Videla",
+          "slug": "aron-videla",
+          "card_id": "SAN-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "aron-videla.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/aron-videla.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Gideon Fairchild",
+          "slug": "gideon-fairchild",
+          "card_id": "SAN-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "gideon-fairchild.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/gideon-fairchild.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kenji Hoshino",
+          "slug": "kenji-hoshino",
+          "card_id": "SAN-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kenji-hoshino.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/kenji-hoshino.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Samson Ndlovu",
+          "slug": "samson-ndlovu",
+          "card_id": "SAN-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "samson-ndlovu.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/samson-ndlovu.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateo Arancibia",
+          "slug": "mateo-arancibia",
+          "card_id": "SAN-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "mateo-arancibia.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/mateo-arancibia.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tyrese Warnock",
+          "slug": "tyrese-warnock",
+          "card_id": "SAN-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "tyrese-warnock.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/tyrese-warnock.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Joaquim Silveira",
+          "slug": "joaquim-silveira",
+          "card_id": "SAN-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "joaquim-silveira.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/joaquim-silveira.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Emin Koçak",
+          "slug": "emin-kocak",
+          "card_id": "SAN-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "emin-kocak.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/emin-kocak.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Damián Velásquez",
+          "slug": "damian-velasquez",
+          "card_id": "SAN-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "damian-velasquez.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/damian-velasquez.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Noam Finkel",
+          "slug": "noam-finkel",
+          "card_id": "SAN-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "noam-finkel.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/noam-finkel.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Raúl Castillo",
+          "slug": "raul-castillo",
+          "card_id": "SAN-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "raul-castillo.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/raul-castillo.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Maksim Berezan",
+          "slug": "maksim-berezan",
+          "card_id": "SAN-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "maksim-berezan.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/maksim-berezan.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Eamon Quillan",
+          "slug": "eamon-quillan",
+          "card_id": "SAN-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "eamon-quillan.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/eamon-quillan.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kiyoshi Senda",
+          "slug": "kiyoshi-senda",
+          "card_id": "SAN-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kiyoshi-senda.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/kiyoshi-senda.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dalton Reyes",
+          "slug": "dalton-reyes",
+          "card_id": "SAN-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "dalton-reyes.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/dalton-reyes-v2.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Adebayo Oluwaseyi",
+          "slug": "adebayo-oluwaseyi",
+          "card_id": "SAN-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "adebayo-oluwaseyi.jpg",
+          "photo_source": "assets/teams/santiago-caballeros/images/players/adebayo-oluwaseyi.webp",
+          "photo_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Spokane Alloys",
+      "roster": "data/rosters/spokane-alloys.json",
+      "players": [
+        {
+          "name": "Kellan Brynden",
+          "slug": "kellan-brynden",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-01-kellan-brynden-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-01-kellan-brynden-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "kellan-brynden.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Oskar Svanholm",
+          "slug": "oskar-svanholm",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-02-oskar-svanholm-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-02-oskar-svanholm-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "oskar-svanholm.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateusz Kasprowicz",
+          "slug": "mateusz-kasprowicz",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-03-mateusz-kasprowicz-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-03-mateusz-kasprowicz-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "mateusz-kasprowicz.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Diego Álvarez Mora",
+          "slug": "diego-alvarez-mora",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-04-diego-alvarez-mora-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-04-diego-alvarez-mora-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "diego-alvarez-mora.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Lukas Havel",
+          "slug": "lukas-havel",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-05-lukas-havel-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-05-lukas-havel-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "lukas-havel.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Caleb Reidman",
+          "slug": "caleb-reidman",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-06-caleb-reidman-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-06-caleb-reidman-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "caleb-reidman.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Sergio Ibarra Lugo",
+          "slug": "sergio-ibarra-lugo",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-07-sergio-ibarra-lugo-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-07-sergio-ibarra-lugo-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "sergio-ibarra-lugo.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Yaw Mensah",
+          "slug": "yaw-mensah",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-08-yaw-mensah-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-08-yaw-mensah-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "yaw-mensah.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nikolai Dobrynin",
+          "slug": "nikolai-dobrynin",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-09-nikolai-dobrynin-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-09-nikolai-dobrynin-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "nikolai-dobrynin.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Evan Carroll IV",
+          "slug": "evan-carroll-iv",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-10-evan-carroll-iv-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-10-evan-carroll-iv-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "evan-carroll-iv.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Marco DelVecchio",
+          "slug": "marco-delvecchio",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-11-marco-delvecchio-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-11-marco-delvecchio-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "marco-delvecchio.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tomasz Kubas",
+          "slug": "tomasz-kubas",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-12-tomasz-kubas-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-12-tomasz-kubas-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "tomasz-kubas.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Andrés Mireles",
+          "slug": "andres-mireles",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-13-andres-mireles-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-13-andres-mireles-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "andres-mireles.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Wyatt Hollander",
+          "slug": "wyatt-hollander",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-14-wyatt-hollander-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-14-wyatt-hollander-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "wyatt-hollander.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Luis Quiñones",
+          "slug": "luis-quinones",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-15-luis-quinones-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-15-luis-quinones-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "luis-quinones.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Pieter van Wyk",
+          "slug": "pieter-van-wyk",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-16-pieter-van-wyk-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-16-pieter-van-wyk-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "pieter-van-wyk.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jonah Sato",
+          "slug": "jonah-sato",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-17-jonah-sato-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-17-jonah-sato-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "jonah-sato.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "René Bouchard",
+          "slug": "rene-bouchard",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-18-rene-bouchard-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-18-rene-bouchard-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "rene-bouchard.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Malachi Boone",
+          "slug": "malachi-boone",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-19-malachi-boone-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-19-malachi-boone-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "malachi-boone.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dae-Hyun Park",
+          "slug": "dae-hyun-park",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-20-dae-hyun-park-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-20-dae-hyun-park-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "dae-hyun-park.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tesfaye Mebrahtu",
+          "slug": "tesfaye-mebrahtu",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-21-tesfaye-mebrahtu-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-21-tesfaye-mebrahtu-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "tesfaye-mebrahtu.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Benoît Leduc",
+          "slug": "benoit-leduc",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-22-benoit-leduc-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-22-benoit-leduc-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "benoit-leduc.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Hamza Qureshi",
+          "slug": "hamza-qureshi",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-23-hamza-qureshi-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-23-hamza-qureshi-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "hamza-qureshi.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ellis Wren",
+          "slug": "ellis-wren",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-24-ellis-wren-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-24-ellis-wren-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "ellis-wren.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Miguel Ángel Serrano",
+          "slug": "miguel-angel-serrano",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-25-miguel-angel-serrano-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-25-miguel-angel-serrano-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "miguel-angel-serrano.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Branislav \"Bran\" Vuković",
+          "slug": "branislav-vukovic",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/spk-26-branislav-vukovic-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/spk-26-branislav-vukovic-back.webp"
+          ],
+          "roster_front": null,
+          "photo": "branislav-vukovic.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "St. Paul Frost",
+      "roster": "data/rosters/st-paul-frost.json",
+      "players": [
+        {
+          "name": "Caleb Warnock",
+          "slug": "caleb-warnock",
+          "card_id": "STP-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "caleb-warnock.jpg",
+          "photo_source": "assets/images/cards/fieldstock/st-paul-frost-game-photos.svg",
+          "photo_crop": [
+            0,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Miguel Alcázar",
+          "slug": "miguel-alcazar",
+          "card_id": "STP-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "miguel-alcazar.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Ryan Keswick",
+          "slug": "ryan-keswick",
+          "card_id": "STP-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ryan-keswick.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tae-ho Choi",
+          "slug": "tae-ho-choi",
+          "card_id": "STP-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "tae-ho-choi.jpg",
+          "photo_source": "assets/images/cards/fieldstock/st-paul-frost-game-photos.svg",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nolan Brix",
+          "slug": "nolan-brix",
+          "card_id": "STP-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "nolan-brix.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Darius Collins",
+          "slug": "darius-collins",
+          "card_id": "STP-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "darius-collins.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Antonio Vélez",
+          "slug": "antonio-velez",
+          "card_id": "STP-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "antonio-velez.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Lukáš Horvat",
+          "slug": "lukas-horvat",
+          "card_id": "STP-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "lukas-horvat.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Evan Morrissey",
+          "slug": "evan-morrissey",
+          "card_id": "STP-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "evan-morrissey.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Javier Lucero",
+          "slug": "javier-lucero",
+          "card_id": "STP-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "javier-lucero.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Owen Hartnell",
+          "slug": "owen-hartnell",
+          "card_id": "STP-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "owen-hartnell.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Masato Kobori",
+          "slug": "masato-kobori",
+          "card_id": "STP-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "masato-kobori.jpg",
+          "photo_source": "assets/images/cards/fieldstock/st-paul-frost-game-photos.svg",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Trevor Yates",
+          "slug": "trevor-yates",
+          "card_id": "STP-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "trevor-yates.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Malik Jefferson",
+          "slug": "malik-jefferson",
+          "card_id": "STP-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "malik-jefferson.jpg",
+          "photo_source": "assets/images/cards/fieldstock/st-paul-frost-game-photos.svg",
+          "photo_crop": [
+            0.75,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Rodrigo Fuentes",
+          "slug": "rodrigo-fuentes",
+          "card_id": "STP-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "rodrigo-fuentes.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jake Lanier",
+          "slug": "jake-lanier",
+          "card_id": "STP-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jake-lanier.jpg",
+          "photo_source": "assets/teams/st-paul-frost/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Taipei Neon",
+      "roster": "data/rosters/taipei-neon.json",
+      "players": [
+        {
+          "name": "Kaito Ueda",
+          "slug": "kaito-ueda",
+          "card_id": "TPE-01",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-01-kaito-ueda-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-01-kaito-ueda-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-01-kaito-ueda-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-01-kaito-ueda-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-01-kaito-ueda-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-01-kaito-ueda-front-v3-clean.webp",
+          "photo": "kaito-ueda.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Adebayo Olumide",
+          "slug": "adebayo-olumide",
+          "card_id": "TPE-02",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-02-adebayo-olumide-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-02-adebayo-olumide-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-02-adebayo-olumide-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-02-adebayo-olumide-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-02-adebayo-olumide-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-02-adebayo-olumide-front-v3-clean.webp",
+          "photo": "adebayo-olumide.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Han-wei Tseng",
+          "slug": "han-wei-tseng",
+          "card_id": "TPE-03",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-03-han-wei-tseng-front-action-clean.webp",
+            "assets/images/cards/fieldstock/tpe-03-han-wei-tseng-front-action.webp",
+            "assets/images/cards/fieldstock/tpe-03-han-wei-tseng-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-03-han-wei-tseng-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-03-han-wei-tseng-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-03-han-wei-tseng-front-action-clean.webp",
+          "photo": "han-wei-tseng.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Martín Echevarría",
+          "slug": "martin-echevarria",
+          "card_id": "TPE-04",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-04-martin-echevarria-front-action-clean.webp",
+            "assets/images/cards/fieldstock/tpe-04-martin-echevarria-front-action.webp",
+            "assets/images/cards/fieldstock/tpe-04-martin-echevarria-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-04-martin-echevarria-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-04-martin-echevarria-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-04-martin-echevarria-front-action-clean.webp",
+          "photo": "martin-echevarria.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dariusz Wierzbik",
+          "slug": "dariusz-wierzbik",
+          "card_id": "TPE-05",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-05-dariusz-wierzbik-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-05-dariusz-wierzbik-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-05-dariusz-wierzbik-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-05-dariusz-wierzbik-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-05-dariusz-wierzbik-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-05-dariusz-wierzbik-front-v3-clean.webp",
+          "photo": "dariusz-wierzbik.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Owen Rasmusson",
+          "slug": "owen-rasmusson",
+          "card_id": "TPE-06",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-06-owen-rasmusson-front-action-clean.webp",
+            "assets/images/cards/fieldstock/tpe-06-owen-rasmusson-front-action.webp",
+            "assets/images/cards/fieldstock/tpe-06-owen-rasmusson-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-06-owen-rasmusson-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-06-owen-rasmusson-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-06-owen-rasmusson-front-action-clean.webp",
+          "photo": "owen-rasmusson.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Eric Lawson",
+          "slug": "eric-lawson",
+          "card_id": "TPE-07",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-07-eric-lawson-front-action-clean.webp",
+            "assets/images/cards/fieldstock/tpe-07-eric-lawson-front-action.webp",
+            "assets/images/cards/fieldstock/tpe-07-eric-lawson-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-07-eric-lawson-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-07-eric-lawson-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-07-eric-lawson-front-action-clean.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jose Ramirez",
+          "slug": "jose-ramirez-tpe",
+          "card_id": "TPE-08",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-08-jose-ramirez-tpe-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-08-jose-ramirez-tpe-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-08-jose-ramirez-tpe-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-08-jose-ramirez-tpe-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-08-jose-ramirez-tpe-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-08-jose-ramirez-tpe-front-v3-clean.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "David Morales",
+          "slug": "david-morales-tpe",
+          "card_id": "TPE-09",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-09-david-morales-tpe-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-09-david-morales-tpe-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-09-david-morales-tpe-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-09-david-morales-tpe-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-09-david-morales-tpe-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-09-david-morales-tpe-front-v3-clean.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Hiroto Kuzumi",
+          "slug": "hiroto-kuzumi",
+          "card_id": "TPE-10",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-10-hiroto-kuzumi-front-action-clean.webp",
+            "assets/images/cards/fieldstock/tpe-10-hiroto-kuzumi-front-action.webp",
+            "assets/images/cards/fieldstock/tpe-10-hiroto-kuzumi-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-10-hiroto-kuzumi-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-10-hiroto-kuzumi-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-10-hiroto-kuzumi-front-action-clean.webp",
+          "photo": "hiroto-kuzumi.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Joaquín Iturriaga",
+          "slug": "joaquin-iturriaga",
+          "card_id": "TPE-11",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-11-joaquin-iturriaga-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-11-joaquin-iturriaga-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-11-joaquin-iturriaga-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-11-joaquin-iturriaga-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-11-joaquin-iturriaga-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-11-joaquin-iturriaga-front-v3-clean.webp",
+          "photo": "joaquin-iturriaga.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Eitan Ben-Sasson",
+          "slug": "eitan-ben-sasson",
+          "card_id": "TPE-12",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-12-eitan-ben-sasson-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-12-eitan-ben-sasson-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-12-eitan-ben-sasson-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-12-eitan-ben-sasson-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-12-eitan-ben-sasson-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-12-eitan-ben-sasson-front-v3-clean.webp",
+          "photo": "eitan-ben-sasson.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Tsai Ming Hao",
+          "slug": "tsai-ming-hao",
+          "card_id": "TPE-13",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-13-tsai-ming-hao-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-13-tsai-ming-hao-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-13-tsai-ming-hao-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-13-tsai-ming-hao-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-13-tsai-ming-hao-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-13-tsai-ming-hao-front-v3-clean.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Idris El-Amin",
+          "slug": "idris-el-amin",
+          "card_id": "TPE-14",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-14-idris-el-amin-front-bullpen-clean.webp",
+            "assets/images/cards/fieldstock/tpe-14-idris-el-amin-front-bullpen.webp",
+            "assets/images/cards/fieldstock/tpe-14-idris-el-amin-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-14-idris-el-amin-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-14-idris-el-amin-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-14-idris-el-amin-front-bullpen-clean.webp",
+          "photo": "idris-el-amin.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Miguel Santos",
+          "slug": "miguel-santos-tpe",
+          "card_id": "TPE-15",
+          "fronts": [
+            "assets/images/cards/fieldstock/tpe-15-miguel-santos-tpe-front-v3-clean.webp",
+            "assets/images/cards/fieldstock/tpe-15-miguel-santos-tpe-front-v3.webp",
+            "assets/images/cards/fieldstock/tpe-15-miguel-santos-tpe-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tpe-15-miguel-santos-tpe-back-clean.webp",
+            "assets/images/cards/fieldstock/tpe-15-miguel-santos-tpe-back.webp"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tpe-15-miguel-santos-tpe-front-v3-clean.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Tijuana Tecnicos",
+      "roster": "data/rosters/tijuana-tecnicos.json",
+      "players": [
+        {
+          "name": "Rafael Montoya",
+          "slug": "rafael-montoya",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-01-rafael-montoya-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-01-rafael-montoya-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-01-rafael-montoya-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-01-rafael-montoya-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-01-rafael-montoya-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Diego Verdugo",
+          "slug": "diego-verdugo",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-02-diego-verdugo-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-02-diego-verdugo-front-v3.webp",
+            "assets/images/cards/fieldstock/tij-02-diego-verdugo-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-02-diego-verdugo-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-02-diego-verdugo-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-02-diego-verdugo-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Owen Mercer",
+          "slug": "esteban-arce",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-03-esteban-arce-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-03-esteban-arce-front-v2.webp",
+            "assets/images/cards/fieldstock/tij-03-esteban-arce-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-03-esteban-arce-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-03-esteban-arce-back-v2.svg",
+            "assets/images/cards/fieldstock/tij-03-esteban-arce-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-03-esteban-arce-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Darius Cole",
+          "slug": "tomas-zepeda",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-04-tomas-zepeda-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-04-tomas-zepeda-front-v2.webp",
+            "assets/images/cards/fieldstock/tij-04-tomas-zepeda-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-04-tomas-zepeda-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-04-tomas-zepeda-back-v2.svg",
+            "assets/images/cards/fieldstock/tij-04-tomas-zepeda-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-04-tomas-zepeda-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mauricio Cota",
+          "slug": "mauricio-cota",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-05-mauricio-cota-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-05-mauricio-cota-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-05-mauricio-cota-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-05-mauricio-cota-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-05-mauricio-cota-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Iván Lizárraga",
+          "slug": "ivan-lizarraga",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-06-ivan-lizarraga-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-06-ivan-lizarraga-front-v3.webp",
+            "assets/images/cards/fieldstock/tij-06-ivan-lizarraga-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-06-ivan-lizarraga-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-06-ivan-lizarraga-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-06-ivan-lizarraga-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Julián Ochoa",
+          "slug": "julian-ochoa",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-07-julian-ochoa-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-07-julian-ochoa-front-v3.webp",
+            "assets/images/cards/fieldstock/tij-07-julian-ochoa-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-07-julian-ochoa-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-07-julian-ochoa-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-07-julian-ochoa-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kenji Takahashi",
+          "slug": "sergio-hinojosa",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-front-v2.webp",
+            "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-front-v3.webp",
+            "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-back-v2.svg",
+            "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-08-sergio-hinojosa-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Bruno Valdés",
+          "slug": "bruno-valdes",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-09-bruno-valdes-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-09-bruno-valdes-front-v2.webp",
+            "assets/images/cards/fieldstock/tij-09-bruno-valdes-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-09-bruno-valdes-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-09-bruno-valdes-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-09-bruno-valdes-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Min-jae Park",
+          "slug": "matias-camarena",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-10-matias-camarena-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-10-matias-camarena-front-v2.webp",
+            "assets/images/cards/fieldstock/tij-10-matias-camarena-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-10-matias-camarena-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-10-matias-camarena-back-v2.svg",
+            "assets/images/cards/fieldstock/tij-10-matias-camarena-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-10-matias-camarena-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Sipho Maseko",
+          "slug": "nicolas-paredes",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-11-nicolas-paredes-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-11-nicolas-paredes-front-v2.webp",
+            "assets/images/cards/fieldstock/tij-11-nicolas-paredes-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-11-nicolas-paredes-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-11-nicolas-paredes-back-v2.svg",
+            "assets/images/cards/fieldstock/tij-11-nicolas-paredes-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-11-nicolas-paredes-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Adrián Fierro",
+          "slug": "adrian-fierro",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-12-adrian-fierro-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-12-adrian-fierro-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-12-adrian-fierro-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-12-adrian-fierro-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-12-adrian-fierro-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Emilio Barrón",
+          "slug": "emilio-barron",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-13-emilio-barron-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-13-emilio-barron-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-13-emilio-barron-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-13-emilio-barron-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-13-emilio-barron-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Gael Marrufo",
+          "slug": "gael-marrufo",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-14-gael-marrufo-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-14-gael-marrufo-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-14-gael-marrufo-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-14-gael-marrufo-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-14-gael-marrufo-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Renzo Figueroa",
+          "slug": "cristobal-saucedo",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-front-v2.webp",
+            "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-back-v2.svg",
+            "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-15-cristobal-saucedo-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Héctor Belmonte",
+          "slug": "hector-belmonte",
+          "card_id": null,
+          "fronts": [
+            "assets/images/cards/fieldstock/tij-16-hector-belmonte-front-photo.webp",
+            "assets/images/cards/fieldstock/tij-16-hector-belmonte-front.webp"
+          ],
+          "backs": [
+            "assets/images/cards/fieldstock/tij-16-hector-belmonte-back-photo.webp",
+            "assets/images/cards/fieldstock/tij-16-hector-belmonte-back.svg"
+          ],
+          "roster_front": "assets/images/cards/fieldstock/tij-16-hector-belmonte-front-photo.webp",
+          "photo": null,
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Toledo Assembly",
+      "roster": "data/rosters/toledo-assembly.json",
+      "players": [
+        {
+          "name": "Ion Vasilev",
+          "slug": "ion-vasilev",
+          "card_id": "TOL-01",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "ion-vasilev.jpg",
+          "photo_source": "assets/images/cards/fieldstock/toledo-assembly-game-photos.svg",
+          "photo_crop": [
+            0,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Farid Azeroual",
+          "slug": "farid-azeroual",
+          "card_id": "TOL-02",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "farid-azeroual.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Teemu Salonen",
+          "slug": "teemu-salonen",
+          "card_id": "TOL-03",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "teemu-salonen.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Zahir Kamara",
+          "slug": "zahir-kamara",
+          "card_id": "TOL-04",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "zahir-kamara.jpg",
+          "photo_source": "assets/images/cards/fieldstock/toledo-assembly-game-photos.svg",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Caius Dobrescu",
+          "slug": "caius-dobrescu",
+          "card_id": "TOL-05",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "caius-dobrescu.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Renan Vidigal",
+          "slug": "renan-vidigal",
+          "card_id": "TOL-06",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "renan-vidigal.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Blaise Mathurin",
+          "slug": "blaise-mathurin",
+          "card_id": "TOL-07",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "blaise-mathurin.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jun-seo Kang",
+          "slug": "jun-seo-kang",
+          "card_id": "TOL-08",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jun-seo-kang.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Omar Nazzal",
+          "slug": "omar-nazzal",
+          "card_id": "TOL-09",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "omar-nazzal.jpg",
+          "photo_source": "assets/images/cards/fieldstock/toledo-assembly-game-photos.svg",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Caleb Ardoin",
+          "slug": "caleb-ardoin",
+          "card_id": "TOL-10",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "caleb-ardoin.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Samir Benyahia",
+          "slug": "samir-benyahia",
+          "card_id": "TOL-11",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "samir-benyahia.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Evan Trelawny",
+          "slug": "evan-trelawny",
+          "card_id": "TOL-12",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "evan-trelawny.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.5,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kwame Ofori",
+          "slug": "kwame-ofori",
+          "card_id": "TOL-13",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kwame-ofori.jpg",
+          "photo_source": "assets/images/cards/fieldstock/toledo-assembly-game-photos.svg",
+          "photo_crop": [
+            0.75,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Mateo Acebedo",
+          "slug": "mateo-acebedo",
+          "card_id": "TOL-14",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "mateo-acebedo.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Niko Velković",
+          "slug": "niko-velkovic",
+          "card_id": "TOL-15",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "niko-velkovic.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Jasper Quade",
+          "slug": "jasper-quade",
+          "card_id": "TOL-16",
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "jasper-quade.jpg",
+          "photo_source": "assets/teams/toledo-assembly/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.75,
+            0.25,
+            0.25
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    },
+    {
+      "team": "Vancouver Current",
+      "roster": "data/rosters/vancouver-current.json",
+      "players": [
+        {
+          "name": "Iseul Kang",
+          "slug": "iseul-kang",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "iseul-kang.jpg",
+          "photo_source": "assets/images/cards/fieldstock/vancouver-current-game-photos.svg",
+          "photo_crop": [
+            0,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Dane Winslow",
+          "slug": "dane-winslow",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "dane-winslow.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Maksim Zorya",
+          "slug": "maksim-zorya",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "maksim-zorya.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Raine Talukder",
+          "slug": "raine-talukder",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "raine-talukder.jpg",
+          "photo_source": "assets/images/cards/fieldstock/vancouver-current-game-photos.svg",
+          "photo_crop": [
+            0.25,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Emilio Córdoba",
+          "slug": "emilio-cordoba",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "emilio-cordoba.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.3333333333333333,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Kofi Ansah",
+          "slug": "kofi-ansah",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "kofi-ansah.jpg",
+          "photo_source": "assets/images/cards/fieldstock/vancouver-current-game-photos.svg",
+          "photo_crop": [
+            0.75,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Nico Penfold",
+          "slug": "nico-penfold",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "nico-penfold.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Yohei Arakida",
+          "slug": "yohei-arakida",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "yohei-arakida.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Silas Boudreau",
+          "slug": "silas-boudreau",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "silas-boudreau.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Eamon Kerr",
+          "slug": "eamon-kerr",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "eamon-kerr.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Soraya Jafari",
+          "slug": "soraya-jafari",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "soraya-jafari.jpg",
+          "photo_source": "assets/images/cards/fieldstock/vancouver-current-game-photos.svg",
+          "photo_crop": [
+            0.5,
+            0,
+            0.25,
+            1
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Alejo Santillán",
+          "slug": "alejo-santillan",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "alejo-santillan.jpg",
+          "photo_source": null,
+          "photo_crop": null,
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Roman Velasco",
+          "slug": "roman-velasco",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "roman-velasco.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Taj Adelman",
+          "slug": "taj-adelman",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "taj-adelman.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.25,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Marcell Lind",
+          "slug": "marcell-lind",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "marcell-lind.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.5,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        },
+        {
+          "name": "Oziel Narváez",
+          "slug": "oziel-narvaez",
+          "card_id": null,
+          "fronts": [],
+          "backs": [],
+          "roster_front": null,
+          "photo": "oziel-narvaez.jpg",
+          "photo_source": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
+          "photo_crop": [
+            0.75,
+            0.6666666666666666,
+            0.25,
+            0.3333333333333333
+          ],
+          "visual_status": "individual_review_pending"
+        }
+      ]
+    }
+  ],
+  "proofs": [
+    "assets/fieldstock/proofs/db-002-base-front.webp",
+    "assets/fieldstock/proofs/hiroto-kurobane-refractor-41-back.webp",
+    "assets/fieldstock/proofs/hiroto-kurobane-refractor-41-front.webp",
+    "assets/fieldstock/proofs/idris-kourouma-base-317-back.webp",
+    "assets/fieldstock/proofs/idris-kourouma-base-317-front.webp",
+    "assets/fieldstock/proofs/iseul-kang-black-3-back.webp",
+    "assets/fieldstock/proofs/iseul-kang-black-3-front.webp",
+    "assets/fieldstock/proofs/kaito-ueda-gold-7-back.webp",
+    "assets/fieldstock/proofs/kaito-ueda-gold-7-front.webp",
+    "assets/fieldstock/proofs/kellan-brynden-base-52-back.webp",
+    "assets/fieldstock/proofs/kellan-brynden-base-52-front.webp"
+  ],
+  "shared_art": [
+    "assets/images/cards/fieldstock/abq-2026-action.png",
+    "assets/images/cards/fieldstock/fresno-yield-game-photos.svg",
+    "assets/images/cards/fieldstock/st-paul-frost-game-photos.svg",
+    "assets/images/cards/fieldstock/toledo-assembly-game-photos.svg",
+    "assets/images/cards/fieldstock/vancouver-current-game-photos.svg"
+  ],
+  "sample_findings": {
+    "spokane-alloys": "Kellan Brynden: physical presentation, edge wear",
+    "osaka-spirits": "Hiroto Kurobane: flat presentation",
+    "taipei-neon": "Kaito Ueda: flat crop",
+    "tijuana-tecnicos": "Rafael Montoya: physical presentation, excessive wear",
+    "monterrey-cementeros": "Emilio Zendejas: physical presentation, preview marking and wear"
+  },
+  "limitations": "No individual visual approval implied; verify stats and private delivery separately."
+}

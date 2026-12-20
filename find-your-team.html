@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your team | Global League Baseball</title>
+<meta name="description" content="Five questions about your perfect day at the ballpark. Find your club among the 16 teams of Global League Baseball.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#0b1e33;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#0b1e33;color:white}
+nav,main{width:min(100% - 32px,1000px);margin:auto}
+nav,nav a,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:74px}
+a{color:inherit;text-decoration:none;font-weight:700;font-size:14px}
+a:hover{text-decoration:underline}
+nav b{font:italic 900 32px Georgia;letter-spacing:-2px}
+nav span{font-size:12px;line-height:1.05}
+main{margin-block:clamp(18px,6vh,70px)}
+article{background:white;display:grid;grid-template-columns:39% 1fr;border-radius:18px;overflow:hidden;box-shadow:0 6px 28px #0b1e3310;border:1px solid #d9dee5}
+aside{position:relative;isolation:isolate;background:#123457;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+aside img,aside:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+aside:after{content:"";background:linear-gradient(transparent 16%,#0619305c 48%,#061930 100%);z-index:-1}
+small{font:bold 12px/1.3 monospace;text-transform:uppercase;letter-spacing:1.4px}
+h1,h2{font-family:Georgia,serif;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,60px);margin:12px 0}
+aside p{margin:0}
+section{padding:clamp(24px,4vw,46px);min-width:0}
+.row{color:#1d4f91}
+#progress{display:flex;gap:5px}
+i{width:17px;height:6px;background:#dae2ed;transform:skew(-18deg)}
+.on{background:#1d4f91}
+h2{font-size:clamp(27px,3vw,36px);margin:25px 0;outline:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+.choice,.primary{border:1px solid #ccd7e2;display:flex;align-items:center;gap:14px;border-radius:9px;padding:14px;width:100%;text-align:left;font-weight:600;margin:10px 0;line-height:1.3}
+.choice b{font:700 14px monospace;display:grid;place-items:center;background:#eaf1fb;color:#1d4f91;border-radius:50%;width:29px;height:29px;flex:none}
+@media(hover:hover){.choice:hover{border-color:#1d4f91;background:#f4f8ff}}
+.choice[aria-pressed=true]{border-color:#1d4f91;background:#eaf1fb}
+.primary{background:#174b89;color:white;justify-content:center;font-size:16px;padding:18px;margin-top:26px}
+footer{margin-top:24px;color:#365575;font-size:14px;font-weight:bold}
+#reason{font-weight:600;color:#1d4f91}
+#note{font:19px/1.55 Georgia,serif}
+@media(max-width:720px){
+main{margin-block:14px}nav{height:58px}article{display:block}aside{padding:20px;min-height:155px}aside:after{background:linear-gradient(90deg,#061930e8,#06193050)}
+h1{font-size:36px;margin:5px 0}aside p{font-size:14px}section{padding:21px 17px}
+h2{margin:16px 0}.choice{font-size:15px;padding:11px;gap:10px}footer{margin-top:17px}
+}
+</style>
+</head>
+<body>
+<header><nav><a href="index.html"><b>GLB</b><span>Global League<br>Baseball</span></a><a href="teams.html">All 16 clubs →</a></nav></header>
+<main>
+<article>
+<aside><img id="photo" alt=""><small id="kicker">Global League Baseball</small><h1>Find your team</h1><p id="deck">Sixteen clubs. Where do you belong?</p></aside>
+<section>
+<noscript>Enable JavaScript to play, or <a href="teams.html">explore all 16 clubs</a>.</noscript>
+<div class="row"><small id="count"></small><div id="progress" aria-hidden="true"></div></div>
+<h2 tabindex="-1" id="title"></h2>
+<div id="body"></div>
+<footer><button id="back" type="button">← Back</button><button id="reset" type="button">Start over</button></footer>
+</section>
+</article>
+</main>
+<script>
+const clubs = [
+  {"name":"St. Paul Frost","code":"00000","path":"team-st-paul-frost.html","src":"club-st-paul-frost-fans.png","note":"Listen along the Ice Rail on a full count. In St. Paul you can hear the seats tip up, one row at a time. You’ll be on your feet with them."},
+  {"name":"Santiago Caballeros","code":"01123","path":"team-santiago-caballeros.html","src":"assets/teams/santiago-caballeros/images/estadio-herradura-tumbao.webp","note":"Take a seat in the horseshoe at Estadio de la Herradura. You can watch the pitcher work with the Andes rising beyond the park."},
+  {"name":"Vancouver Current","code":"02231","path":"team-vancouver-current.html","src":"assets/teams/vancouver-current/images/club/concourse-fan.webp","note":"Current fans can sit quietly through a tight game. Then the tide turns, and the whole place lets loose at once. Keep a towel handy."},
+  {"name":"Osaka Spirits","code":"03312","path":"team-osaka-spirits.html","src":"assets/teams/osaka-spirits/images/mumbo-jumbo-stadium-night.webp","note":"Osaka gives you plenty to study between pitches. In 2026, Luka Kovačević won 21 games, and the Spirits took the title in a seven-game series."},
+  {"name":"Toledo Assembly","code":"10111","path":"team-toledo-assembly.html","src":"club-toledo-assembly-fans.png","note":"Get to Hertz Donuts Park early. The regulars along the River Rail run their own out-of-town scoreboard, and they can use another pair of hands."},
+  {"name":"Fresno Yield","code":"11032","path":"team-fresno-yield.html","src":"club-fresno-yield-fans.png","note":"Bring a blanket to the Picnic Hills on Sunday. Before the first pitch, Marla “Bell” Rios calls the roll by hometown. Listen for yours."},
+  {"name":"Albuquerque Aeros","code":"12320","path":"team-albuquerque-aeros.html","src":"club-albuquerque-aeros-fans.png","note":"Keep an eye on the windsock in the middle of the fifth. A kid gets the microphone, and you get to count down with the whole park."},
+  {"name":"Mayagüez Sultans","code":"13203","path":"team-mayaguez-sultans.html","src":"assets/teams/mayaguez-sultans/images/salt-court-magixo.webp","note":"Take a lap on the Magixo Spin Cycle. From a washer-drum gondola high above the concourse, you’ll have a story to bring home even if the Sultans lose."},
+  {"name":"Birmingham Vulcans","code":"20222","path":"team-birmingham-vulcans.html","src":"assets/teams/birmingham-vulcans/images/second-shift.webp","note":"Come early for the Second Shift. Once the band clocks in, you’ll know exactly where to find the loud end of the ballpark."},
+  {"name":"Louisville Naturals","code":"21301","path":"team-louisville-naturals.html","src":"assets/teams/louisville-naturals/images/limestone-sessions-candid.webp","note":"Settle in for the Limestone Sessions. The fiddle, banjo and upright bass give a night at the ballpark the easy pace of a long visit on the porch."},
+  {"name":"San Pedro Cocolos","code":"22013","path":"team-san-pedro-cocolos.html","src":"assets/teams/san-pedro-cocolos/images/bemba-ballpark-proof.webp","note":"From the shade at Estadio BEMBA, you can watch the cargo cranes beyond the outfield and keep tabs on Bolo, the self-appointed harbor master."},
+  {"name":"Spokane Alloys","code":"23130","path":"team-spokane-alloys.html","src":"assets/teams/spokane-alloys/stadium/ogwa-poster.webp","note":"Head for the River District. At OGWA Stadium, two musicians with a guitar and a drum kit make enough noise to fill the park."},
+  {"name":"Triangle Gold","code":"30333","path":"team-triangle-gold.html","src":"assets/teams/triangle-gold/honey-booker-stage.webp","note":"Get close to the stage when Vernell “Honey” Booker takes the floor. One bass note is enough to get the whole place looking up."},
+  {"name":"Monterrey Cementeros","code":"31210","path":"team-monterrey-cementeros.html","src":"club-monterrey-cementeros-stadium.png","note":"At Papi’s, colorful pennants stretch across the open bowl. When the horns start along the rail, the concrete terraces carry the sound right back to you."},
+  {"name":"Tijuana Técnicos","code":"32102","path":"team-tijuana-tecnicos.html","src":"assets/teams/tijuana-tecnicos/images/estadio-chispa-movil-v3.webp","note":"Follow the lime sparks to the bullpen rail at Estadio Chispa Móvil. Drums, clapping and running commentary keep pace with the pitch count."},
+  {"name":"Taipei Neon","code":"33021","path":"team-taipei-neon.html","src":"assets/teams/taipei-neon/images/stadium.webp","note":"Watch the First Circuit travel around VELLO Stadium. When it reaches your section, your ring lights up and plays its own note."}
+];
+// Each column is a question. Every pair of columns covers all 16 answer pairs.
+const questions = [
+  ["It’s a tie game in the ninth. What’s your section doing?",
+    "Holding its breath between pitches.",
+    "Passing down a rally cap for the new kid.",
+    "Keeping a beat on the seat backs.",
+    "Standing. Nobody’s sat down since the seventh."],
+  ["A friend has an extra ticket. Where do you hope it is?",
+    "Close enough to hear the catcher’s mitt pop.",
+    "Somewhere with a view beyond the outfield.",
+    "On the rail with the regulars.",
+    "Up high, where I can see the whole park."],
+  ["What’s coming home with you?",
+    "A foul ball I caught on the fly.",
+    "A scorecard with every out penciled in.",
+    "The rally towel I waved all night.",
+    "A ticket stub signed by my favorite player."],
+  ["One player keeps catching your eye. Who is it?",
+    "The rookie taking a huge lead off first.",
+    "The ace who changes speeds on every pitch.",
+    "The slugger who can reach the upper deck.",
+    "The shortstop who makes the impossible look easy."],
+  ["Years later, which moment are you still talking about?",
+    "The throw that beat the runner home by an inch.",
+    "The song we kept singing all the way home.",
+    "The last out of a championship game.",
+    "The night a stranger in my row became a friend."]
+];
+const reasons = [
+ ["You love the quiet just before a big pitch.","You want a crowd that makes room for the next fan.","You like a crowd that can keep a beat.","You want a ballpark that’s on its feet for the big moments."],
+ ["You like to hear the game up close.","You like a ballpark with a view.","You’d feel at home along the rail.","You want to take in the whole scene."],
+ ["You’d go home happy with a foul ball.","You keep track of every out.","You’re ready to wave a rally towel.","You’d treasure a signed ticket stub."],
+ ["You like a player who takes chances.","You appreciate the craft of pitching.","You love a big swing.","You notice the little things a great defender does."],
+ ["You’re here for the close plays.","You want a song to take home.","You dream of seeing the final out in October.","You come for the people in your row."]
+];
+// A full match always outweighs all tie bonuses combined. Crowd and memories come first in ties.
+const weights = [48,36,34,33,40];
+function match(answers){
+  const score = club => answers.reduce((sum,a,i)=>sum+(Number(club.code[i])===a ? weights[i] : 0),0);
+  return clubs.reduce((best,c)=>score(c)>score(best)?c:best);
+}
+const get = id => document.getElementById(id);
+let answers = [], step = 0;
+const photos = [15,1,7,10,3];
+function render(focus=true){
+  const result = step === questions.length;
+  const club = result ? match(answers) : clubs[photos[step]];
+  const photo = get('photo');
+  photo.onerror=()=>{photo.hidden=true};
+  photo.hidden=false;
+  photo.src=club.src;
+  get('count').textContent=result?'Your club':'Question '+(step+1)+' of '+questions.length;
+  get('progress').replaceChildren(...questions.map((_,i)=>{
+    const bar=document.createElement('i');
+    if(i<=step) bar.className='on';
+    return bar;
+  }));
+  get('back').hidden=get('reset').hidden=step===0;
+  const body=get('body');
+  body.replaceChildren();
+  const title=get('title');
+  if(result){
+    title.textContent=club.name;
+    const reason=document.createElement('p'), note=document.createElement('p'), link=document.createElement('a');
+    reason.id='reason';
+    const key=[0,4,1,2,3].find(i=>answers[i]===Number(club.code[i]));
+    reason.textContent=reasons[key][answers[key]];
+    note.id='note';
+    note.textContent=club.note;
+    link.className='primary';
+    link.href=club.path;
+    link.textContent='Meet the '+club.name+' →';
+    body.append(reason,note,link);
+    get('reset').textContent='Play again';
+  }else{
+    get('reset').textContent='Start over';
+    const [prompt,...choices]=questions[step];
+    title.textContent=prompt;
+    choices.forEach((choice,i)=>{
+      const button=document.createElement('button'), letter=document.createElement('b');
+      button.className='choice';
+      letter.textContent='ABCD'[i];
+      letter.setAttribute('aria-hidden','true');
+      button.append(letter,choice);
+      if(answers[step]===i)button.setAttribute('aria-pressed','true');
+      button.onclick=()=>{answers[step++]=i;render()};
+      body.append(button);
+    });
+  }
+  if(focus){title.focus({preventScroll:true});if(title.getBoundingClientRect().top < 32)title.scrollIntoView({block:"center"});}
+}
+get('back').onclick=()=>{if(step){step--;render()}};
+get('reset').onclick=()=>{answers=[];step=0;render()};
+render(false);
+</script>
+</body>
+</html>

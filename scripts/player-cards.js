@@ -229,7 +229,7 @@
   }
   function seasonTable(player, record) {
     const pitcher = ['P','SP','RP','CL'].includes(player.position);
-    const keys = pitcher ? ['G','IP','W','L','SV','K','ERA'] : ['G','AB','H','HR','RBI','AVG','OPS'];
+    const keys = pitcher ? ['G','IP','W','L','SV','K','ERA','WHIP'] : ['G','AB','H','HR','RBI','SB','AVG','OPS'];
     const table = document.createElement('table');table.className='fs-stats';
     const caption=text('caption','2026 Season');table.append(caption);
     const head=document.createElement('thead'), headings=document.createElement('tr');
@@ -343,7 +343,7 @@
       const file = basePrint && (master || rosterFront || photographedCards.get(subject));
       if (file) {
         // Older backs contain prior-season statistics and obsolete issue numbers.
-        const faces = master ? [[front,'front'],[back,'back']] : [[front,'front']];
+        const faces = [[front,'front']];
         for (const [face,side] of faces) {
           const image = document.createElement('img');
           image.alt = side === 'front' ? data.name+' · '+name+' · FIELDSTOCK' : '';

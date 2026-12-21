@@ -1,6 +1,11 @@
 name: FIELDSTOCK private export check
 on:
   workflow_dispatch:
+    inputs:
+      persist:
+        description: 'Save draft images to private storage'
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/fieldstock-export.yml'
@@ -22,11 +27,16 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - env:
           TEAM: ${{ matrix.team }}
+          PERSIST: ${{ inputs.persist || false }}
+          STORAGE_URL: ${{ secrets.FIELDSTOCK_STORAGE_URL }}
+          STORAGE_TOKEN: ${{ secrets.FIELDSTOCK_STORAGE_TOKEN }}
         run: |
           python3 -m http.server 8765 > /tmp/glb-server.log 2>&1 &
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
           import fs from 'node:fs';
+          const persist=process.env.PERSIST==='true';
+          if(persist && (!process.env.STORAGE_URL || !process.env.STORAGE_TOKEN)) throw Error('Private storage credentials required');
           const browser = await chromium.launch({headless:true});
           try {
             const page = await browser.newPage({viewport:{width:1200,height:1200},deviceScaleFactor:3});
@@ -51,6 +61,14 @@ jobs:
               await card.click();
               await card.screenshot({path:'/tmp/fieldstock-'+i+'-back.png'});
               for(const side of ['front','back']) if(fs.statSync('/tmp/fieldstock-'+i+'-'+side+'.png').size<10000) throw Error('Empty export '+i+' '+side);
+            }
+            if(persist){
+              for(let i=0;i<count;i++) for(const side of ['front','back']){
+                const file='/tmp/fieldstock-'+i+'-'+side+'.png';
+                const url=process.env.STORAGE_URL.replace(/\/$/,'')+'/draft/base/'+process.env.TEAM+'/'+i+'-'+side+'.png';
+                const response=await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+process.env.STORAGE_TOKEN,'Content-Type':'image/png','x-upsert':'true'},body:fs.readFileSync(file)});
+                if(!response.ok) throw Error('Private upload failed: '+response.status);
+              }
             }
             console.log('Rendered '+(count*2)+' PNG faces; team roster count:',count);
           } finally {await browser.close();}

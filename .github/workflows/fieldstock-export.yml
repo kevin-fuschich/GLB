@@ -28,7 +28,7 @@ jobs:
       - env:
           TEAM: ${{ matrix.team }}
           PERSIST: ${{ inputs.persist || false }}
-          STORAGE_URL: ${{ secrets.FIELDSTOCK_STORAGE_URL }}
+          STORAGE_URL: https://uyjncyvlumakuqtfuicc.supabase.co/storage/v1/object/fieldstock-private
           STORAGE_TOKEN: ${{ secrets.FIELDSTOCK_STORAGE_TOKEN }}
         run: |
           python3 -m http.server 8765 > /tmp/glb-server.log 2>&1 &

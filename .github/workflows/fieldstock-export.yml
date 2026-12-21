@@ -30,19 +30,22 @@ jobs:
             const count = await page.evaluate(async()=>{
               const roster=await fetch('/data/rosters/albuquerque-aeros.json').then(r=>r.json());
               const seasons=await GLBPlayerCards.loadSeasons();
-              const p=roster.players[0];
-              document.querySelector('#cards').append(GLBPlayerCards.createCard({...p,teamSlug:'albuquerque-aeros',teamName:'Albuquerque Aeros'},GLBPlayerCards.careerFor(p.slug,seasons),{link:false,basePrint:false}));
+              for(const p of roster.players) document.querySelector('#cards').append(GLBPlayerCards.createCard({...p,teamSlug:'albuquerque-aeros',teamName:'Albuquerque Aeros'},GLBPlayerCards.careerFor(p.slug,seasons),{link:false,basePrint:false}));
               return roster.players.length;
             });
             await page.locator('.fs-photo-image').first().waitFor();
+            await page.evaluate(()=>document.querySelectorAll('.fs-card img').forEach(i=>i.loading='eager'));
             await page.waitForFunction(()=>Array.from(document.querySelectorAll('.fs-card img')).every(i=>i.complete&&i.naturalWidth>0));
             await page.evaluate(()=>document.fonts.ready);
             await page.addStyleTag({content:'.fs-flip-cue{display:none!important}.fs-inner{transition:none!important}'});
-            const card=page.locator('.fs-flipper');
-            await card.screenshot({path:'/tmp/fieldstock-front.png'});
-            await card.click();
-            await card.screenshot({path:'/tmp/fieldstock-back.png'});
-            for(const side of ['front','back']) if(fs.statSync('/tmp/fieldstock-'+side+'.png').size<10000) throw Error('Empty export '+side);
-            console.log('Rendered two PNG faces; Albuquerque roster count:',count);
+            for(let i=0;i<count;i++){
+              const card=page.locator('.fs-flipper').nth(i);
+              await card.scrollIntoViewIfNeeded();
+              await card.screenshot({path:'/tmp/fieldstock-'+i+'-front.png'});
+              await card.click();
+              await card.screenshot({path:'/tmp/fieldstock-'+i+'-back.png'});
+              for(const side of ['front','back']) if(fs.statSync('/tmp/fieldstock-'+i+'-'+side+'.png').size<10000) throw Error('Empty export '+i+' '+side);
+            }
+            console.log('Rendered '+(count*2)+' PNG faces; Albuquerque roster count:',count);
           } finally {await browser.close();}
           JS

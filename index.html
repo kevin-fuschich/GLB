@@ -815,7 +815,7 @@
           
           <small class="entry-kicker">Now accepting entries</small>
           <h2 id="create-title">What will you create and collect?</h2>
-          <p>Write a player’s bio or tell a story from the ballpark. When the Board approves your first entry, you’ll have enough credits to rip a FIELDSTOCK pack. Your second approval earns you another.</p>
+          <p>Give someone in a photograph a name, write a player’s bio or tell a story from the ballpark. When the Board approves your first entry, you’ll have enough credits to rip a FIELDSTOCK pack. Your second approval earns you another.</p>
           <p><a href="contribute.html#open-artifacts">Submit an entry →</a></p>
           <aside class="glb-bulletin" aria-labelledby="bulletin-title">
             <h3 id="bulletin-title">Open artifacts</h3>
@@ -831,6 +831,9 @@
           <a class="handwritten-note" href="contribute.html#open-artifacts" aria-label="Check out artifacts"></a>
         </div>
       </section>
+<a href="toledo-break.html" style="display:flex;align-items:center;flex-wrap:wrap;gap:1.25rem;background:#0b1e33;color:white;text-decoration:none;border-bottom:4px solid #d9a73f;margin:24px 0">
+<img src="assets/toledo/break.webp" alt="Darlene on break with a woman wearing a lanyard" style="width:100%;flex:1 1 310px;min-width:0;max-width:100%;height:auto">
+<span style="flex:1 1 300px;padding:0 24px 20px"><small style="color:#ffd47b;letter-spacing:.12em">INTERACTIVE PHOTO · TOLEDO</small><strong style="display:block;font:bold clamp(25px,3vw,40px)/1.1 Georgia;margin:.5em 0">Who’s sitting with Darlene?</strong>Open the photo and tap a number to read a story or write one.<u style="display:block;margin-top:1em;color:#ffd47b">Explore the photo →</u></span></a>
 <section class="league-updates" id="whats-new" aria-labelledby="updates-title" aria-roledescription="carousel" hidden>
   <div class="updates-heading"><h2 id="updates-title">What’s new in GLB</h2>
     <div class="updates-nav"><button type="button" aria-label="Previous update" aria-controls="updates-track">←</button><button type="button" aria-label="Next update" aria-controls="updates-track">→</button></div>
@@ -1013,7 +1016,7 @@
     const [creative, approved] = await Promise.all([
       read('data/artifacts/creative-artifacts.json'), read('data/cards/approved-claims.json')
     ]);
-    return creative.artifacts.filter(row => row.claim_open && !approved.claims?.[row.artifact_id]);
+    return creative.artifacts.filter(row => row.record_path !== 'toledo-break.html' && row.claim_open && !approved.claims?.[row.artifact_id]);
   }
   // Fixed submission dates for the featured requests, in homepage display order.
   const featuredDeadlines = {

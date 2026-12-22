@@ -48,7 +48,7 @@
       '#glb-quick-bar-actions a.glb-qb-lineup{background:#acc8de;color:#102438}',
       '#glb-quick-bar-actions a.glb-qb-lineup:hover{background:#c5dcee}',
       '#glb-quick-bar-actions a:focus-visible{outline:2px solid white;outline-offset:-3px}',
-      '@media(max-width:480px){#glb-quick-bar-inner{padding:7px 18px}}',
+      '@media(max-width:365px){#glb-quick-bar-actions a{padding:7px 5px;font-size:11px}}@media(max-width:480px){#glb-quick-bar-inner{padding:7px 18px}}',
     ].join('');
     document.head.append(qStyle);
 
@@ -68,7 +68,7 @@
     const claimsLink = document.createElement('a');
     claimsLink.className = 'glb-qb-muted';
     claimsLink.href = new URL('artifacts.html', root);
-    claimsLink.textContent = '391 artifacts';
+    claimsLink.textContent = '396 artifacts';
     meta.append(collectedLink, dot, claimsLink);
 
     const actions = document.createElement('div');
@@ -107,7 +107,7 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((rows) => {
         if (Array.isArray(rows)) {
-          claimsLink.textContent = rows.length + '/391 artifacts claimed';
+          claimsLink.textContent = rows.length + '/396 artifacts claimed';
         }
       })
       .catch(() => {});

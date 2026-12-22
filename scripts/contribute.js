@@ -4,7 +4,12 @@
   const teamFilter=document.getElementById('artifactClub');
   const typeFilter=document.getElementById('artifactKind');
   const el=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node;};
-  const catalogRequest=GLBArtifacts.load();
+  const catalogRequest=Promise.all([GLBArtifacts.load(),GLBRecords.read('rpc/glb_toledo_photo',{}).catch(()=>[])]).then(([catalog,states])=>{
+    for(const row of catalog.artifacts){
+      if(row.record_path==='toledo-break.html') row.claim_open=states.some(s=>s.artifact_id===row.id && s.state==='open');
+    }
+    return catalog;
+  });
   Promise.all([catalogRequest, GLBRecords.read('rpc/glb_mysteries',{}).catch(()=>null)]).then(([{artifacts,claims,incomplete},slots])=>{
     const open = [...(slots || []).filter(GLBRequests.available), ...artifacts.filter(artifact=>artifact.type!=='sponsor' && artifact.claim_open && !claims[artifact.id])];
     const clubs=[...new Map(open.map(artifact=>[artifact.team_slug,artifact.team_name])).entries()];
@@ -33,7 +38,7 @@
       host.replaceChildren(...visible.map(artifact=>{
         const card=el('article');card.className='artifact-tile';
         const link=el('a');link.className='request-row';
-        link.href='contribute.html?'+new URLSearchParams({artifact_id:artifact.id,team:artifact.team_slug,type:artifact.type,artifact:artifact.name || ''})+'#contribute';
+        link.href=artifact.record_path==='toledo-break.html'?artifact.record_href:'contribute.html?'+new URLSearchParams({artifact_id:artifact.id,team:artifact.team_slug,type:artifact.type,artifact:artifact.name || ''})+'#contribute';
         const copy=el('span');copy.append(el('strong',artifact.team_name),' · '+GLBRequests.title(artifact));
         copy.append(GLBRequests.badge(artifact.id));
         link.append(copy);
@@ -129,6 +134,12 @@
     document.getElementById('ideaPitchText').hidden=true;document.getElementById('pitchTips').hidden=true;
     document.getElementById('contribution-title').textContent=(noteMode?'Add a note: ':'Claim & Create: ')+selected.name;
     selection.textContent=noteMode?'The original claim stays credited to '+approved.user_id+'. Your note needs its own Board approval.':GLBRequests.title(selected)+' · '+(selected.prompt || 'Add something of your own.');
+    if(selected.record_path==='toledo-break.html'){
+      const photo=el('a','View the marked photo');
+      photo.href=selected.record_href;
+      selection.append(' ',photo);
+      const img=el('img');img.src='assets/toledo/break.webp';img.alt='Darlene outside Hertz Donuts Park on July 18';img.style='display:block;width:100%;max-width:420px;margin-top:12px';selection.append(img);
+    }
     if(selected.prompt)form.elements.contribution.placeholder=selected.prompt;
     if(mystery){
       document.getElementById('contribution-title').textContent='Create a '+selected.name;

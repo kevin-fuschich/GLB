@@ -32,8 +32,8 @@
         byId('fieldNote').textContent=p.bio;
         byId('discovery').dataset.key=p.subject;
         byId('status').textContent='Profile photo · Collect the card to see both sides.';
-        byId('profileLink').textContent=p.number==='SPK-041'?'Explore Chet’s workshop →':p.number==='FRE-017'?'Explore Hard Acre Man →':'Explore '+p.club+' →';
-        byId('profileLink').href=p.number==='SPK-041'?'spokane-shop.html':p.number==='FRE-017'?'hard-acre.html':'team.html?team='+encodeURIComponent(p.subject.split('/')[1]);
+        byId('profileLink').textContent=p.number==='MAY-026'?'Explore the Magixo Spin Cycle →':p.number==='SPK-041'?'Explore Chet’s workshop →':p.number==='FRE-017'?'Explore Hard Acre Man →':'Explore '+p.club+' →';
+        byId('profileLink').href=p.number==='MAY-026'?'spin-cycle.html':p.number==='SPK-041'?'spokane-shop.html':p.number==='FRE-017'?'hard-acre.html':'team.html?team='+encodeURIComponent(p.subject.split('/')[1]);
         return;
       }
       if (subset.value !== 'Baseball') {

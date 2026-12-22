@@ -3,11 +3,7 @@
  const points=[
  ['woman','Woman beside Darlene',73,38,'92,16 109,16 117,50 125,68 112,98 83,95 83,60 85,33 92,30'],
  ['darlene','Darlene Pruitt',26,39,'37,14 58,13 59,30 70,41 79,65 75,97 35,98 31,59 31,37','Darlene works for Hertz Donuts at the Section 114 fry station. She’s been at this counter since 2019.','pruitt'],
- ['cup','Summer drink',38,64,'46,48 56,48 56,67 46,67'],
  ['box','Hertz Donuts',13,68,'1,56 31,56 31,68 1,70','The box on the wall carries the same name as the ballpark. Darlene sometimes picks up shifts at the Maumee shop.','counter'],
- ['truck','Delivery truck',87,25,'117,17 149,17 150,43 117,41'],
- ['man','Man by the door',48,34,'75,26 83,26 83,42 75,42'],
- ['sign','Parking sign',15,19,'6,5 26,5 26,22 6,22']
  ].map(([key,title,x,y,shape,story,anchor],i)=>({key,title,x,y,shape,story,anchor,n:i+1,id:'TOL-0718-'+key.toUpperCase(),state:story?'story':'loading'}));
  const labels={story:'Story',open:'Open to claim',approved:'Published',pending:'Under review',loading:'Checking…',unknown:'Status unavailable'};
  const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
@@ -21,7 +17,7 @@
  }
  function show(p){
    active=p;points.forEach(mark);
-   const status=el('small',p.n+' / 7   ·   '+labels[p.state]);status.className='tag';
+   const status=el('small',p.n+' / '+points.length+'   ·   '+labels[p.state]);status.className='tag';
    panel.replaceChildren(status,el('h2',p.title));
    const link=(label,href)=>{const a=el('a',label+' →');a.className='cta';a.href=href;panel.append(a)};
    if(p.story){panel.append(el('p',p.story));link(p.key==='box'?'Visit the counter':'Meet Darlene','#'+p.anchor)}

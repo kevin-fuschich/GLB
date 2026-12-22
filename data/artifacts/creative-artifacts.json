@@ -1,6 +1,7 @@
 {
   "schema": "glb.creative-artifacts.v1",
   "artifacts": [
+    {"artifact_id":"FRE-HARD-ACRE-MAN","name":"Hard Acre Man’s identity","type":"other","team_slug":"fresno-yield","team_name":"Fresno Yield","section":"identity","record_path":"hard-acre.html","prompt":"What’s his name? What does he do for a living, and how did he end up in the Hard Acre ads? Give us one detail someone who knows him would recognize.","claim_open":true},
     {"artifact_id": "TOL-0718-WOMAN", "name": "The woman beside Darlene", "type": "other", "team_slug": "toledo-assembly", "team_name": "Toledo Assembly", "section": "woman", "record_path": "toledo-break.html", "prompt": "Give her a name. How does she know Darlene, and what did she just ask her?", "claim_open": true},
     {"artifact_id":"TOL-FAN-EXPERIENCE","name":"Hertz Donuts Park fan experience","type":"attraction","team_slug":"toledo-assembly","team_name":"Toledo Assembly","section":"park-experience","prompt":"Name a feature at Hertz Donuts Park. Where is it, and what do fans get to do there?","claim_open":true},
     {"artifact_id":"TPE-RING-WALK","name":"VELLO Ring Walk","type":"attraction","team_slug":"taipei-neon","team_name":"Taipei Neon","section":"ring-walk","prompt":"Invent a light cue or fan ritual for the VELLO Ring Walk. What sets it off, and what do the fans under the rings do?","claim_open":true},

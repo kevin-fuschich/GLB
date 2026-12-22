@@ -32,8 +32,8 @@
         byId('fieldNote').textContent=p.bio;
         byId('discovery').dataset.key=p.subject;
         byId('status').textContent='Profile photo · Collect the card to see both sides.';
-        byId('profileLink').textContent='Explore '+p.club+' →';
-        byId('profileLink').href='team.html?team='+encodeURIComponent(p.subject.split('/')[1]);
+        byId('profileLink').textContent=p.number==='FRE-017'?'Explore Hard Acre Man →':'Explore '+p.club+' →';
+        byId('profileLink').href=p.number==='FRE-017'?'hard-acre.html':'team.html?team='+encodeURIComponent(p.subject.split('/')[1]);
         return;
       }
       if (subset.value !== 'Baseball') {
@@ -146,4 +146,3 @@
     chooseSubset(query.get('card') || first.id);
   } catch { byId('status').textContent = 'The set checklist could not load. Refresh to try again.'; }
 })();
-

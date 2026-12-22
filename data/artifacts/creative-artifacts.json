@@ -1,6 +1,7 @@
 {
   "schema": "glb.creative-artifacts.v1",
   "artifacts": [
+    {"artifact_id":"SPK-CHET-DRAWER","name":"Chet Voss’s parts drawer","type":"other","team_slug":"spokane-alloys","team_name":"Spokane Alloys","section":"drawer","record_path":"spokane-shop.html","prompt":"What does Chet keep in the drawer marked DO NOT THROW AWAY? Tell us why he saved it and when he last needed it.","claim_open":true},
     {"artifact_id":"FRE-HARD-ACRE-MAN","name":"Hard Acre Man’s identity","type":"other","team_slug":"fresno-yield","team_name":"Fresno Yield","section":"identity","record_path":"hard-acre.html","prompt":"What’s his name? What does he do for a living, and how did he end up in the Hard Acre ads? Give us one detail someone who knows him would recognize.","claim_open":true},
     {"artifact_id": "TOL-0718-WOMAN", "name": "The woman beside Darlene", "type": "other", "team_slug": "toledo-assembly", "team_name": "Toledo Assembly", "section": "woman", "record_path": "toledo-break.html", "prompt": "Give her a name. How does she know Darlene, and what did she just ask her?", "claim_open": true},
     {"artifact_id":"TOL-FAN-EXPERIENCE","name":"Hertz Donuts Park fan experience","type":"attraction","team_slug":"toledo-assembly","team_name":"Toledo Assembly","section":"park-experience","prompt":"Name a feature at Hertz Donuts Park. Where is it, and what do fans get to do there?","claim_open":true},

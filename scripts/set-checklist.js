@@ -15,14 +15,32 @@
     const rosters = new Map();
     let revision = 0;
     const subset = byId('subset');
-    let archiveCards = [];
+    let archiveCards = [], people = [];
     async function draw() {
       const ticket = ++revision;
+      if (subset.value === 'People') {
+        const p=people.find(row=>row.number===subject.value);
+        if(!p)return;
+        const url=new URL(location.href);
+        url.searchParams.set('card',p.number);url.searchParams.set('subset','People');
+        url.searchParams.set('edition',edition.value);history.replaceState(null,'',url);
+        const img=new Image();img.src=p.photo;img.alt=p.name+' · profile photograph';img.style.cssText='width:100%;max-width:430px;height:auto';
+        byId('print').replaceChildren(img);
+        byId('name').textContent=p.name;
+        byId('number').textContent=p.number+' · '+edition.value+' /'+p.editions[edition.value];
+        byId('clubLine').textContent=p.club;
+        byId('fieldNote').textContent=p.bio;
+        byId('discovery').dataset.key=p.subject;
+        byId('status').textContent='Profile photo · Collect the card to see both sides.';
+        byId('profileLink').textContent='Explore '+p.club+' →';
+        byId('profileLink').href='team.html?team='+encodeURIComponent(p.subject.split('/')[1]);
+        return;
+      }
       if (subset.value !== 'Baseball') {
         const entry = archiveCards.find(item => item.id === subject.value);
         if (!entry) return;
         const url = new URL(location.href);
-        url.searchParams.set('card', entry.id);
+        url.searchParams.delete('subset');url.searchParams.set('card', entry.id);
         url.searchParams.delete('edition');
         history.replaceState(null, '', url);
         byId('print').replaceChildren(FieldstockSubsets.card(entry));
@@ -41,7 +59,7 @@
       const variant = plan.edition_plan.find(item => item.name === edition.value);
       const slug = card.subject_key.split('/').pop();
       const url = new URL(location.href);
-      url.searchParams.set('card',card.id);
+      url.searchParams.delete('subset');url.searchParams.set('card',card.id);
       url.searchParams.set('edition',variant.name);
       history.replaceState(null,'',url);
       byId('print').replaceChildren();
@@ -101,6 +119,16 @@
       subject.replaceChildren();
       byId('status').textContent = 'Loading subset…';
       try {
+        if(subset.value==='People'){
+          const result=await GLBAuth.client.rpc('glb_people_index');
+          if(ticket!==revision)return;
+          if(result.error||!result.data.length)throw Error();
+          people=result.data;
+          subject.replaceChildren(...people.map(p=>new Option(p.number+' · '+p.name,p.number)));
+          if(people.some(p=>p.number===preferred))subject.value=preferred;
+          edition.parentElement.hidden=false;
+          draw();return;
+        }
         archiveCards = await FieldstockSubsets.catalog();
         if (ticket !== revision) return;
         const rows = archiveCards.filter(item => item.subset === subset.value);
@@ -114,6 +142,8 @@
     subset.onchange = () => chooseSubset();
     if (/^DB-/.test(query.get('card'))) subset.value = 'DONK Drivers';
     if (/^D26-/.test(query.get('card'))) subset.value = 'Road to Tijuana';
+    if(query.get('subset')==='People'||query.get('card')==='TOL-114')subset.value='People';
     chooseSubset(query.get('card') || first.id);
   } catch { byId('status').textContent = 'The set checklist could not load. Refresh to try again.'; }
 })();
+

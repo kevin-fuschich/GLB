@@ -20,7 +20,32 @@
  function title(copy){const e=edition(copy);if(e.subset)return [e.name,e.subset,e.id].join(' · ');return `${e.name} · ${e.variant} · ${copy.serial}/${e.quantity}`;}
  function cardView(copy,inspect=false){
   const e=edition(copy);let root;
-  if(e.facts?.birthday_issue){root=GLBBirthdayCard(e);}
+  if(e.facts?.private_person){
+   root=el('div',undefined,'book-sample-card');
+   const b=el('button'),img=el('img'),stamp=el('span',copy.serial+'/'+e.quantity);
+   b.type='button';b.style.cssText='position:relative;width:100%;container-type:inline-size';
+   stamp.style.cssText='position:absolute;bottom:25%;left:16%;font:italic bold 4.2cqw Georgia;color:#ffe2a1;text-shadow:1px 1px 2px #000';
+   stamp.hidden=true;img.alt=title(copy);img.src=safeImage(e.front_image);
+   b.append(img,stamp);root.append(b,el('p',title(copy),'pack-edition-label'));
+   if(!owner||publicUser||sample){b.setAttribute("aria-label",title(copy));}
+   else{
+    let back=false;
+    const show=async side=>{
+     b.disabled=true;
+     try{
+      const data=await rpc('glb_person_face',{p_copy:copy.copy_id,p_back:side});
+      if(!data)throw Error();
+      img.src='data:image/webp;base64,'+data;
+      back=side;stamp.hidden=side||!['Refractor','Gold'].includes(e.variant);
+      b.setAttribute('aria-pressed',String(side));
+      b.setAttribute('aria-label','Turn over '+title(copy));
+     }catch{status('Card image unavailable. Tap to retry.');}
+     finally{b.disabled=false;}
+    };
+    b.onclick=()=>show(img.src.startsWith('data:')?!back:false);show(false);
+   }
+  }
+  else if(e.facts?.birthday_issue){root=GLBBirthdayCard(e);}
   else if(e.print){root=FieldstockSubsets.card(e);}
   else if(archivePrints.has(e.facts?.card_number)){
    root=FieldstockSubsets.card(archivePrints.get(e.facts.card_number));
@@ -151,3 +176,4 @@
  if(client&&!sample&&!publicUser)client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('packGuest').hidden=false;epoch++;owner=false;cards=[];close();$('bookPages').hidden=true;$('bookSettings').hidden=true;$('bookOffers').hidden=true;$('bookPacks').hidden=true;$('bookShop').hidden=true;status('Sign in to open your collector’s book.');}});
  load();
 })();
+

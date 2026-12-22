@@ -192,7 +192,19 @@
   }
   // Crop only the photograph out of older printed artwork at display time.
   // Source files and their original card designs remain archival assets.
+  const hasWall=p=>p.teamSlug==='taipei-neon'&&p.slug==='kaito-ueda'&&!p.skip_photograph;
+  function wallLink(){
+    const a=text('a','1','fs-wall-link');
+    a.href=new URL('../../obsidian-wall.html#wall',brandRoot).href;
+    a.title='Explore the obsidian wall';a.setAttribute('aria-label',a.title);
+    a.style.cssText='position:absolute;top:18%;left:4%;width:25%;height:32%;display:grid;place-items:center;z-index:5;text-decoration:none';
+    const dot=text('span','1');dot.style.cssText='display:grid;place-items:center;border-radius:50%;background:#ffcf52;color:#10263d;border:2px solid #10263d;box-shadow:0 0 0 2px white;font:bold 14px Arial;width:25px;height:25px';
+    a.replaceChildren(dot);a.onclick=e=>e.stopPropagation();return a;
+  }
   function photograph(player) {
+    if(hasWall(player)){
+      const img=document.createElement('img');img.src=new URL('../taipei/obsidian.webp',brandRoot).href;img.alt='Kaito Ueda tracks a fly ball by the obsidian wall';img.className='fs-photo-image';return img;
+    }
     if(player.skip_photograph)return text('span','','fs-initials');
     const vancouver = !player.frozen_artwork && player.teamSlug === 'vancouver-current' && vancouverPortraits[player.slug];
     if (vancouver?.crop) player={...player,photo_crop:vancouver.crop};
@@ -287,7 +299,7 @@
   function createPlayerProfile(player,record,{link=true}={}) {
     const profile=text('article','','glb-player-profile');
     const paint=(data,stats,claim)=>{
-      const photo=text('div','','glb-player-photo');photo.append(photograph(data));
+      const photo=text('div','','glb-player-photo');photo.append(photograph(data));if(hasWall(data)){photo.style.position="relative";photo.append(wallLink());}
       const content=text('div','','glb-player-copy');content.append(text('p',data.position||'Player','glb-player-position'),text('h3',data.name));
       const details=[data.birthplace,data.height,data.weight ? data.weight+' lb' : null].filter(Boolean);
       if(details.length)content.append(text('p',details.join(' · '),'glb-player-vitals'));
@@ -315,7 +327,9 @@
     const button=document.createElement('button');button.type='button';button.className='fs-flipper';
     const inner=text('span','','fs-inner');
     let flipped=false;
+    const hotspot=hasWall(player)?wallLink():null;
     const update=()=>{
+      if(hotspot)hotspot.style.display=flipped?'none':'grid';
       button.classList.toggle('is-flipped',flipped);button.setAttribute('aria-pressed',String(flipped));
       button.setAttribute('aria-label',`${player.name} FIELDSTOCK card. ${flipped?'Back':'Front'} shown. Activate to flip.`);
       inner.children[0]?.setAttribute('aria-hidden',String(flipped));
@@ -340,7 +354,7 @@
       }[subject];
       // Canonical roster artwork takes precedence over legacy filename mappings.
       const rosterFront = typeof data.card_front === 'string' && /^assets\/images\/cards\/fieldstock\/[a-z0-9-]+\.webp$/i.test(data.card_front) ? data.card_front : null;
-      const file = basePrint && (master || rosterFront || photographedCards.get(subject));
+      const file = basePrint && !hasWall(data) && (master || rosterFront || photographedCards.get(subject));
       if (file) {
         // Older backs contain prior-season statistics and obsolete issue numbers.
         const faces = [[front,'front']];
@@ -360,6 +374,7 @@
     button.addEventListener('click',()=>{flipped=!flipped;update();});
     const cue=text('span','Flip','fs-flip-cue');cue.setAttribute('aria-hidden','true');
     button.append(inner,cue);card.append(button);
+    if(hotspot){card.style.position='relative';card.append(hotspot);hotspot.style.top='24%';hotspot.style.height='auto';hotspot.style.aspectRatio='0.7';}
     if(link){const file=text('a','Player file →','fs-file');file.href=`player.html?team=${encodeURIComponent(player.teamSlug)}&player=${encodeURIComponent(player.slug)}`;card.append(file);}
     paint(player,record);
     if(frozen)return card;
@@ -390,4 +405,3 @@
   function createPhysicalCard(player,options) { return createCard(player,null,options); }
   window.GLBPlayerCards = {loadSeasons,careerFor,createCard,photoPath,recoveredPortrait,cardFront,createPhysicalCard,photograph};
 })();
-

@@ -30,13 +30,22 @@
    if(!owner||publicUser||sample){b.setAttribute("aria-label",title(copy));}
    else{
     let back=false;
+    let packageLink;
+    if(e.facts.card_number==='OSA-063'){
+      const frame=el('div');frame.style.position='relative';b.replaceWith(frame);frame.append(b);
+      packageLink=el('a','1');packageLink.href='osaka-lost-and-found.html#package';
+      packageLink.title='Explore the blue package';packageLink.setAttribute('aria-label',packageLink.title);
+      packageLink.style.cssText='display:none;position:absolute;top:16%;left:11%;width:16%;height:11%;place-items:end;color:#10263d;text-decoration:none;z-index:4';
+      const pin=el('span','1');pin.style.cssText='display:grid;place-items:center;background:#ffcf52;border:2px solid #10263d;border-radius:50%;width:21px;height:21px;font:bold 13px Arial';
+      packageLink.replaceChildren(pin);frame.append(packageLink);
+    }
     const show=async side=>{
      b.disabled=true;
      try{
       const data=await rpc('glb_person_face',{p_copy:copy.copy_id,p_back:side});
       if(!data)throw Error();
       img.src='data:image/webp;base64,'+data;
-      back=side;stamp.hidden=side||!['Refractor','Gold'].includes(e.variant);
+      if(packageLink)packageLink.style.display=side?"none":"grid";back=side;stamp.hidden=side||!['Refractor','Gold'].includes(e.variant);
       b.setAttribute('aria-pressed',String(side));
       b.setAttribute('aria-label','Turn over '+title(copy));
      }catch{status('Card image unavailable. Tap to retry.');}
@@ -176,4 +185,3 @@
  if(client&&!sample&&!publicUser)client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('packGuest').hidden=false;epoch++;owner=false;cards=[];close();$('bookPages').hidden=true;$('bookSettings').hidden=true;$('bookOffers').hidden=true;$('bookPacks').hidden=true;$('bookShop').hidden=true;status('Sign in to open your collector’s book.');}});
  load();
 })();
-

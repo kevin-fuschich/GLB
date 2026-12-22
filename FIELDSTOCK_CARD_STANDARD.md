@@ -33,3 +33,6 @@ Completion includes the checklist, private art, edition records, pack inventory 
 
 The schema in supabase/fieldstock-people.sql installs once. Future people require no changes to the selector or pack draw.
 
+## League identification on card backs
+
+Use the red and navy home plate artwork from `GLB_white.png` for the league mark on People backs. Place the same source artwork on each shared back, preserving its proportions, lettering and baseball. Check the finished print against the source before issuing any editions. Do not substitute a globe or a new wordmark. Existing text-only GLB footers on player and DONK templates remain in use.

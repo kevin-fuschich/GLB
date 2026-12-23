@@ -32,11 +32,13 @@
     let back=false;
     let packageLink;
     const earl=e.facts.card_number==='LOU-074';
-    if(earl||e.facts.card_number==='OSA-063'){
+    const vale=e.facts.card_number==='TIJ-026';
+    if(vale||earl||e.facts.card_number==='OSA-063'){
       const frame=el('div');frame.style.position='relative';b.replaceWith(frame);frame.append(b);
-      packageLink=el('a','1');packageLink.href=earl?'louisville-earl.html#patch':'osaka-lost-and-found.html#package';
-      packageLink.title=earl?'Explore Earl’s jacket patch':'Explore the blue package';packageLink.setAttribute('aria-label',packageLink.title);
+      packageLink=el('a','1');packageLink.href=vale?'tijuana-vale.html#snapshot':earl?'louisville-earl.html#patch':'osaka-lost-and-found.html#package';
+      packageLink.title=vale?'Explore Vale’s snapshot':earl?'Explore Earl’s jacket patch':'Explore the blue package';packageLink.setAttribute('aria-label',packageLink.title);
       packageLink.style.cssText='display:none;position:absolute;top:16%;left:11%;width:16%;height:11%;place-items:end;color:#10263d;text-decoration:none;z-index:4';
+      if(vale)Object.assign(packageLink.style,{left:'41%',top:'59%',width:'20%',height:'15%'});
       if(earl)Object.assign(packageLink.style,{left:'75%',top:'42%',width:'16%',height:'12%'});
       const pin=el('span','1');pin.style.cssText='display:grid;place-items:center;background:#ffcf52;border:2px solid #10263d;border-radius:50%;width:21px;height:21px;font:bold 13px Arial';
       packageLink.replaceChildren(pin);frame.append(packageLink);

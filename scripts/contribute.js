@@ -6,7 +6,7 @@
   const el=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node;};
   const catalogRequest=Promise.all([GLBArtifacts.load(),GLBRecords.read('rpc/glb_photo_claims',{}).catch(()=>[])]).then(([catalog,states])=>{
     for(const row of catalog.artifacts){
-      if(['toledo-break.html','hard-acre.html','spokane-shop.html','spin-cycle.html','talent-of-taipei.html','osaka-lost-and-found.html','obsidian-wall.html','louisville-earl.html'].includes(row.record_path)) row.claim_open=states.some(s=>s.artifact_id===row.id && s.state==='open');
+      if(['toledo-break.html','hard-acre.html','spokane-shop.html','spin-cycle.html','talent-of-taipei.html','osaka-lost-and-found.html','obsidian-wall.html','louisville-earl.html','tijuana-vale.html'].includes(row.record_path)) row.claim_open=states.some(s=>s.artifact_id===row.id && s.state==='open');
     }
     return catalog;
   });
@@ -38,7 +38,7 @@
       host.replaceChildren(...visible.map(artifact=>{
         const card=el('article');card.className='artifact-tile';
         const link=el('a');link.className='request-row';
-        link.href=['toledo-break.html','hard-acre.html','spokane-shop.html','spin-cycle.html','talent-of-taipei.html','osaka-lost-and-found.html','obsidian-wall.html','louisville-earl.html'].includes(artifact.record_path)?artifact.record_href:'contribute.html?'+new URLSearchParams({artifact_id:artifact.id,team:artifact.team_slug,type:artifact.type,artifact:artifact.name || ''})+'#contribute';
+        link.href=['toledo-break.html','hard-acre.html','spokane-shop.html','spin-cycle.html','talent-of-taipei.html','osaka-lost-and-found.html','obsidian-wall.html','louisville-earl.html','tijuana-vale.html'].includes(artifact.record_path)?artifact.record_href:'contribute.html?'+new URLSearchParams({artifact_id:artifact.id,team:artifact.team_slug,type:artifact.type,artifact:artifact.name || ''})+'#contribute';
         const copy=el('span');copy.append(el('strong',artifact.team_name),' · '+GLBRequests.title(artifact));
         copy.append(GLBRequests.badge(artifact.id));
         link.append(copy);
@@ -134,11 +134,11 @@
     document.getElementById('ideaPitchText').hidden=true;document.getElementById('pitchTips').hidden=true;
     document.getElementById('contribution-title').textContent=(noteMode?'Add a note: ':'Claim & Create: ')+selected.name;
     selection.textContent=noteMode?'The original claim stays credited to '+approved.user_id+'. Your note needs its own Board approval.':GLBRequests.title(selected)+' · '+(selected.prompt || 'Add something of your own.');
-    if(['toledo-break.html','hard-acre.html','spokane-shop.html','spin-cycle.html','talent-of-taipei.html','osaka-lost-and-found.html','obsidian-wall.html','louisville-earl.html'].includes(selected.record_path)){
+    if(['toledo-break.html','hard-acre.html','spokane-shop.html','spin-cycle.html','talent-of-taipei.html','osaka-lost-and-found.html','obsidian-wall.html','louisville-earl.html','tijuana-vale.html'].includes(selected.record_path)){
       const photo=el('a','View the marked photo');
       photo.href=selected.record_href;
       selection.append(' ',photo);
-      const earl=selected.record_path==='louisville-earl.html';const wall=selected.record_path==='obsidian-wall.html';const osaka=selected.record_path==='osaka-lost-and-found.html';const taipei=selected.record_path==='talent-of-taipei.html';const spin=selected.record_path==='spin-cycle.html';const spokane=selected.record_path==='spokane-shop.html';const fresno=selected.record_path==='hard-acre.html';const img=el('img');img.src=earl?'assets/louisville/earl.webp':wall?'assets/taipei/obsidian.webp':osaka?'assets/osaka/keiko.webp':taipei?'assets/taipei/bar.webp':spin?'assets/mayaguez/wheel.webp':spokane?'assets/spokane/chet.webp':fresno?'assets/fresno/pharmacy.webp':'assets/toledo/break.webp';img.alt=earl?'The refrigerator service patch on Earl Blevins’s sleeve':wall?'Kaito Ueda at the obsidian wall':osaka?'Blue package on the upper left shelf behind Keiko Fujita':taipei?'Lin Mei-ling in her karaoke bar':spin?'Magixo Spin Cycle at dusk':spokane?'Chet Voss in the OGWA Stadium workshop':fresno?'Hard Acre Man at the pharmacy':'Darlene outside Hertz Donuts Park on July 18';img.style='display:block;width:100%;max-width:420px;margin-top:12px';selection.append(img);
+      const vale=selected.record_path==='tijuana-vale.html';const earl=selected.record_path==='louisville-earl.html';const wall=selected.record_path==='obsidian-wall.html';const osaka=selected.record_path==='osaka-lost-and-found.html';const taipei=selected.record_path==='talent-of-taipei.html';const spin=selected.record_path==='spin-cycle.html';const spokane=selected.record_path==='spokane-shop.html';const fresno=selected.record_path==='hard-acre.html';const img=el('img');img.src=vale?'assets/tijuana/vale.webp':earl?'assets/louisville/earl.webp':wall?'assets/taipei/obsidian.webp':osaka?'assets/osaka/keiko.webp':taipei?'assets/taipei/bar.webp':spin?'assets/mayaguez/wheel.webp':spokane?'assets/spokane/chet.webp':fresno?'assets/fresno/pharmacy.webp':'assets/toledo/break.webp';img.alt=vale?'The little print inside Vale’s FOTO pass':earl?'The refrigerator service patch on Earl Blevins’s sleeve':wall?'Kaito Ueda at the obsidian wall':osaka?'Blue package on the upper left shelf behind Keiko Fujita':taipei?'Lin Mei-ling in her karaoke bar':spin?'Magixo Spin Cycle at dusk':spokane?'Chet Voss in the OGWA Stadium workshop':fresno?'Hard Acre Man at the pharmacy':'Darlene outside Hertz Donuts Park on July 18';img.style='display:block;width:100%;max-width:420px;margin-top:12px';selection.append(img);
     }
     if(selected.prompt)form.elements.contribution.placeholder=selected.prompt;
     if(mystery){

@@ -1,6 +1,7 @@
 {
   "schema": "glb.creative-artifacts.v1",
   "artifacts": [
+    {"artifact_id":"LOU-EARL-PATCH","name":"Earl Blevins’s refrigerator service patch","type":"other","team_slug":"louisville-naturals","team_name":"Louisville Naturals","section":"patch","record_path":"louisville-earl.html","prompt":"What was the name of the Louisville business behind the refrigerator patch? Tell us how Earl got the jacket and why he still wears it long after the shop closed.","claim_open":true},
     {"artifact_id":"TPE-OBSIDIAN-WALL","name":"The obsidian wall at VELLO Stadium","type":"other","team_slug":"taipei-neon","team_name":"Taipei Neon","section":"wall","record_path":"obsidian-wall.html","prompt":"What do the fans call the pale streak in the obsidian wall behind Kaito Ueda? Tell us about the play that gave it that name.","claim_open":true},
     {"artifact_id":"OSA-BLUE-PACKAGE","name":"The blue package at Lost and Found","type":"other","team_slug":"osaka-spirits","team_name":"Osaka Spirits","section":"package","record_path":"osaka-lost-and-found.html","prompt":"What’s inside the blue package tied with gold string? Who left it at MUMBO JUMBO Stadium, and why has nobody collected it in seven seasons?","claim_open":true},
     {"artifact_id":"TPE-LIN-SLIP","name":"Lin Mei-ling’s winning song slip","type":"other","team_slug":"taipei-neon","team_name":"Taipei Neon","section":"slip","record_path":"talent-of-taipei.html","prompt":"What song did Lin write on this slip for her third Talent of Taipei win? Tell us why she chose it that night.","claim_open":true},

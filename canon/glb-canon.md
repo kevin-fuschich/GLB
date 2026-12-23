@@ -347,3 +347,8 @@ GLB is intended to run indefinitely.
 If GLB ever stops updating, it does so without announcement or explanation.
 The record remains.
 
+12. League chronology
+
+The Louisville Naturals were playing in Global League Baseball by 1999. Earl Blevins first held his third-base season ticket at The Limestone Grounds that year. The 2026 season was his 28th consecutive season in the same seat (FIELDSTOCK 2026, LOU-074).
+
+GLB therefore has at least 28 seasons of history through 2026. The league’s founding year and first season remain open. Earlier seasons are possible. The start of the digital season records does not establish the league’s first year.

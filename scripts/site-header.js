@@ -68,7 +68,7 @@
     const claimsLink = document.createElement('a');
     claimsLink.className = 'glb-qb-muted';
     claimsLink.href = new URL('artifacts.html', root);
-    claimsLink.textContent = '398 artifacts';
+    claimsLink.textContent = '399 artifacts';
     meta.append(collectedLink, dot, claimsLink);
 
     const actions = document.createElement('div');
@@ -107,7 +107,7 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((rows) => {
         if (Array.isArray(rows)) {
-          claimsLink.textContent = rows.length + '/398 artifacts claimed';
+          claimsLink.textContent = rows.length + '/399 artifacts claimed';
         }
       })
       .catch(() => {});

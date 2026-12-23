@@ -1,6 +1,7 @@
 {
   "schema": "glb.creative-artifacts.v1",
   "artifacts": [
+    {"artifact_id": "BIR-LENNY-TROPHY", "name": "Lenny Bell’s Lot C trophy", "type": "other", "team_slug": "birmingham-vulcans", "team_name": "Birmingham Vulcans", "section": "trophy", "record_path": "birmingham-lenny.html", "prompt": "What did Lenny win that little trophy for? Why does he bring it to Lot C every game?", "claim_open": true},
     {"artifact_id": "SAN-NICO-GRAPH", "name": "Nico Batista’s graph paper", "type": "other", "team_slug": "santiago-caballeros", "team_name": "Santiago Caballeros", "section": "graph-paper", "record_path": "santiago-nico.html", "prompt": "The horse is on the front. What did Nico sketch on the back, and why did the Caballeros turn it down?", "claim_open": true},
     {"artifact_id": "TIJ-VALE-SNAPSHOT", "name": "The snapshot in Vale Cruz’s press pass", "type": "other", "team_slug": "tijuana-tecnicos", "team_name": "Tijuana Técnicos", "section": "snapshot", "record_path": "tijuana-vale.html", "prompt": "Who are the two people in the little photograph, and why does Vale slip it into every new press pass?", "claim_open": true},
     {"artifact_id":"LOU-EARL-PATCH","name":"Earl Blevins’s refrigerator service patch","type":"other","team_slug":"louisville-naturals","team_name":"Louisville Naturals","section":"patch","record_path":"louisville-earl.html","prompt":"What was the name of the Louisville business behind the refrigerator patch? Tell us how Earl got the jacket and why he still wears it long after the shop closed.","claim_open":true},

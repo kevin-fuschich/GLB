@@ -34,11 +34,13 @@
     const earl=e.facts.card_number==='LOU-074';
     const vale=e.facts.card_number==='TIJ-026';
     const nico=e.facts.card_number==='SAN-032';
-    if(nico||vale||earl||e.facts.card_number==='OSA-063'){
+    const lenny=e.facts.card_number==='BIR-056';
+    if(lenny||nico||vale||earl||e.facts.card_number==='OSA-063'){
       const frame=el('div');frame.style.position='relative';b.replaceWith(frame);frame.append(b);
-      packageLink=el('a','1');packageLink.href=nico?'santiago-nico.html#graph-paper':vale?'tijuana-vale.html#snapshot':earl?'louisville-earl.html#patch':'osaka-lost-and-found.html#package';
-      packageLink.title=nico?'Explore Nico’s graph paper':vale?'Explore Vale’s snapshot':earl?'Explore Earl’s jacket patch':'Explore the blue package';packageLink.setAttribute('aria-label',packageLink.title);
+      packageLink=el('a','1');packageLink.href=lenny?'birmingham-lenny.html#trophy':nico?'santiago-nico.html#graph-paper':vale?'tijuana-vale.html#snapshot':earl?'louisville-earl.html#patch':'osaka-lost-and-found.html#package';
+      packageLink.title=lenny?'Explore Lenny’s trophy':nico?'Explore Nico’s graph paper':vale?'Explore Vale’s snapshot':earl?'Explore Earl’s jacket patch':'Explore the blue package';packageLink.setAttribute('aria-label',packageLink.title);
       packageLink.style.cssText='display:none;position:absolute;top:16%;left:11%;width:16%;height:11%;place-items:end;color:#10263d;text-decoration:none;z-index:4';
+      if(lenny)Object.assign(packageLink.style,{left:'73%',top:'45%',width:'18%',height:'13%',placeItems:'end start'});
       if(nico)Object.assign(packageLink.style,{left:'63%',top:'61%',width:'23%',height:'16%'});
       if(vale)Object.assign(packageLink.style,{left:'41%',top:'59%',width:'20%',height:'15%'});
       if(earl)Object.assign(packageLink.style,{left:'75%',top:'42%',width:'16%',height:'12%'});

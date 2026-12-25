@@ -5,7 +5,7 @@
     "subject_id": "player/albuquerque-aeros/idris-kourouma",
     "name": "Idris Kourouma",
     "variant": "Base",
-    "quantity": 1000,
+    "quantity": 500,
     "front_image": "assets/teams/albuquerque-aeros/images/players/albuquerque-idris-kourouma.png",
     "back_image": null,
     "facts": {
@@ -31,7 +31,7 @@
         "photo_crop": null,
         "frozen_artwork": true,
         "edition_variant": "Base",
-        "print_quantity": 1000
+        "print_quantity": 500
       },
       "record": {
         "seasons": [
@@ -124,7 +124,7 @@
     "subject_id": "player/spokane-alloys/kellan-brynden",
     "name": "Kellan Brynden",
     "variant": "Base",
-    "quantity": 1000,
+    "quantity": 500,
     "front_image": "assets/images/players/spokane-alloys/spokane-kellan-brynden.png",
     "back_image": null,
     "facts": {
@@ -148,7 +148,7 @@
         "photo_crop": null,
         "frozen_artwork": true,
         "edition_variant": "Base",
-        "print_quantity": 1000
+        "print_quantity": 500
       },
       "record": {
         "seasons": [
@@ -488,7 +488,7 @@
     "subject_id": "player/vancouver-current/iseul-kang",
     "name": "Iseul Kang",
     "variant": "Black",
-    "quantity": 5,
+    "quantity": 1,
     "front_image": "assets/teams/vancouver-current/images/player-atlas-v2.webp",
     "back_image": null,
     "facts": {
@@ -517,7 +517,7 @@
         "card_id": "FS26-0249",
         "frozen_artwork": true,
         "edition_variant": "Black",
-        "print_quantity": 5
+        "print_quantity": 1
       },
       "record": {
         "seasons": [
@@ -595,15 +595,9 @@
       },
       "renderer": "fieldstock-native-v1",
       "release": "2026 Base",
-      "card_number": 249,
-      "physical_copies": {
-        "3": {
-          "front": "assets/fieldstock/proofs/iseul-kang-black-3-front.webp",
-          "back": "assets/fieldstock/proofs/iseul-kang-black-3-back.webp"
-        }
-      }
+      "card_number": 249
     },
     "copy_id": "preview-5",
-    "serial": 3
+    "serial": 1
   }
 ]

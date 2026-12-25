@@ -18,6 +18,58 @@
  function safeImage(path){const u=new URL(path,location.href);if(u.origin!==location.origin||!['http:','https:'].includes(u.protocol))throw Error('Artwork unavailable');return u.href;}
  function edition(copy){return copy.edition||copy;}
  function title(copy){const e=edition(copy);if(e.subset)return [e.name,e.subset,e.id].join(' · ');return `${e.name} · ${e.variant} · ${copy.serial}/${e.quantity}`;}
+ // Use the same press pair for both faces. Serial and edition come from the owned copy.
+ function printFace(pair,side,variant,quantity,serial,driver=false){
+  const canvas=document.createElement('canvas');canvas.width=650;canvas.height=910;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(pair,650*side,0,650,910,0,0,650,910);
+  if(driver&&!side){
+   const foil=ctx.createLinearGradient(410,0,548,0);
+   const inks=variant==='Gold'?['#ab762a','#ffe69a','#c68a28']:variant==='Black'?['#06080c','#293649','#06080c']:['#f2e4c5','#fff8eb','#e1d1af'];
+   inks.forEach((ink,i)=>foil.addColorStop(i/2,ink));
+   ctx.fillStyle=foil;ctx.fillRect(412,548,136,29);
+   ctx.strokeStyle='#be963f';ctx.strokeRect(412,548,136,29);
+   ctx.fillStyle=variant==='Black'?'#ffda87':'#0a1b2d';ctx.font='bold 15px Georgia,serif';ctx.textAlign='center';
+   ctx.fillText(variant.toUpperCase()+' '+(serial==null?'':serial)+'/'+quantity,480,568,126);
+   return canvas;
+  }
+  ctx.translate(21,59);ctx.rotate(-Math.PI/72);
+  const black=variant==='Black',gold=variant==='Gold';
+  const colors=gold?['#946320','#f1c253','#fff6bb','#a5691e','#ffdf80','#91621f','#ffedac']:
+   black?['#04070d','#172233','#404753','#080b11','#172234','#05060c','#384251']:
+   ['#7b94ac','#cef1ee','#ffe8f5','#87a6ba','#fffce5','#b5e4f2','#bdaadd'];
+  if(variant!=='Base'){
+   const foil=ctx.createLinearGradient(0,0,575,803);
+   colors.forEach((c,i)=>foil.addColorStop(i/(colors.length-1),c));
+   ctx.fillStyle=foil;ctx.globalAlpha=black ? .97 : .88;
+   ctx.beginPath();ctx.rect(2,2,570,812);ctx.rect(15,15,544,785);ctx.fill('evenodd');
+   ctx.strokeStyle=black?'#dfb667':'#ffffea';ctx.lineWidth=1.2;ctx.strokeRect(12,12,550,791);
+   ctx.globalAlpha=variant==='Refractor' ? .085 : .034;ctx.fillRect(15,15,544,785);ctx.globalAlpha=1;
+  }
+  ctx.fillStyle=black?'#ffcf63':gold?'#ffdc82':variant==='Base'?'#f2e4c5':'#c9f3ff';
+  ctx.textAlign='center';ctx.font='bold 13px Georgia, serif';
+  ctx.fillText(variant.toUpperCase()+' '+(serial==null?'':serial)+'/'+quantity,393,54,140);
+  return canvas;
+ }
+ async function ownedPair(wrap,edition,copy){
+  if(!copy.copy_id||!window.GLBAuth?.client)return;
+  const ticket=epoch;
+  try{
+   const {data,error}=await window.GLBAuth.client.rpc('glb_owned_fieldstock_pair',{p_copy:copy.copy_id});
+   if(error||!data||data.edition!==edition.id||data.serial!==copy.serial||data.variant!==edition.variant||data.quantity!==edition.quantity)return;
+   const pair=new Image();pair.src='data:image/webp;base64,'+data.pair;await pair.decode();
+   if(ticket!==epoch||!owner||pair.naturalWidth!==1300||pair.naturalHeight!==910)return;
+   const faces=['.fs-front','.fs-back'].map(sel=>wrap.querySelector(sel));
+   if(faces.some(f=>!f))return;
+   const images=faces.map((f,i)=>{
+    const img=printFace(pair,i,data.variant,data.quantity,data.serial,!edition.facts?.player);img.className='fs-photographed-print';
+    img.style.cssText='display:block;width:100%;height:100%;object-fit:contain';
+    img.setAttribute('role','img');img.setAttribute('aria-label',edition.name+' '+data.variant+' '+data.serial+'/'+data.quantity+(i?' back':' front'));return img;
+   });
+   faces.forEach((f,i)=>{f.replaceChildren(images[i]);f.style.cssText+=';padding:0;border:0;border-radius:0;display:block;background:none;box-shadow:none;overflow:hidden;';f.dataset.photoPrint='true';});
+   wrap.dataset.photoPrint='true';wrap.dataset.press='r2';wrap.querySelectorAll('.fs-serial-stamp').forEach(n=>n.remove());
+  }catch{ /* Keep the existing rendering when a private print cannot load. */ }
+ }
  function cardView(copy,inspect=false){
   const e=edition(copy);let root;
   if(e.facts?.private_person){
@@ -81,6 +133,7 @@
   if(!e.facts?.birthday_issue && !root.querySelector('fieldstock-circulation')){
    const counts=el('fieldstock-circulation');counts.dataset.key=e.subject_id||e.id||copy.edition_id;root.append(counts);
   }
+  if(owner&&!publicUser&&!sample&&!e.facts?.physical_copies?.[String(copy.serial)]&&(e.facts?.player||archivePrints.has(e.facts?.card_number)))ownedPair(root,e,copy);
   if(inspect){const button=root.querySelector('button');if(button){button.setAttribute('aria-label','Inspect '+title(copy));button.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();detail(copy);},true);}}
   return root;
  }
@@ -190,6 +243,6 @@
  }
  $('saveBookVisibility').onclick=async()=>{if(!owner||!profile)return;const button=$('saveBookVisibility');button.disabled=true;try{const data={book_published:$('publishBook').checked};const r=showcaseExists?await client.from('glb_showcases').update(data).eq('owner_id',profile.id):await client.from('glb_showcases').insert({owner_id:profile.id,...data});if(r.error)throw r.error;showcaseExists=true;$('bookShare').hidden=!data.book_published;status(data.book_published?'Your collector’s book is public. Share its link to display your collection and trade listings.':'Your book is private. Your cards remain in your collection.');}catch(error){status(error.message);}finally{button.disabled=false;}};
  $('bookPrevious').onclick=()=>{page--;draw();$('pagesHeading').scrollIntoView({block:'start'});};$('bookNext').onclick=()=>{page++;draw();$('pagesHeading').scrollIntoView({block:'start'});};for(const id of ['bookSearch','bookSubset','bookVariant','tradeOnly'])$(id).addEventListener(id==='bookSearch'?'input':'change',()=>{page=0;draw();});$('closeBookCard').onclick=close;$('bookCardDialog').addEventListener('close',()=>{$('bookCardImage').replaceChildren();$('bookCardActions').replaceChildren();});
- if(client&&!sample&&!publicUser)client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('packGuest').hidden=false;epoch++;owner=false;cards=[];close();$('bookPages').hidden=true;$('bookSettings').hidden=true;$('bookOffers').hidden=true;$('bookPacks').hidden=true;$('bookShop').hidden=true;status('Sign in to open your collector’s book.');}});
+ if(client&&!sample&&!publicUser)client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('packGuest').hidden=false;epoch++;owner=false;cards=[];close();document.querySelectorAll('[data-press="r2"] canvas').forEach(n=>n.remove());$('bookPages').hidden=true;$('bookSettings').hidden=true;$('bookOffers').hidden=true;$('bookPacks').hidden=true;$('bookShop').hidden=true;status('Sign in to open your collector’s book.');}});
  load();
 })();

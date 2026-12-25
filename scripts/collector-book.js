@@ -51,28 +51,48 @@
   ctx.fillText(variant.toUpperCase()+' '+(serial==null?'':serial)+'/'+quantity,393,54,140);
   return canvas;
  }
- async function ownedPair(wrap,edition,copy){
-  if(!copy.copy_id||!window.GLBAuth?.client)return;
-  const ticket=epoch;
-  try{
-   const {data,error}=await window.GLBAuth.client.rpc('glb_owned_fieldstock_pair',{p_copy:copy.copy_id});
-   if(error||!data||data.edition!==edition.id||data.serial!==copy.serial||data.variant!==edition.variant||data.quantity!==edition.quantity)return;
-   const pair=new Image();pair.src='data:image/webp;base64,'+data.pair;await pair.decode();
-   if(ticket!==epoch||!owner||pair.naturalWidth!==1300||pair.naturalHeight!==910)return;
-   const faces=['.fs-front','.fs-back'].map(sel=>wrap.querySelector(sel));
-   if(faces.some(f=>!f))return;
-   const images=faces.map((f,i)=>{
-    const img=printFace(pair,i,data.variant,data.quantity,data.serial,!edition.facts?.player);img.className='fs-photographed-print';
-    img.style.cssText='display:block;width:100%;height:100%;object-fit:contain';
-    img.setAttribute('role','img');img.setAttribute('aria-label',edition.name+' '+data.variant+' '+data.serial+'/'+data.quantity+(i?' back':' front'));return img;
-   });
-   faces.forEach((f,i)=>{f.replaceChildren(images[i]);f.style.cssText+=';padding:0;border:0;border-radius:0;display:block;background:none;box-shadow:none;overflow:hidden;';f.dataset.photoPrint='true';});
-   wrap.dataset.photoPrint='true';wrap.dataset.press='r2';wrap.querySelectorAll('.fs-serial-stamp').forEach(n=>n.remove());
-  }catch{ /* Keep the existing rendering when a private print cannot load. */ }
+ function ownedPair(edition,copy,inspect){
+  const root=el('div',undefined,'book-sample-card'),button=el('button'),ticket=epoch;
+  root.dataset.press='r3';
+  root.style.cssText='width:100%;max-width:460px;margin:auto';
+  button.type='button';button.style.cssText='display:grid;place-items:center;aspect-ratio:5/7;width:100%;padding:0;border:0;background:#0c1e30;color:#f5e9ce';
+  root.append(button,el('p',title(copy),'pack-edition-label'));
+  let frames=null,back=false,pending=false;
+  const current=()=>ticket===epoch&&owner&&!sample&&!publicUser;
+  function show(){
+   if(!current()||!frames)return;
+   button.replaceChildren(frames[+back]);
+   button.setAttribute('aria-label',inspect?'Inspect '+title(copy):title(copy)+(back?' back':' front')+'. Activate to flip.');
+   if(!inspect)button.setAttribute('aria-pressed',String(back));
+  }
+  async function request(){
+   if(!current()||pending)return;
+   pending=true;button.textContent='Loading card…';button.setAttribute('aria-busy','true');
+   try{
+    const data=await rpc('glb_owned_fieldstock_pair',{p_copy:copy.copy_id});
+    if(!current())return;
+    if(!data||data.edition!==edition.id||data.serial!==copy.serial||data.variant!==edition.variant||data.quantity!==edition.quantity)throw Error();
+    const pair=new Image();pair.src='data:image/webp;base64,'+data.pair;await pair.decode();
+    if(!current())return;
+    if(pair.naturalWidth!==1300||pair.naturalHeight!==910)throw Error();
+    frames=[0,1].map(side=>{
+     const image=printFace(pair,side,data.variant,data.quantity,data.serial,!edition.facts?.player);
+     image.style.cssText='display:block;width:100%;height:auto;aspect-ratio:5/7';
+     image.setAttribute('role','img');image.setAttribute('aria-label',title(copy)+(side?' back':' front'));return image;
+    });
+    show();
+   }catch{
+    if(current())button.textContent='Card unavailable. Tap to retry.';
+   }finally{pending=false;button.removeAttribute('aria-busy')}
+  }
+  button.onclick=()=>{if(!frames){request();return}back=!back;show()};
+  request();return root;
  }
  function cardView(copy,inspect=false){
   const e=edition(copy);let root;
-  if(e.facts?.private_person){
+  if(owner&&!publicUser&&!sample&&copy.copy_id&&!e.facts?.physical_copies?.[String(copy.serial)]&&e.set_id==='fieldstock-2026'&&(e.facts?.player||/^D(B|26)-/.test(e.subject_id))){
+   root=ownedPair(e,copy,inspect);
+  }else if(e.facts?.private_person){
    root=el('div',undefined,'book-sample-card');
    const b=el('button'),img=el('img'),stamp=el('span',copy.serial+'/'+e.quantity);
    b.type='button';b.style.cssText='position:relative;width:100%;container-type:inline-size';
@@ -99,11 +119,11 @@
       const pin=el('span','1');pin.style.cssText='display:grid;place-items:center;background:#ffcf52;border:2px solid #10263d;border-radius:50%;width:21px;height:21px;font:bold 13px Arial';
       packageLink.replaceChildren(pin);frame.append(packageLink);
     }
-    const show=async side=>{
+    const issuedAt=epoch;const show=async side=>{
      b.disabled=true;
      try{
       const data=await rpc('glb_person_face',{p_copy:copy.copy_id,p_back:side});
-      if(!data)throw Error();
+      if(issuedAt!==epoch||!owner)return;if(!data)throw Error();
       img.src='data:image/webp;base64,'+data;
       if(packageLink)packageLink.style.display=side?"none":"grid";back=side;stamp.hidden=side||!['Refractor','Gold'].includes(e.variant);
       b.setAttribute('aria-pressed',String(side));
@@ -133,7 +153,7 @@
   if(!e.facts?.birthday_issue && !root.querySelector('fieldstock-circulation')){
    const counts=el('fieldstock-circulation');counts.dataset.key=e.subject_id||e.id||copy.edition_id;root.append(counts);
   }
-  if(owner&&!publicUser&&!sample&&!e.facts?.physical_copies?.[String(copy.serial)]&&(e.facts?.player||archivePrints.has(e.facts?.card_number)))ownedPair(root,e,copy);
+
   if(inspect){const button=root.querySelector('button');if(button){button.setAttribute('aria-label','Inspect '+title(copy));button.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();detail(copy);},true);}}
   return root;
  }
@@ -243,6 +263,6 @@
  }
  $('saveBookVisibility').onclick=async()=>{if(!owner||!profile)return;const button=$('saveBookVisibility');button.disabled=true;try{const data={book_published:$('publishBook').checked};const r=showcaseExists?await client.from('glb_showcases').update(data).eq('owner_id',profile.id):await client.from('glb_showcases').insert({owner_id:profile.id,...data});if(r.error)throw r.error;showcaseExists=true;$('bookShare').hidden=!data.book_published;status(data.book_published?'Your collector’s book is public. Share its link to display your collection and trade listings.':'Your book is private. Your cards remain in your collection.');}catch(error){status(error.message);}finally{button.disabled=false;}};
  $('bookPrevious').onclick=()=>{page--;draw();$('pagesHeading').scrollIntoView({block:'start'});};$('bookNext').onclick=()=>{page++;draw();$('pagesHeading').scrollIntoView({block:'start'});};for(const id of ['bookSearch','bookSubset','bookVariant','tradeOnly'])$(id).addEventListener(id==='bookSearch'?'input':'change',()=>{page=0;draw();});$('closeBookCard').onclick=close;$('bookCardDialog').addEventListener('close',()=>{$('bookCardImage').replaceChildren();$('bookCardActions').replaceChildren();});
- if(client&&!sample&&!publicUser)client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('packGuest').hidden=false;epoch++;owner=false;cards=[];close();document.querySelectorAll('[data-press="r2"] canvas').forEach(n=>n.remove());$('bookPages').hidden=true;$('bookSettings').hidden=true;$('bookOffers').hidden=true;$('bookPacks').hidden=true;$('bookShop').hidden=true;status('Sign in to open your collector’s book.');}});
+ if(client&&!sample&&!publicUser)client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('packGuest').hidden=false;epoch++;owner=false;cards=[];close();['bookPockets','bookCardImage','ownedReveal'].forEach(id=>$(id)?.replaceChildren());$('bookPages').hidden=true;$('bookSettings').hidden=true;$('bookOffers').hidden=true;$('bookPacks').hidden=true;$('bookShop').hidden=true;status('Sign in to open your collector’s book.');}});
  load();
 })();

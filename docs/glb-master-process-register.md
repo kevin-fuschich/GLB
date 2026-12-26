@@ -40,3 +40,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 009 — Frozen checklist correction
 2026-12-25. Verified all 20 DONK checklist drivers have Base 1000 only; operational DB-series editions have Base 500, Gold 5, Black 1. Attempted atomic checklist-only upsert using verified name mapping. Database rejected it with frozen-set guard; no changes committed. Preserve freeze, do not bypass. Document corrected quantities as reconciliation overlay pending authorized correction mechanism. Nine D26 event identities remain distinct. Operational inventory already correct.
+
+## Audit 010 — Rewards and packs
+2026-12-25. No pack rows or ownership history events at audit time. Visit function awards welcome and UTC distinct-day milestones 3/7/30, plus first two approved claims/notes combined. Important: award grants 100 collection credits, not a direct pack; buy_pack redeems 100 credits, locks account/set, checks release, reserves capacity for unopened packs and handles repeated request IDs. Board review function checks authorization and pending status. Birthday purchase excluded; birthday award path still unverified. Code review only; no live pack consumption. Next: verify credit uniqueness, birthday award and trading functions; test with isolated accounts.

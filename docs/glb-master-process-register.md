@@ -34,3 +34,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 007 — Artwork format and dimensions
 2026-12-25. Read-only WebP header inspection: all 293 r2 paired masters are 1300x910; all 113 people-art face records are 850x1190. 406 files inspected. Dimensions are consistent within each delivery system. Header inspection does not prove complete image decoding, physical card cropping, correct stats, identity, variant appearance or photographic quality. Preserve existing assets. Next: inspect client routing and visual samples, reconcile DONK checklist metadata and remaining candidates. No database mutations.
+
+## Audit 008 — Collector book routing
+2026-12-25. Reviewed book.html and scripts/collector-book.js. Existing owner-only paired artwork retrieval validates edition, serial, variant, quantity and decoded 1300x910 dimensions, then renders both faces. Personality branch uses separate owner-only face retrieval. Physical-copy overrides and public/sample fallbacks exist and need regression testing. No live browser test performed. No code or inventory changes. Next: reconcile checklist quantities and validate override behavior and pack reveal routes.

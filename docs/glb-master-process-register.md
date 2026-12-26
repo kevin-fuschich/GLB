@@ -31,3 +31,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 006 — Personality artwork delivery
 2026-12-25. All 76 editions for the 19 Other subjects use a separate private people-art mechanism. All 76 have nonempty variant-front and shared-back matches. Owner-only retrieval function inspected. Combined with 293 r2 masters, all 1219 operational editions have private artwork references backed by nonempty bytes. This is not visual QA, variant rendering verification, or end-to-end delivery testing. No database mutations. DONK checklist corrections and remaining candidate inclusion review still pending. Next: inspect artwork format/dimensions and client delivery routing, then reconcile checklist metadata.
+
+## Audit 007 — Artwork format and dimensions
+2026-12-25. Read-only WebP header inspection: all 293 r2 paired masters are 1300x910; all 113 people-art face records are 850x1190. 406 files inspected. Dimensions are consistent within each delivery system. Header inspection does not prove complete image decoding, physical card cropping, correct stats, identity, variant appearance or photographic quality. Preserve existing assets. Next: inspect client routing and visual samples, reconcile DONK checklist metadata and remaining candidates. No database mutations.

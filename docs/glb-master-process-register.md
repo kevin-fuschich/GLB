@@ -37,3 +37,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 008 — Collector book routing
 2026-12-25. Reviewed book.html and scripts/collector-book.js. Existing owner-only paired artwork retrieval validates edition, serial, variant, quantity and decoded 1300x910 dimensions, then renders both faces. Personality branch uses separate owner-only face retrieval. Physical-copy overrides and public/sample fallbacks exist and need regression testing. No live browser test performed. No code or inventory changes. Next: reconcile checklist quantities and validate override behavior and pack reveal routes.
+
+## Audit 009 — Frozen checklist correction
+2026-12-25. Verified all 20 DONK checklist drivers have Base 1000 only; operational DB-series editions have Base 500, Gold 5, Black 1. Attempted atomic checklist-only upsert using verified name mapping. Database rejected it with frozen-set guard; no changes committed. Preserve freeze, do not bypass. Document corrected quantities as reconciliation overlay pending authorized correction mechanism. Nine D26 event identities remain distinct. Operational inventory already correct.

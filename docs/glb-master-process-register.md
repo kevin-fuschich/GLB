@@ -73,3 +73,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 020 — Website navigation and mobile checks
 2026-12-26 ET. Confirmed six missing footer destinations by GitHub 404. Updated index.html (09825c8) and teams.html (c6870b2) with existing event, directory, update, artifact and postseason destinations. Removed repeated footer text. Verified committed contents. Local Chromium checked 24 footer links including anchors, mobile toggles where visible, and page width on 11 pages at 375, 768 and 1440 pixels with external data and media blocked. No page-level horizontal overflow observed. Live homepage and Teams loaded but still showed previous footers on initial check. Deployment confirmation and full media coverage pending. Next check replay leagues.
+
+## Audit 021 — Private replay leagues
+2026-12-26 ET. Sampled a valid five-player lineup from each of three live 164-player replay pools. Isolated league creation, invalid invite, duplicate join, nonmember rejection and repeated lineup saves passed. All three totals matched independent sums and each round retained one entry. No live league created. Next check concurrent calls and inventory reconciliation.

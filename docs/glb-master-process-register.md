@@ -70,3 +70,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 019 — Private artwork access
 2026-12-26 ET. Live WebP container lengths matched stored byte lengths for 406 records (293 paired masters plus 113 personality faces). Zero live owned copies. Synthetic byte fixtures passed owner retrieval for paired, stamped and personality front/back paths, nonowner denial and paired artwork access moving to the recipient after transfer. No original artwork exported or replaced. Database tests exclude browser caching, full image decode, identity and visual quality. Next inspect website navigation and mobile layout.
+
+## Audit 020 — Website navigation and mobile checks
+2026-12-26 ET. Confirmed six missing footer destinations by GitHub 404. Updated index.html (09825c8) and teams.html (c6870b2) with existing event, directory, update, artifact and postseason destinations. Removed repeated footer text. Verified committed contents. Local Chromium checked 24 footer links including anchors, mobile toggles where visible, and page width on 11 pages at 375, 768 and 1440 pixels with external data and media blocked. No page-level horizontal overflow observed. Live homepage and Teams loaded but still showed previous footers on initial check. Deployment confirmation and full media coverage pending. Next check replay leagues.

@@ -76,3 +76,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 021 — Private replay leagues
 2026-12-26 ET. Sampled a valid five-player lineup from each of three live 164-player replay pools. Isolated league creation, invalid invite, duplicate join, nonmember rejection and repeated lineup saves passed. All three totals matched independent sums and each round retained one entry. No live league created. Next check concurrent calls and inventory reconciliation.
+
+## Audit 022 — Concurrent collector operations
+2026-12-26 ET. Isolated native PostgreSQL 19 beta with four independent connections, synthetic identities, same routine definitions and fixes as Audits 014–016. Concurrent visits posted one welcome credit. Retried purchase and opening yielded one pack, five distinct copies and five history events. One transfer acceptance and one of four submissions succeeded. Two competing acceptances yielded one exchange and one cancelled offer. Three buyers racing for five remaining copies received one reservation and two sold-out responses. Test server stopped. No live concurrency or real user sessions. Next verify inventory totals and release boundaries.

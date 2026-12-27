@@ -67,3 +67,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 018 — Birthday delivery
 2026-12-26 ET. Live scheduler history showed 144 successful runs in the preceding 24 hours. Separate isolated test passed invalid date rejection, repeat scheduling, two recipients with distinct edition IDs, six cards per opening including one birthday insert each, repeat openings and exactly 12 history events. No production gifts created by testing. Shared image design remains, uniqueness is at edition level. Browser reveal pending. Next verify artwork access and website integrity.
+
+## Audit 019 — Private artwork access
+2026-12-26 ET. Live WebP container lengths matched stored byte lengths for 406 records (293 paired masters plus 113 personality faces). Zero live owned copies. Synthetic byte fixtures passed owner retrieval for paired, stamped and personality front/back paths, nonowner denial and paired artwork access moving to the recipient after transfer. No original artwork exported or replaced. Database tests exclude browser caching, full image decode, identity and visual quality. Next inspect website navigation and mobile layout.

@@ -64,3 +64,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 017 — Welcome, milestones and distribution
 2026-12-26 ET. Passed isolated tests with 1,000 synthetic copies including four preowned. Same-day visits yielded 100 credits once. Verified 3/7/30 UTC day milestones and intervening balances. A 100-credit purchase retried with the same ID returned one pack. Insufficient credit and wrong-owner opening rejected. Five unique copies, five history events and identical replay. Last five remaining slots reserved for one unopened pack. Further purchase rejected and a simulated shortage left the pack unopened. No live depletion. Concurrent buyers and visual reveal untested. Next verify birthday delivery.
+
+## Audit 018 — Birthday delivery
+2026-12-26 ET. Live scheduler history showed 144 successful runs in the preceding 24 hours. Separate isolated test passed invalid date rejection, repeat scheduling, two recipients with distinct edition IDs, six cards per opening including one birthday insert each, repeat openings and exactly 12 history events. No production gifts created by testing. Shared image design remains, uniqueness is at edition level. Browser reveal pending. Next verify artwork access and website integrity.

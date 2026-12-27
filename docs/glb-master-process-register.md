@@ -4,15 +4,15 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 
 | Process | Status | Next verification |
 |---|---|---|
-| Card inventory | Partial verification | Reconcile non-player editions, actual issuance and serial uniqueness |
-| Pack distribution | Pending | Inspect allocation, eligibility, atomic depletion and replay prevention |
-| Collector ownership | Pending | Verify persistence, authorization and uniqueness |
-| Claim and Create | Pending regression | Test submission, approval and rewards |
-| Birthday packs | Pending | Test eligibility and unique inserts |
-| Welcome packs | Pending | Test first-time eligibility and duplicate prevention |
-| Fantasy contests | Pending | Test scoring and rewards |
-| Website integrity | Pending | Audit links, assets and mobile behavior |
-| Private artwork | Pending | Verify secure persistence and authorized retrieval |
+| Card inventory | Live serial checks passed (023) | Decide candidate scope and frozen checklist reconciliation |
+| Pack distribution | Isolated and concurrent tests passed (017, 022), live sample passed (024) | Authenticated reveal and persistence |
+| Collector ownership | Isolated and concurrent tests passed (014, 022) | Auth, showcase visibility and session transitions |
+| Claim and Create | Corrected and tested in isolation (016, 022) | Browser submission and notification delivery |
+| Birthday packs | Isolated tests and live scheduler history passed (018) | Authenticated six-card reveal |
+| Welcome packs | Isolated tests passed (017, 022) | First sign-in through redemption |
+| Fantasy contests | Corrected and tested in isolation (015, 021) | Publish and import full schedule in staging |
+| Website integrity | Partial browser verification (020, 024) | Confirm public deployment, remaining pages and media |
+| Private artwork | Storage and isolated retrieval checked (019) | Full decode, visual review and signed-in delivery |
 
 ## Audit 001 — Edition quantities
 Read-only live Supabase query joining glb_checklist_cards and glb_checklist_variants. All 264 records in each player edition match target: Base 500, Refractor 100, Gold 25, Black 1. Total theoretical player print run 165264. Not verified physical issuance or circulation. Non-player Base: 112 records at 1000, 19 at 500; 19 Other subjects also have Refractor 100, Gold 25, Black 1. Reconcile special collection rules before changing quantities. RLS enabled on glb_checklist_cards, glb_claim_receipts, glb_claims and glb_packs; policy effectiveness not tested. No database mutations. Next: inspect inventory and pack schemas, constraints and allocation functions; verify existing issuance before corrections. Do not consume live inventory for tests or reset ownership. Maintain public documentation without credentials, user data or exploitable security details.
@@ -82,3 +82,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 023 — Inventory reconciliation
 2026-12-26 ET. Live read-only count matched 191,832 expected and actual FIELDSTOCK copies across 1,219 editions. No edition failed the count, distinct serial, minimum 1 or maximum quantity checks. Zero owned at check. The 92 non-driver candidates comprise 16 announcers, 16 broadcasters, 15 ballparks, 10 entertainers, 10 mascots, 9 traditions, 7 vehicles, 4 brands, 3 giveaways and 2 other subjects. All flagged for review. Keep them outside issuance pending selection. Audit 004 remains the driver overlay. No freeze override, inventory or artwork changes. Next confirm production navigation and identify remaining release decisions.
+
+## Audit 024 — Live sample pack and release checkpoint
+2026-12-26 ET. Public browser opened the homepage sample pack, flipped card four from front to back, reached card five with further reveals disabled and replayed to card one. Live SQL still showed zero owned copies and zero packs. GitHub main matches both corrected footer files. The public homepage still served the old footer on reload. No associated deployment run returned for the Teams change. No Supabase development branches listed. Authenticated end-to-end and email tests require an isolated site and test identities to avoid real issuance or messages. Preserve the freeze and candidate exclusions until a release decision. Next audit 025 should recheck deployed footers and test authenticated flows against isolated services when available.

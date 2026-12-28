@@ -11,7 +11,7 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 | Birthday packs | Isolated tests and live scheduler history passed (018) | Simulated six-card reveal passed (028). Verify signed-in delivery |
 | Welcome packs | Isolated tests passed (017, 022) | Simulated redemption passed (028). Verify first sign-in |
 | Fantasy contests | Corrected and tested in isolation (015, 021) | Resolve incomplete official box scores (030), then import in staging |
-| Website integrity | Partial browser verification (020, 024) | Footers deployed (025). Check remaining pages and media |
+| Website integrity | Partial browser verification (020, 024) | Footers deployed (025), ticker and eight clips passed (031). Check remaining routes |
 | Private artwork | Storage and isolated retrieval checked (019) | Full decode, visual review and signed-in delivery |
 
 ## Audit 001 — Edition quantities
@@ -103,3 +103,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 030 — Fantasy archive compatibility
 2026-12-27 ET. All 1,296 schedule rows had unique source paths matching archive date and teams. Sampled rows 1, 601 and 1,296. Row 1 (March 8, Durham at Birmingham, April 8 source) produced zero appearances in both pools. Inspected SQL confirming both imports require at least one. Updated fantasy-core.js. Node tests with both catalogs rejected the incomplete box, wrong source date, empty pitching, null hit count, absent strikeouts and duplicate appearances. Other two samples retained 20/20 weekly and 20/21 season appearances. Full import needs authoritative missing lines and staging. No inferred statistics or published contests. Next check private artwork and staging availability.
+
+## Audit 031 — Public ticker and team videos
+2026-12-27 ET. Public browser confirmed the corrected homepage championship ticker. Observed advancing video time for the Mayagüez wheel, driver, mascot, batting and giveaway clips, the San Pedro vendor, St. Paul organist and Vancouver DONK. Expanded collapsed sections and started deferred clips via keyboard. This tests playback starts in one browser. Audio quality, full playback and other devices remain unverified. Next finish the private artwork decode.

@@ -10,7 +10,7 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 | Claim and Create | Corrected and tested in isolation (016, 022) | Simulated claim passed (029). Verify authenticated submission and mail |
 | Birthday packs | Isolated tests and live scheduler history passed (018) | Simulated six-card reveal passed (028). Verify signed-in delivery |
 | Welcome packs | Isolated tests passed (017, 022) | Simulated redemption passed (028). Verify first sign-in |
-| Fantasy contests | Corrected and tested in isolation (015, 021) | Publish and import full schedule in staging |
+| Fantasy contests | Corrected and tested in isolation (015, 021) | Resolve incomplete official box scores (030), then import in staging |
 | Website integrity | Partial browser verification (020, 024) | Footers deployed (025). Check remaining pages and media |
 | Private artwork | Storage and isolated retrieval checked (019) | Full decode, visual review and signed-in delivery |
 
@@ -100,3 +100,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 029 — Pending contribution feedback
 2026-12-27 ET. Read the deployed glb_submit message. Local Chromium reproduced a generic retry prompt when another entry was pending. Corrected contribute.js and reran with a synthetic claim. The pending response explained the rule, the draft remained available and the success fixture showed the tracking link. The intercepted notification contained the returned receipt. No mail sent or live submission made. Next check fantasy import compatibility.
+
+## Audit 030 — Fantasy archive compatibility
+2026-12-27 ET. All 1,296 schedule rows had unique source paths matching archive date and teams. Sampled rows 1, 601 and 1,296. Row 1 (March 8, Durham at Birmingham, April 8 source) produced zero appearances in both pools. Inspected SQL confirming both imports require at least one. Updated fantasy-core.js. Node tests with both catalogs rejected the incomplete box, wrong source date, empty pitching, null hit count, absent strikeouts and duplicate appearances. Other two samples retained 20/20 weekly and 20/21 season appearances. Full import needs authoritative missing lines and staging. No inferred statistics or published contests. Next check private artwork and staging availability.

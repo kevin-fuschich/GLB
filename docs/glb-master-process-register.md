@@ -11,7 +11,7 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 | Birthday packs | Isolated tests and live scheduler history passed (018) | Authenticated six-card reveal |
 | Welcome packs | Isolated tests passed (017, 022) | First sign-in through redemption |
 | Fantasy contests | Corrected and tested in isolation (015, 021) | Publish and import full schedule in staging |
-| Website integrity | Partial browser verification (020, 024) | Confirm public deployment, remaining pages and media |
+| Website integrity | Partial browser verification (020, 024) | Footers deployed (025). Check remaining pages and media |
 | Private artwork | Storage and isolated retrieval checked (019) | Full decode, visual review and signed-in delivery |
 
 ## Audit 001 — Edition quantities
@@ -85,3 +85,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 024 — Live sample pack and release checkpoint
 2026-12-26 ET. Public browser opened the homepage sample pack, flipped card four from front to back, reached card five with further reveals disabled and replayed to card one. Live SQL still showed zero owned copies and zero packs. GitHub main matches both corrected footer files. The public homepage still served the old footer on reload. No associated deployment run returned for the Teams change. No Supabase development branches listed. Authenticated end-to-end and email tests require an isolated site and test identities to avoid real issuance or messages. Preserve the freeze and candidate exclusions until a release decision. Next audit 025 should recheck deployed footers and test authenticated flows against isolated services when available.
+
+## Audit 025 — Deployment recheck
+2026-12-27 ET. Live browser confirmed the updated homepage and Teams footers. Followed Teams & rosters to the directory and Pacific to teams.html#pacific. Live SQL returned zero packs. The homepage also showed 4–3 in the ticker and 4–2 in the championship series recap. Check against game results next. Real Auth and mail remain outstanding.

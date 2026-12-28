@@ -6,12 +6,12 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 |---|---|---|
 | Card inventory | Live serial checks passed (023) | Decide candidate scope and frozen checklist reconciliation |
 | Pack distribution | Isolated and concurrent tests passed (017, 022), live sample passed (024) | Simulated reveal passed (028). Verify authenticated persistence |
-| Collector ownership | Isolated and concurrent tests passed (014, 022) | Simulated session transitions passed (027). Verify live Auth and visibility |
+| Collector ownership | Isolated and concurrent tests passed (014, 022) | Session UI (027) and unpublishing (033) passed in isolation. Verify live Auth and policies |
 | Claim and Create | Corrected and tested in isolation (016, 022) | Simulated claim passed (029). Verify authenticated submission and mail |
 | Birthday packs | Isolated tests and live scheduler history passed (018) | Simulated six-card reveal passed (028). Verify signed-in delivery |
 | Welcome packs | Isolated tests passed (017, 022) | Simulated redemption passed (028). Verify first sign-in |
 | Fantasy contests | Corrected and tested in isolation (015, 021) | Resolve incomplete official box scores (030), then import in staging |
-| Website integrity | Partial browser verification (020, 024) | Footers deployed (025), ticker and eight clips passed (031). Check remaining routes |
+| Website integrity | Partial browser verification (020, 024) | Footers deployed (025), ticker and eight clips passed (031). All 16 club redirects tested locally (032). Verify deployment |
 | Private artwork | Storage and isolated retrieval checked (019) | Full decode, visual review and signed-in delivery |
 
 ## Audit 001 — Edition quantities
@@ -109,3 +109,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 032 — Club redirects and fantasy rosters
 2026-12-27 ET. Local Chromium routed all 16 registry slugs. Spokane and Vancouver dropped both the query and fragment. Monterrey dropped the query. Corrected team.html and reran all 16 with an extra parameter and #mascot. All retained the URL components and loaded titled destinations. This checks navigation, not every target section. Compared 264 roster IDs with both fantasy catalogs. All 264 names and IDs match season play. Weekly has 262, omitting both designated hitters. Inspected weekly_publish, which accepts only pitchers, infielders and outfielders. No eligibility or roster changes. Next finish artwork checks and isolated book unpublication.
+
+## Audit 033 — Unpublishing a collector’s book
+2026-12-27 ET. Ran the current collector_book, book_trade_board and trade_board SQL bodies in PGlite with synthetic tables, viewer IDs and three listed copies. Seven checks passed. Owner retained private access. Another viewer saw only the opened, released copy after publication. Unpublishing hid the book and listings. Republishing restored the eligible listing. Moving ownership removed it from the old book and board. Account filtering passed. No real Auth, RLS or production writes. Live read-only recount showed 191,832 copies, zero owned and zero packs. No Supabase development branch listed. Next complete artwork checks.

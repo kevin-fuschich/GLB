@@ -192,7 +192,8 @@
     }catch(error){
       button.disabled=false;button.textContent=application?'Submit application':'Submit to the GLB Board';
       const message=String(error.message || '');
-      response.textContent=mystery && error.code==='23505'?'This opening is under review, or you already have a card in review or an approved creation this round. Check My submissions.':error.code==='23505'?'You already have a pending claim for this artifact. Check My submissions.':/Mystery openings|Mystery round|already claimed|closed to collaboration|Please wait|Daily contribution limit|sign-in has changed/.test(message)?message.replace(/mystery openings/gi,'Card openings').replace(/mystery round/gi,'Creation round').replace(/mystery creators/gi,'creators'):'Your submission could not be saved. Your draft is still here. Please try again.';
+      response.textContent=mystery && error.code==='23505'?'This opening is under review, or you already have a card in review or an approved creation this round. Check My submissions.':error.code==='23505'?'You already have a pending claim for this artifact. Check My submissions.': /^You already have an open submission\./.test(message)?'You already have an open submission. Wait for the Board to review it before submitting again. Your draft is still here.':/Mystery openings|Mystery round|already claimed|closed to collaboration|Please wait|Daily contribution limit|sign-in has changed/.test(message)?message.replace(/mystery openings/gi,'Card openings').replace(/mystery round/gi,'Creation round').replace(/mystery creators/gi,'creators'):'Your submission could not be saved. Your draft is still here. Please try again.';
     }
   });
 })();
+

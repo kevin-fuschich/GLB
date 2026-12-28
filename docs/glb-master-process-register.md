@@ -5,11 +5,11 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 | Process | Status | Next verification |
 |---|---|---|
 | Card inventory | Live serial checks passed (023) | Decide candidate scope and frozen checklist reconciliation |
-| Pack distribution | Isolated and concurrent tests passed (017, 022), live sample passed (024) | Authenticated reveal and persistence |
+| Pack distribution | Isolated and concurrent tests passed (017, 022), live sample passed (024) | Simulated reveal passed (028). Verify authenticated persistence |
 | Collector ownership | Isolated and concurrent tests passed (014, 022) | Simulated session transitions passed (027). Verify live Auth and visibility |
 | Claim and Create | Corrected and tested in isolation (016, 022) | Browser submission and notification delivery |
-| Birthday packs | Isolated tests and live scheduler history passed (018) | Authenticated six-card reveal |
-| Welcome packs | Isolated tests passed (017, 022) | First sign-in through redemption |
+| Birthday packs | Isolated tests and live scheduler history passed (018) | Simulated six-card reveal passed (028). Verify signed-in delivery |
+| Welcome packs | Isolated tests passed (017, 022) | Simulated redemption passed (028). Verify first sign-in |
 | Fantasy contests | Corrected and tested in isolation (015, 021) | Publish and import full schedule in staging |
 | Website integrity | Partial browser verification (020, 024) | Footers deployed (025). Check remaining pages and media |
 | Private artwork | Storage and isolated retrieval checked (019) | Full decode, visual review and signed-in delivery |
@@ -94,3 +94,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 027 — Collector session transitions
 2026-12-27 ET. Reproduced stale cover details and missed account changes in local Chromium with simulated Auth and database responses. Updated collector-book.js to reset the cover, counts, controls, links and content, discard stale profile results and load the incoming session. Rerun showed Alice → Bob → guest with blank bio and balance → Carol. No live accounts used. Next verify pack controls and book visibility.
+
+## Audit 028 — Redemption, reveal and visibility
+2026-12-27 ET. Local Chromium with simulated service responses, synthetic records and external network blocked. Redeemed a 100-credit balance, observed zero remaining, opened a five-card pack, stepped through all five and verified the last button disabled. Returned after sign-out to five saved fixture cards. Six-card pack put the birthday insert last, flipped it and showed 11 total. Sign-out removed the reveal. Publish and unpublish toggled the share link. Public and private fixture responses showed and hid pages respectively. Real persistence, access policies, mail and production artwork delivery remain untested here. Next verify submission handling.

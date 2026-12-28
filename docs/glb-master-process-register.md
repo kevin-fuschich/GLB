@@ -106,3 +106,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 031 — Public ticker and team videos
 2026-12-27 ET. Public browser confirmed the corrected homepage championship ticker. Observed advancing video time for the Mayagüez wheel, driver, mascot, batting and giveaway clips, the San Pedro vendor, St. Paul organist and Vancouver DONK. Expanded collapsed sections and started deferred clips via keyboard. This tests playback starts in one browser. Audio quality, full playback and other devices remain unverified. Next finish the private artwork decode.
+
+## Audit 032 — Club redirects and fantasy rosters
+2026-12-27 ET. Local Chromium routed all 16 registry slugs. Spokane and Vancouver dropped both the query and fragment. Monterrey dropped the query. Corrected team.html and reran all 16 with an extra parameter and #mascot. All retained the URL components and loaded titled destinations. This checks navigation, not every target section. Compared 264 roster IDs with both fantasy catalogs. All 264 names and IDs match season play. Weekly has 262, omitting both designated hitters. Inspected weekly_publish, which accepts only pitchers, infielders and outfielders. No eligibility or roster changes. Next finish artwork checks and isolated book unpublication.

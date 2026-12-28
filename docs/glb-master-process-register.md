@@ -12,7 +12,7 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 | Welcome packs | Isolated tests passed (017, 022) | Simulated redemption passed (028). Verify first sign-in |
 | Fantasy contests | Corrected and tested in isolation (015, 021) | Resolve incomplete official box scores (030), then import in staging |
 | Website integrity | Partial browser verification (020, 024) | Footers deployed (025), ticker and eight clips passed (031). All 16 club redirects tested locally (032). Verify deployment |
-| Private artwork | Storage and isolated retrieval checked (019) | Full decode, visual review and signed-in delivery |
+| Private artwork | Storage and isolated retrieval checked (019), 406 decoded (034) | Visual review and signed-in delivery |
 
 ## Audit 001 — Edition quantities
 Read-only live Supabase query joining glb_checklist_cards and glb_checklist_variants. All 264 records in each player edition match target: Base 500, Refractor 100, Gold 25, Black 1. Total theoretical player print run 165264. Not verified physical issuance or circulation. Non-player Base: 112 records at 1000, 19 at 500; 19 Other subjects also have Refractor 100, Gold 25, Black 1. Reconcile special collection rules before changing quantities. RLS enabled on glb_checklist_cards, glb_claim_receipts, glb_claims and glb_packs; policy effectiveness not tested. No database mutations. Next: inspect inventory and pack schemas, constraints and allocation functions; verify existing issuance before corrections. Do not consume live inventory for tests or reset ownership. Maintain public documentation without credentials, user data or exploitable security details.
@@ -112,3 +112,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 033 — Unpublishing a collector’s book
 2026-12-27 ET. Ran the current collector_book, book_trade_board and trade_board SQL bodies in PGlite with synthetic tables, viewer IDs and three listed copies. Seven checks passed. Owner retained private access. Another viewer saw only the opened, released copy after publication. Unpublishing hid the book and listings. Republishing restored the eligible listing. Moving ownership removed it from the old book and board. Account filtering passed. No real Auth, RLS or production writes. Live read-only recount showed 191,832 copies, zero owned and zero packs. No Supabase development branch listed. Next complete artwork checks.
+
+## Audit 034 — Full private WebP decode
+2026-12-27 ET. Decoded all 406 files in the Audit 019 scope with Pillow. All 293 r2 pairs were 1300 × 910 and all 113 people-art files were 850 × 1190. Zero failures or flat samples. Eight duplicate pairs were proof and corresponding production faces. Temporary encoded files removed. No artwork committed, altered or issued. Decode does not establish visual quality, likeness, or owner delivery. Live guest book showed sign-in prompts. Public team.html still exhibited the three previous redirect behaviors. Next recheck deployment and resolve release dependencies.

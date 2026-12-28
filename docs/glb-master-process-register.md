@@ -7,7 +7,7 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 | Card inventory | Live serial checks passed (023) | Decide candidate scope and frozen checklist reconciliation |
 | Pack distribution | Isolated and concurrent tests passed (017, 022), live sample passed (024) | Simulated reveal passed (028). Verify authenticated persistence |
 | Collector ownership | Isolated and concurrent tests passed (014, 022) | Simulated session transitions passed (027). Verify live Auth and visibility |
-| Claim and Create | Corrected and tested in isolation (016, 022) | Browser submission and notification delivery |
+| Claim and Create | Corrected and tested in isolation (016, 022) | Simulated claim passed (029). Verify authenticated submission and mail |
 | Birthday packs | Isolated tests and live scheduler history passed (018) | Simulated six-card reveal passed (028). Verify signed-in delivery |
 | Welcome packs | Isolated tests passed (017, 022) | Simulated redemption passed (028). Verify first sign-in |
 | Fantasy contests | Corrected and tested in isolation (015, 021) | Publish and import full schedule in staging |
@@ -97,3 +97,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 028 — Redemption, reveal and visibility
 2026-12-27 ET. Local Chromium with simulated service responses, synthetic records and external network blocked. Redeemed a 100-credit balance, observed zero remaining, opened a five-card pack, stepped through all five and verified the last button disabled. Returned after sign-out to five saved fixture cards. Six-card pack put the birthday insert last, flipped it and showed 11 total. Sign-out removed the reveal. Publish and unpublish toggled the share link. Public and private fixture responses showed and hid pages respectively. Real persistence, access policies, mail and production artwork delivery remain untested here. Next verify submission handling.
+
+## Audit 029 — Pending contribution feedback
+2026-12-27 ET. Read the deployed glb_submit message. Local Chromium reproduced a generic retry prompt when another entry was pending. Corrected contribute.js and reran with a synthetic claim. The pending response explained the rule, the draft remained available and the success fixture showed the tracking link. The intercepted notification contained the returned receipt. No mail sent or live submission made. Next check fantasy import compatibility.

@@ -6,7 +6,7 @@ Baseline: 2026-12-25. Companion: fieldstock-master-checklist-checkpoint-2026-12-
 |---|---|---|
 | Card inventory | Live serial checks passed (023) | Decide candidate scope and frozen checklist reconciliation |
 | Pack distribution | Isolated and concurrent tests passed (017, 022), live sample passed (024) | Authenticated reveal and persistence |
-| Collector ownership | Isolated and concurrent tests passed (014, 022) | Auth, showcase visibility and session transitions |
+| Collector ownership | Isolated and concurrent tests passed (014, 022) | Simulated session transitions passed (027). Verify live Auth and visibility |
 | Claim and Create | Corrected and tested in isolation (016, 022) | Browser submission and notification delivery |
 | Birthday packs | Isolated tests and live scheduler history passed (018) | Authenticated six-card reveal |
 | Welcome packs | Isolated tests passed (017, 022) | First sign-in through redemption |
@@ -91,3 +91,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 026 — Championship ticker
 2026-12-27 ET. Counted FINAL games in postseason-2026.json. Osaka won games 1, 4, 5 and 6. Game 6 finished 4–3. Clarified both scores in data/marquee.json (3850767). Local Chromium rendered the corrected ticker using the committed feed and a simulated offseason phase. Public rollout pending. No changes to scores. Next check collector sign-out and switching.
+
+## Audit 027 — Collector session transitions
+2026-12-27 ET. Reproduced stale cover details and missed account changes in local Chromium with simulated Auth and database responses. Updated collector-book.js to reset the cover, counts, controls, links and content, discard stale profile results and load the incoming session. Rerun showed Alice → Bob → guest with blank bio and balance → Carol. No live accounts used. Next verify pack controls and book visibility.

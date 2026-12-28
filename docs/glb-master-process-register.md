@@ -88,3 +88,6 @@ Read-only live Supabase query joining glb_checklist_cards and glb_checklist_vari
 
 ## Audit 025 — Deployment recheck
 2026-12-27 ET. Live browser confirmed the updated homepage and Teams footers. Followed Teams & rosters to the directory and Pacific to teams.html#pacific. Live SQL returned zero packs. The homepage also showed 4–3 in the ticker and 4–2 in the championship series recap. Check against game results next. Real Auth and mail remain outstanding.
+
+## Audit 026 — Championship ticker
+2026-12-27 ET. Counted FINAL games in postseason-2026.json. Osaka won games 1, 4, 5 and 6. Game 6 finished 4–3. Clarified both scores in data/marquee.json (3850767). Local Chromium rendered the corrected ticker using the committed feed and a simulated offseason phase. Public rollout pending. No changes to scores. Next check collector sign-out and switching.
